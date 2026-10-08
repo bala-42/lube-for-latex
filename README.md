@@ -26,4 +26,6 @@ Then open <http://localhost:4173>.
 
 ## Hosting
 
-This is a static site. Publish the repository root with `index.html` as the entry point; there is no build step or package installation. `logo.svg` is the app mark and browser tab icon. Keep a hosted preview available for review before switching a production URL.
+The site is deployed on Vercel at <https://lube-for-latex-site.vercel.app>. The first deployment created the Vercel project’s default production address; custom-domain registration is still pending. The separate review preview requires Vercel authentication.
+
+This is a static site. Publish the repository root with `index.html` as the entry point; there is no build step or package installation. `logo.svg` is the app mark and browser tab icon.
