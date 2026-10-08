@@ -1,10 +1,20 @@
 # lube for latex
 
-A browser-based note and image to LaTeX prototype. The interface runs locally in the browser. Formula recognition loads FormulaNet and its browser runtime from their configured online sources on first use.
+A browser-based workspace for turning notes, text files, and images into editable LaTeX. The output stays in a normal text editor so you can adjust it before copying it into Overleaf.
 
-The standalone website mark and tab icon are in `logo.svg`.
+## Use it
 
-## Local preview
+- Add notes or supported text files, then preview the LaTeX before inserting it.
+- Add or paste an image. Use figure mode for a captioned image or equation mode for a formula draft.
+- Click in the LaTeX editor to choose an insertion point. The source remains directly editable.
+- Review recognized formulas against the full source image before inserting them. Recognition can miss or change symbols and punctuation.
+- Copy or download the `.tex` file. If it references images, download those images too and add them to the same Overleaf project.
+
+## Privacy and formula recognition
+
+The app keeps notes, files, and images in the open browser page; it does not upload them. The current session is cleared when the page is refreshed or closed. Formula recognition runs in the browser, but the first use downloads the FormulaNet model and its runtime from their configured online sources (about 80 MB). It needs an internet connection for that download. Treat the recognized LaTeX as a draft and check it against the image.
+
+## Run locally
 
 From this directory, run:
 
@@ -16,4 +26,4 @@ Then open <http://localhost:4173>.
 
 ## Hosting
 
-This is a static site. Keep deployment on a review URL until the preview is approved.
+This is a static site. Publish the repository root with `index.html` as the entry point; there is no build step or package installation. `logo.svg` is the app mark and browser tab icon. Keep a hosted preview available for review before switching a production URL.
