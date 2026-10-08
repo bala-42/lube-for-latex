@@ -268,9 +268,12 @@
   html[data-os="windows"] .pane-description { color: #e8f3ff; }
   html[data-os="windows"] .count-pill { border-color: #a5cff1; color: #f3f8ff; background: linear-gradient(#6caee6,#347dc4); }
   html[data-os="windows"] .composer-wrap { background: linear-gradient(#f5f7fa,#dfe7ef); }
-  html[data-os="windows"] .platform-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 5; height: 36px; display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-top: 1px solid #8cb6ef; color: white; background: linear-gradient(#3984e4 0%,#135abe 28%,#114ca5 75%,#2468ba 100%); box-shadow: 0 -2px 5px #16447c55; font: 11px Tahoma,Arial,sans-serif; text-shadow: 0 1px #174987; }
-  html[data-os="windows"] .start-button { height: 29px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px 0 7px; border: 1px solid #95d593; border-radius: 0 12px 12px 0; background: linear-gradient(#88d363,#44a830 52%,#238923); box-shadow: inset 0 1px #d5ffb9,1px 0 5px #072f5f; font: italic 700 13px Tahoma,Arial,sans-serif; }
-  html[data-os="windows"] .start-orb { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #b3e698; border-radius: 50%; color: #fff8cd; background: linear-gradient(#9fe16d,#399a27); font-size: 12px; }
+  html[data-os="windows"] .platform-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 5; height: 42px; display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-top: 1px solid #8cb6ef; color: white; background: linear-gradient(#3984e4 0%,#135abe 28%,#114ca5 75%,#2468ba 100%); box-shadow: 0 -2px 5px #16447c55; font: 11px Tahoma,Arial,sans-serif; text-shadow: 0 1px #174987; }
+  html[data-os="windows"] .start-button { position: relative; isolation: isolate; width: 142px; height: 35px; display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; overflow: hidden; padding: 0 16px 0 13px; border: 1px solid #075c17; border-radius: 999px; background: linear-gradient(90deg,#087521 0%,#0ebc28 12%,#20e52f 43%,#15d328 73%,#087a1c 100%); box-shadow: inset 0 2px 3px #e4ffc5, inset 0 -3px 5px #07590d, 0 1px 3px #08264f; font: italic 700 22px/1 Tahoma,Arial,sans-serif !important; letter-spacing: -.6px; text-shadow: 0 1px 2px #1a611b; }
+  html[data-os="windows"] .start-button::before { content: ""; position: absolute; z-index: -1; inset: 1px 5px 52%; border-radius: 999px 999px 60% 60%; background: linear-gradient(180deg,#f5ffdfb8,#d8ffd43a 58%,transparent); pointer-events: none; }
+  html[data-os="windows"] .start-orb { width: 27px; height: 25px; flex: 0 0 auto; filter: drop-shadow(0 1px 1px #174d28); }
+  html[data-os="windows"] .start-orb svg { display: block; width: 100%; height: 100%; }
+  html[data-os="windows"] .start-label { position: relative; }
   html[data-os="windows"] .task-button { height: 27px; min-width: 170px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #6994d0; border-radius: 3px; background: linear-gradient(#2771cf,#185ab0); box-shadow: inset 0 1px #92b9ec; }
   html[data-os="windows"] .task-leaf { color: #a9eea5; font-size: 14px; }
   html[data-os="windows"] .tray-items { margin-left: auto; }
@@ -280,7 +283,7 @@
     body { display: block; overflow: auto; }
     .app,html[data-os="windows"] .app { width: calc(100% - 20px); height: auto; min-height: calc(100vh - 20px); min-height: calc(100dvh - 20px); margin: 10px auto; padding-bottom: 9px; }
     .platform-bar { position: sticky !important; }
-    html[data-os="windows"] body { padding-bottom: 36px; }
+    html[data-os="windows"] body { padding-bottom: 42px; }
   }
   @media (max-width: 600px) {
     .app,html[data-os="windows"] .app { width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; padding-inline: 6px; border-radius: 0; }
@@ -535,7 +538,7 @@
   </main>
   <div class="footerline"><span>lube for latex · local prototype</span><span>No account · Images stay on this device</span></div>
 </div>
-<footer class="platform-bar" aria-hidden="true"><span class="start-button"><b class="start-orb">✿</b><b>start</b></span><span class="task-button"><span class="task-leaf">↻</span>lube for latex</span><span class="tray-items">◖ ◉ ▴</span><time id="windowsClock"></time></footer>
+<footer class="platform-bar" aria-hidden="true"><span class="start-button"><b class="start-orb"><svg viewBox="0 0 36 32" aria-hidden="true" focusable="false"><path fill="#f34235" d="M4 3c4 0 8 1.2 13 2.6l-1.2 9.1C11 13.3 7 12 2.6 12z"/><path fill="#80bc06" d="M19 5.8c4.8 1.3 8.7 2.2 13.5 2.4l-1.1 8.6c-4.6-.2-8.7-1.1-13.6-2.3z"/><path fill="#00a4ef" d="M2.3 14c4.7.1 8.8 1.5 13.2 2.8l-1.2 10C10 25.2 6.4 23.7 1 23.6z"/><path fill="#ffba08" d="M18 16.8c4.7 1.2 8.8 2 13.1 2.1l-1.1 9.8c-4.7-.2-8.5-1.1-13.3-2.4z"/></svg></b><b class="start-label">start</b></span><span class="task-button"><span class="task-leaf">↻</span>lube for latex</span><span class="tray-items">◖ ◉ ▴</span><time id="windowsClock"></time></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
