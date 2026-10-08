@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="A private, local-first workspace that turns notes and images into copyable LaTeX.">
+<title>lube for latex</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #27263a;
+    --muted: #586e7d;
+    --faint: #788993;
+    --paper: #f7f5f0;
+    --panel: #fffefa;
+    --line: #e7e3dc;
+    --accent-wash: #dceefa;
+    --accent-blue: #17699f;
+    --mint: #d9eee3;
+    --peach: #f6e3d6;
+    --shadow: 0 18px 55px #33294b0b;
+    --radius: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; min-width: 320px; height: 100%; margin: 0; }
+  body { color: var(--ink); background: var(--paper); overflow: hidden; }
+  button, input, textarea { font: inherit; }
+  button { color: inherit; }
+  .app { height: 100vh; height: 100dvh; min-height: 560px; display: flex; flex-direction: column; padding: 0 24px 22px; }
+  .topbar { min-height: 78px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); }
+  .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; color: #fff; background: var(--ink); box-shadow: 0 4px 0 #d8d3cb; }
+  .brand-mark img { width: 21px; height: 21px; }
+  .brand-copy { display: grid; gap: 3px; }
+  .brand-name { font-size: 15px; font-weight: 780; letter-spacing: -.035em; }
+  .brand-subtitle { color: var(--muted); font-size: 11px; }
+  .top-spacer { flex: 1; }
+  .privacy-pill, .engine-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; color: #545265; background: #fffefa; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .privacy-dot { width: 7px; height: 7px; border-radius: 50%; background: #69a989; box-shadow: 0 0 0 3px #69a9891c; }
+  .document-name { width: min(190px, 22vw); border: 1px solid transparent; outline: 0; border-radius: 9px; padding: 8px 10px; color: var(--muted); background: transparent; text-align: right; font-size: 12px; }
+  .document-name:hover, .document-name:focus { border-color: var(--line); color: var(--ink); background: #fffefa; }
+  .workspace { min-height: 0; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding-top: 18px; }
+  .pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+  .pane-head { min-height: 72px; display: flex; align-items: center; gap: 12px; padding: 15px 19px; border-bottom: 1px solid var(--line); }
+  .pane-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #eae5dc; border-radius: 12px; background: #fbf9f4; color: #52687a; font-size: 15px; }
+  .pane-title { margin: 0; font-size: 14px; font-weight: 760; letter-spacing: -.025em; }
+  .pane-description { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+  .pane-head-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .count-pill { border-radius: 999px; padding: 6px 9px; color: #51697a; background: #f5f2ec; font-size: 10px; font-weight: 750; white-space: nowrap; }
+  .messages { min-height: 0; flex: 1; overflow: auto; padding: 22px clamp(16px, 2.4vw, 30px); scroll-behavior: smooth; }
+  .welcome { max-width: 510px; margin: 8px auto 28px; padding: 22px; border: 1px solid #eae5dc; border-radius: 20px; background: linear-gradient(145deg,#fffefa,#fbf8f1); }
+  .welcome-mark { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 13px; background: var(--accent-wash); color: #145f94; font-size: 17px; }
+  .welcome h2 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.04em; }
+  .welcome p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .welcome-tips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .tip { border: 1px solid #ebe6dd; border-radius: 999px; padding: 6px 9px; color: #526575; background: #fff; font-size: 10px; }
+  .entry { max-width: 620px; margin: 0 auto 17px; animation: rise-in .24s ease-out both; }
+  .entry-meta { display: flex; align-items: center; gap: 7px; margin: 0 0 7px 2px; color: var(--faint); font-size: 10px; }
+  .entry-avatar { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 7px; color: #155e93; background: #dceefa; font-size: 9px; font-weight: 800; }
+  .entry-remove { margin-left: auto; padding: 4px 7px; border: 0; border-radius: 7px; color: #687b88; background: transparent; cursor: pointer; font-size: 10px; }
+  .entry-remove:hover { color: #9d4e63; background: #fff0f1; }
+  .text-bubble { border: 1px solid #e9e4dc; border-radius: 4px 17px 17px 17px; padding: 13px 15px; background: #fbf9f4; color: #3e3b4d; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .image-card { overflow: hidden; border: 1px solid #e9e4dc; border-radius: 15px; background: #fbf9f4; }
+  .image-stage { min-height: 120px; max-height: 330px; display: grid; place-items: center; padding: 12px; background: #f2f0eb; }
+  .image-stage img { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; object-fit: contain; }
+  .image-details { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 12px; padding: 12px; }
+  .caption-label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; }
+  .caption-input { min-width: 0; padding: 8px 9px; border: 1px solid var(--line); outline: 0; border-radius: 8px; background: #fffefa; color: var(--ink); font-size: 12px; }
+  .caption-input:focus { border-color: #3489b7; box-shadow: 0 0 0 3px #3489b720; }
+  .download-image { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 34px; padding: 0 10px; border: 1px solid #ded9cf; border-radius: 9px; color: #4c6474; background: #fffefa; text-decoration: none; font-size: 10px; font-weight: 720; white-space: nowrap; }
+  .download-image:hover { border-color: #79b8d4; color: #155d8a; }
+  .image-filename { padding: 0 12px 11px; color: #908b99; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .composer-wrap { padding: 14px 16px 11px; border-top: 1px solid var(--line); background: #fffefa; }
+  .composer { border: 1px solid #ded9d0; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px #352c4510; transition: border-color .15s, box-shadow .15s; }
+  .composer:focus-within { border-color: #3489b7; box-shadow: 0 0 0 3px #3489b71c,0 4px 14px #352c4510; }
+  .composer textarea { display: block; width: 100%; min-height: 78px; max-height: 180px; resize: vertical; padding: 13px 14px 7px; border: 0; outline: 0; border-radius: 16px; color: var(--ink); background: transparent; font-size: 13px; line-height: 1.5; }
+  .composer textarea::placeholder { color: #7a8992; }
+  .composer-actions { display:flex; align-items:center; gap:8px; padding:6px 8px 8px; }
+  .attachment-controls { min-width:0; display:flex; flex:1 1 auto; align-items:center; flex-wrap:wrap; gap:6px; }
+  .attach-button, .send-button, .tool-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:35px; border-radius:10px; cursor:pointer; transition:transform .15s,background .15s,border-color .15s; }
+  .attach-button { padding:0 9px; border:1px solid #e8e3da; color:#5e596d; background:#fbf9f4; font-size:13px; font-weight:700; white-space:nowrap; }
+  .attach-button:hover { border-color:#90bfd7; background:#edf7fb; }
+  .send-button { margin-left: auto; padding: 0 14px; border: 1px solid #347ba5; color: white; background: #5c9fc7; font-size: 11px; font-weight: 740; box-shadow: 0 3px 0 #326a88; }
+  .send-button:hover { transform: translateY(-1px); background: #477f9e; }
+  .send-button:active { transform: translateY(2px); box-shadow: none; }
+  .heading-tip { margin: -2px 3px 10px; padding: 9px 11px; border: 1px solid #e5e1d9; border-radius: 10px; color: #687b88; background: #f7f5f0; font-size: 15px; line-height: 1.4; }
+  .heading-tip .heading-example { display: block; margin-top: 5px; color: #405f72; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; white-space: pre-line; }
+  .composer-hint { padding: 9px 3px 0; color: #687b88; font-size: 10px; }
+  .privacy-note { padding: 0 19px 12px; color: #687b88; font-size: 10px; }
+  .drop-hint { position: absolute; inset: 9px; z-index: 3; display: none; place-items: center; border: 2px dashed #4d94b7; border-radius: 18px; color: #155d8a; background: #eff8fcf2; font-weight: 750; pointer-events: none; }
+  .messages.is-dragging { position: relative; }
+  .messages.is-dragging .drop-hint { display: grid; }
+  .output-head { align-items: flex-start; }
+  .output-head .pane-icon { color: #4d735f; background: #edf6ef; }
+  .engine-pill { margin-top: 6px; padding: 5px 8px; color: #63816e; background: #f1f7f0; font-size: 9px; }
+  .output-actions { display: flex; align-items: center; gap: 7px; }
+  .tool-button { min-height: 34px; padding: 0 11px; border: 1px solid #e3ded6; background: white; color: #5b5769; font-size: 10px; font-weight: 730; }
+  .tool-button:hover { border-color: #82bdd9; background: #eff8fc; }
+  .tool-button.primary { border-color: var(--ink); color: white; background: var(--ink); }
+  .tool-button.primary:hover { background: #315f79; }
+  .tool-button:disabled { cursor: not-allowed; opacity: .45; }
+  .code-meta { min-height: 45px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid #343346; color: #b7b4c8; background: #262536; font-size: 10px; }
+  .file-dot { width: 8px; height: 8px; border-radius: 50%; background: #eac77b; }
+  .code-meta .code-status { margin-left: auto; color: #b9d7c2; }
+  .code-scroll { min-height: 0; flex: 1; overflow: auto; background: #211f2e; scrollbar-color: #4b465e #211f2e; }
+  .code-block { display:block; width:100%; height:100%; min-height:100%; box-sizing:border-box; margin:0; padding:16px 22px 22px; border:0; border-radius:0; outline:0; resize:none; color:#e2dfeb; background:transparent; caret-color:#a9e2ff; font:15px/1.8 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; tab-size:2; white-space:pre; overflow:auto; }
+  .code-block:focus { outline:0; }
+  .code-block::selection { color:#fff; background:#427c9d; }
+  .tex-command { color: #9fd4ef; }
+  .tex-comment { color: #8e9c91; }
+  .copy-note { display: flex; align-items: flex-start; gap: 10px; margin: 13px 14px 14px; padding: 12px 13px; border: 1px solid #e7e1d8; border-radius: 12px; color: #706c7a; background: #fbf9f4; font-size: 10px; line-height: 1.55; }
+  .copy-note b { color: #4b4857; }
+  .note-icon { flex: 0 0 auto; color: #367ea5; font-size: 14px; }
+  .footerline { display: flex; justify-content: space-between; gap: 12px; padding: 10px 3px 0; color: #687b88; font-size: 10px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translate(-50%,12px); opacity: 0; pointer-events: none; padding: 10px 14px; border: 1px solid #39364b; border-radius: 999px; color: white; background: #29273b; box-shadow: 0 8px 28px #201c342c; font-size: 12px; transition: opacity .2s,transform .2s; }
+  .toast.show { transform: translate(-50%,0); opacity: 1; }
+  .hidden-input { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+  :focus-visible { outline: 3px solid #3489b7 !important; outline-offset: 2px; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 930px) {
+    body { overflow: auto; }
+    .app { min-height: 100vh; min-height: 100dvh; height: auto; padding: 0 14px 18px; }
+    .workspace { flex: initial; min-height: 0; grid-template-columns: 1fr; }
+    .pane { min-height: 580px; }
+    .source-pane { min-height: 640px; }
+    .output-pane { min-height: 620px; }
+    .messages { min-height: 230px; }
+  }
+  @media (max-width: 600px) {
+    .app { padding-inline: 9px; }
+    .topbar { min-height: 68px; gap: 9px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-subtitle { display: none; }
+    .privacy-pill { padding: 7px 8px; font-size: 9px; }
+    .document-name { width: 115px; padding-inline: 5px; font-size: 10px; }
+    .workspace { gap: 12px; padding-top: 12px; }
+    .pane { border-radius: 18px; }
+    .pane-head { min-height: 66px; padding: 12px; }
+    .pane-description { max-width: 200px; line-height: 1.4; }
+    .count-pill { padding: 5px 7px; font-size: 9px; }
+    .messages { padding: 16px 11px; }
+    .welcome { padding: 17px; }
+    .composer-wrap { padding: 10px 10px 8px; }
+    .composer textarea { min-height: 68px; }
+    .privacy-note { padding-inline: 12px; }
+    .output-actions { gap: 5px; }
+    .tool-button { padding-inline: 8px; font-size: 9px; }
+    .copy-note { margin: 10px; }
+    .footerline { font-size: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  /* Platform-native Aqua and Windows XP Bliss skins. */
+  body { position: relative; display: grid; place-items: center; color: #26384b; overflow: hidden; background: #78bee9; }
+  body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  html[data-os="mac"] body { background: linear-gradient(180deg,#65aeda 0%,#b9e6f8 54%,#77badb 100%); }
+  html[data-os="mac"] body::before { background: radial-gradient(ellipse at 17% 22%,#fff9 0 5%,transparent 20%),radial-gradient(ellipse at 77% 31%,#fff8 0 7%,transparent 22%),linear-gradient(180deg,transparent 66%,#2f8caf36 67%,transparent 72%); }
+  html[data-os="mac"] body::after { opacity: .2; background: repeating-linear-gradient(175deg,transparent 0 22px,#eaffff 23px 24px,transparent 25px 39px); mask-image: linear-gradient(transparent 55%,black); }
+  html[data-os="windows"] body { background: linear-gradient(180deg,#64b9ef 0%,#a9ddf7 48%,#c9ebfa 60%,#7ebe49 61%,#3c9a2f 100%); }
+  html[data-os="windows"] body::before { background: radial-gradient(ellipse at 74% 17%,#fff9 0 5%,transparent 15%),radial-gradient(ellipse at 23% 26%,#fff9 0 7%,transparent 18%),radial-gradient(ellipse at 37% 87%,#a9d451 0 17%,transparent 37%),radial-gradient(ellipse at 83% 93%,#76bd32 0 23%,transparent 48%); }
+  html[data-os="windows"] body::after { inset: auto -8% -18%; height: 43%; border-radius: 53% 47% 0 0 / 18% 28% 0 0; transform: rotate(-3deg); background: linear-gradient(175deg,#83c63c 0%,#3f9b2d 55%,#287d25 100%); box-shadow: 0 -10px 25px #397d3440; }
+  .app { position: relative; z-index: 1; width: min(1660px,calc(100% - 48px)); height: min(1050px,calc(100vh - 64px)); height: min(1050px,calc(100dvh - 64px)); min-height: 540px; padding: 0 9px 8px; border: 1px solid #72899d; border-radius: 11px; background: linear-gradient(#f3f7fa,#dce5ed); box-shadow: 0 22px 60px #12385750, inset 0 1px #fff; }
+  .os-menubar { height: 27px; display: flex; align-items: center; gap: 13px; padding: 0 10px; border-bottom: 1px solid #a5b1be; color: #26333f; background: linear-gradient(#fff,#e2e8ee); font: 11px/1 "Lucida Grande",-apple-system,sans-serif; }
+  .menu-glyph { color: #3484bd; font-size: 13px; }
+  .os-menubar strong { font-weight: 700; }
+  .menu-items { color: #3f4b56; }
+  .os-menubar time { margin-left: auto; color: #465767; font-size: 10px; }
+  .help-trigger { border:0; border-radius:4px; padding:5px 7px; color:inherit; background:transparent; font:inherit; cursor:pointer; }
+  .help-trigger:hover,.help-trigger[aria-expanded="true"] { color:#123f63; background:#dcecf7; }
+  .help-trigger:focus-visible { outline:2px solid #3489b7; outline-offset:1px; }
+  .window-help-trigger { display:none; }
+  .help-menu { position:absolute; top:30px; left:250px; z-index:40; width:min(440px,calc(100% - 28px)); max-height:min(72vh,620px); overflow:auto; padding:14px; border:1px solid #9cacb7; border-radius:10px; color:#283b49; background:#fffefa; box-shadow:0 12px 32px #102b4438,inset 0 1px #fff; }
+  .help-menu[hidden] { display:none !important; }
+  .help-menu-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .help-menu-head strong { font-size:16px; }
+  .help-close { min-width:34px; min-height:34px; border:1px solid #d4dfe5; border-radius:7px; color:#486176; background:#f8fbfc; font-size:19px; cursor:pointer; }
+  .help-faq { border-top:1px solid #e5e9eb; }
+  .help-faq summary { position:relative; min-height:44px; display:flex; align-items:center; padding:8px 25px 8px 2px; color:#294d65; font-size:15px; font-weight:700; line-height:1.35; cursor:pointer; list-style:none; }
+  .help-faq summary::-webkit-details-marker { display:none; }
+  .help-faq summary::after { position:absolute; right:5px; content:"＋"; color:#55778b; font-size:16px; }
+  .help-faq[open] summary::after { content:"−"; }
+  .help-faq summary:focus-visible { outline:2px solid #3489b7; outline-offset:1px; }
+  .help-faq p { margin:0 0 14px; color:#526774; font-size:14px; line-height:1.55; }
+  html[data-os="mac"] .help-menu { border-color:#9bb4c3; border-radius:13px; background:linear-gradient(#fff,#f8fcfe); }
+  html[data-os="mac"] .help-trigger { border-radius:6px; }
+  html[data-os="windows"] .window-help-trigger { display:inline-flex; align-items:center; min-height:27px; margin-left:auto; padding:0 9px; border:1px solid #9bc2eb; border-radius:3px; color:#fff; background:linear-gradient(#4b99f2,#1764c4); font:12px Tahoma,Arial,sans-serif; text-shadow:0 1px #174c92; }
+  html[data-os="windows"] .help-menu { top:35px; left:auto; right:8px; border:1px solid #668bb0; border-radius:3px; color:#233b50; background:#f4f8fc; box-shadow:2px 4px 14px #183b6755; font-family:Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .help-faq summary { color:#174e84; font-family:Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .help-close { border-radius:3px; }
+  .windowbar { position: relative; height: 31px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border: 1px solid #9aa9b7; border-top: 0; color: #344452; background: linear-gradient(#f5f8fb 0%,#d8e0e8 48%,#bcc9d5 100%); box-shadow: inset 0 1px #fff; }
+  .window-caption { position: absolute; left: 50%; transform: translateX(-50%); color: #435464; font-size: 11px; font-weight: 700; }
+  .topbar { min-height: 54px; border-bottom: 1px solid #aab8c5; background: linear-gradient(#fff,#ecf1f5); }
+  .brand-mark { width: 34px; height: 34px; border: 1px solid #32844e; border-radius: 9px; color: #fff; background: linear-gradient(#76cf83,#319f5b); box-shadow: 0 1px #fff,inset 0 1px #c2f2c4; }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-name { color: #172f43; font: 700 13px/1.2 "Lucida Grande",-apple-system,sans-serif; letter-spacing: 0; }
+  .brand-subtitle { color: #647383; font-size: 10px; }
+  .privacy-pill { border-color: #b4c3cf; color: #4b6576; background: linear-gradient(#fff,#e8f1f7); box-shadow: inset 0 1px #fff; }
+  .privacy-dot { background: #499c65; }
+  .document-name { border-color: #c0cbd4; border-radius: 4px; color: #394f60; background: #fff; box-shadow: inset 0 1px 3px #61788a26; }
+  .document-name:focus { border-color: #6cadd9; box-shadow: 0 0 0 2px #7dc4f054,inset 0 1px 3px #61788a26; }
+  .workspace { gap: 9px; padding-top: 9px; }
+  .pane { border: 1px solid #9daebc; border-radius: 6px; background: #fff; box-shadow: inset 0 1px #fff,0 1px 3px #50627620; }
+  .pane-head { min-height: 59px; gap: 9px; padding: 9px 12px; border-bottom: 1px solid #b4c1cb; background: linear-gradient(#fff,#e8eef3); }
+  .pane-icon { width: 28px; height: 28px; border: 1px solid #b8c5ce; border-radius: 5px; color: #2c77a7; background: linear-gradient(#fff,#e1edf5); box-shadow: inset 0 1px #fff; }
+  .pane-title { color: #24394b; font: 700 12px "Lucida Grande",-apple-system,sans-serif; letter-spacing: 0; }
+  .pane-description { color: #71808c; font-size: 10px; }
+  .count-pill { border: 1px solid #b8c7d1; border-radius: 10px; color: #526573; background: linear-gradient(#fff,#e8eef2); }
+  .messages { padding-top: 18px; }
+  .welcome { border: 1px solid #bfcbd4; border-radius: 8px; background: linear-gradient(#fff,#f2f7fa); box-shadow: inset 0 1px #fff; }
+  .welcome-mark { border: 1px solid #6aa1c5; border-radius: 7px; color: #fff; background: linear-gradient(#97c9e8,#5e9bc1); }
+  .welcome h2 { color: #29445a; font: 700 15px "Lucida Grande",-apple-system,sans-serif; letter-spacing: 0; }
+  .welcome p { color: #5d6f7d; }
+  .tip { border-color: #bfccd5; border-radius: 5px; color: #4f6474; background: linear-gradient(#fff,#eef3f7); }
+  .text-bubble { border-color: #bbc9d2; border-radius: 3px 8px 8px 8px; color: #263d4e; background: linear-gradient(#fff,#f5f8fa); }
+  .image-card { border-color: #b7c5cf; border-radius: 6px; background: #f7f9fa; }
+  .image-stage { background: repeating-linear-gradient(135deg,#f3f7f9 0 6px,#ebf1f4 6px 12px); }
+  .caption-input { border-color: #aab9c4; border-radius: 3px; box-shadow: inset 0 1px 3px #40546924; }
+  .download-image,.attach-button,.tool-button { border-color: #9eb1c0; border-radius: 4px; color: #334e61; background: linear-gradient(#fff 0%,#f3f7fa 45%,#d9e4ec 100%); box-shadow: inset 0 1px #fff,0 1px #aab9b9; }
+  .download-image:hover,.attach-button:hover,.tool-button:hover { border-color: #6e9dc1; background: linear-gradient(#fff,#d8edf9); }
+  .composer-wrap { border-top-color: #aebdc8; background: linear-gradient(#f3f6f8,#e6edf1); }
+  .composer { border-color: #a5b5c0; border-radius: 6px; box-shadow: inset 0 1px 4px #465b6a30; }
+  .composer:focus-within { border-color: #579bcc; box-shadow: 0 0 0 2px #68aee147,inset 0 1px 4px #465b6a30; }
+  .composer textarea { color: #233b4e; }
+  .attach-button { min-height: 30px; }
+  .send-button { border: 1px solid #387aa1; border-radius: 4px; color: #153e5a; background: linear-gradient(#e9f7ff 0%,#addcf5 48%,#73b6df 100%); box-shadow: inset 0 1px #fff,0 1px #7293a6; text-shadow: 0 1px #fff; }
+  .send-button:hover { background: linear-gradient(#fff,#93cfee); }
+  .send-button:active { box-shadow: inset 0 2px 4px #366b8c4a; }
+  .composer-hint,.privacy-note,.footerline { color: #71808b; }
+  .output-head .pane-icon { color: #367ca5; background: linear-gradient(#f9ffff,#dcecf6); }
+  .engine-pill { border: 1px solid #aabec9; border-radius: 9px; color: #477450; background: linear-gradient(#fff,#ecf5e8); }
+  .tool-button.primary { border-color: #36799d; color: #173f58; background: linear-gradient(#e9f8ff,#96cce9 52%,#70b4dd); box-shadow: inset 0 1px #fff,0 1px #809cac; text-shadow: 0 1px #fff; }
+  .code-meta { min-height: 35px; border-bottom: 1px solid #aab9c3; color: #455b6b; background: linear-gradient(#f9fbfc,#e3eaf0); }
+  .file-dot { border: 1px solid #9b7825; background: linear-gradient(#ffe98d,#e1b64c); }
+  .code-meta .code-status { color: #438453; }
+  .code-scroll { background: #fff; scrollbar-color: #b4c3cc #edf1f3; }
+  .code-block { color: #273a4b; font-size: 11px; }
+  .code-line::before { color: #9aa7b0; }
+  .tex-command { color: #236eaa; }
+  .tex-comment { color: #638262; }
+  .copy-note { margin: 10px; border-color: #bdc9d0; border-radius: 6px; color: #586c78; background: linear-gradient(#fff,#eef3f5); }
+  .copy-note b { color: #334b59; }
+  .toast { border-color: #6d8290; border-radius: 8px; color: #243d4d; background: linear-gradient(#fff,#eaf2f7); box-shadow: 0 4px 14px #18344840; }
+  .platform-bar { display: none; }
+
+  html[data-os="windows"] body { display: block; }
+  html[data-os="windows"] .app { width: min(1640px,calc(100% - 56px)); height: calc(100vh - 51px); height: calc(100dvh - 51px); min-height: 500px; margin: 8px auto 43px; padding: 0 8px 7px; border: 2px solid #245eb2; border-radius: 7px 7px 2px 2px; background: linear-gradient(#edf3fa,#cbd8e8); box-shadow: 2px 3px 0 #123c8050,0 14px 45px #123b6b35; }
+  html[data-os="windows"] .os-menubar { display: none; }
+  html[data-os="windows"] .windowbar { height: 35px; margin: -1px -1px 0; padding: 0 5px 0 8px; border: 1px solid #6ba4ed; border-radius: 5px 5px 0 0; color: #fff; background: linear-gradient(180deg,#3b8ef5 0%,#1766d0 36%,#0853b9 82%,#2877d9 100%); box-shadow: inset 0 1px #9bcbff; }
+  html[data-os="windows"] .window-caption { position: static; transform: none; margin-right: auto; color: #fff; font: 700 12px Tahoma,Arial,sans-serif; text-shadow: 1px 1px #174c92; }
+  html[data-os="windows"] .topbar { min-height: 52px; padding-inline: 8px; border: 1px solid #a3b7cd; background: linear-gradient(#fafcfe,#e4ebf2); }
+  html[data-os="windows"] .brand-name { font: 700 13px Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .brand-subtitle { font: 10px Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .pane { border-radius: 3px; }
+  html[data-os="windows"] .pane-head { color: #fff; border: 1px solid #6da1df; background: linear-gradient(#6bb2ed,#297dd3 52%,#1762bd); }
+  html[data-os="windows"] .pane-icon { border-color: #97c7ef; color: #fff; background: linear-gradient(#6caee6,#347dc4); }
+  html[data-os="windows"] .pane-title { color: #fff; font: 700 12px Tahoma,Arial,sans-serif; text-shadow: 0 1px #18599b; }
+  html[data-os="windows"] .pane-description { color: #e8f3ff; }
+  html[data-os="windows"] .count-pill { border-color: #a5cff1; color: #f3f8ff; background: linear-gradient(#6caee6,#347dc4); }
+  html[data-os="windows"] .composer-wrap { background: linear-gradient(#f5f7fa,#dfe7ef); }
+  html[data-os="windows"] .platform-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 5; height: 36px; display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-top: 1px solid #8cb6ef; color: white; background: linear-gradient(#3984e4 0%,#135abe 28%,#114ca5 75%,#2468ba 100%); box-shadow: 0 -2px 5px #16447c55; font: 11px Tahoma,Arial,sans-serif; text-shadow: 0 1px #174987; }
+  html[data-os="windows"] .start-button { height: 29px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px 0 7px; border: 1px solid #95d593; border-radius: 0 12px 12px 0; background: linear-gradient(#88d363,#44a830 52%,#238923); box-shadow: inset 0 1px #d5ffb9,1px 0 5px #072f5f; font: italic 700 13px Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .start-orb { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #b3e698; border-radius: 50%; color: #fff8cd; background: linear-gradient(#9fe16d,#399a27); font-size: 12px; }
+  html[data-os="windows"] .task-button { height: 27px; min-width: 170px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #6994d0; border-radius: 3px; background: linear-gradient(#2771cf,#185ab0); box-shadow: inset 0 1px #92b9ec; }
+  html[data-os="windows"] .task-leaf { color: #a9eea5; font-size: 14px; }
+  html[data-os="windows"] .tray-items { margin-left: auto; }
+  html[data-os="windows"] .platform-bar time { min-width: 55px; padding: 0 9px; text-align: center; }
+
+  @media (max-width: 930px) {
+    body { display: block; overflow: auto; }
+    .app,html[data-os="windows"] .app { width: calc(100% - 20px); height: auto; min-height: calc(100vh - 20px); min-height: calc(100dvh - 20px); margin: 10px auto; padding-bottom: 9px; }
+    .platform-bar { position: sticky !important; }
+    html[data-os="windows"] body { padding-bottom: 36px; }
+  }
+  @media (max-width: 600px) {
+    .app,html[data-os="windows"] .app { width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; padding-inline: 6px; border-radius: 0; }
+    .menu-items { display: none; }
+    .windowbar { height: 28px; }
+    .brand-subtitle { display: block; font-size: 9px; }
+    .topbar { gap: 6px; }
+  }
+
+
+  /* Readability and equation tools */
+  :root { --ink:#243d50; --muted:#506779; --faint:#687e8d; --paper:#d9ebf7; --panel:#fff; --line:#b8c9d4; --accent-wash:#dceefa; --accent-blue:#17699f; --radius:10px; }
+  .topbar { gap:12px; }
+  .brand-name { font-size:18px; }
+  .brand-subtitle,.privacy-pill,.engine-pill,.document-name,.pane-description,.count-pill,
+  .welcome p,.tip,.entry-meta,.entry-remove,.caption-label,.download-image,.image-filename,
+  .attach-button,.send-button,.composer-hint,.privacy-note,.tool-button,.code-meta,
+  .copy-note,.footerline,.window-caption,.os-menubar,.image-mode-label,.equation-status,
+  .equation-editor-label,.recognize-button { font-size:14px; }
+  .pane-title { font-size:17px; }
+  .welcome h2 { font-size:21px; }
+  .text-bubble,.composer textarea,.caption-input,.equation-editor { font-size:16px; }
+  .code-block { font-size:15px; line-height:1.8; }
+  .copy-note { line-height:1.6; }
+  .privacy-note { line-height:1.5; }
+  .privacy-note a { color:#145f94; text-underline-offset:2px; }
+  .entry-avatar { color:#145f94; background:#dceefa; font-size:12px; }
+  .pane-icon { color:#17699f; }
+  .welcome-mark { color:#145f94; background:#dceefa; }
+  .image-mode { display:flex; align-items:center; gap:10px; padding:0 12px 12px; }
+  .image-mode-label { display:flex; align-items:center; gap:10px; color:var(--muted); }
+  .image-mode select { min-height:42px; max-width:100%; padding:7px 34px 7px 10px; border:1px solid #96adbb; border-radius:7px; color:#243d50; background:#fff; font:inherit; }
+  .equation-panel { display:grid; gap:9px; padding:0 12px 12px; }
+  .equation-editor-label { display:grid; gap:6px; color:var(--muted); }
+  .equation-editor { width:100%; min-height:76px; padding:10px; border:1px solid #96adbb; border-radius:7px; color:#172f40; background:#fff; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; line-height:1.55; resize:vertical; }
+  .equation-status { color:#506779; line-height:1.4; }
+  .recognize-button { justify-self:start; min-height:42px; padding:6px 12px; border:1px solid #8daebf; border-radius:7px; color:#174e70; background:linear-gradient(#fff,#e4f1f8); cursor:pointer; }
+  .recognize-button:hover { background:#dceefa; }
+  .image-mode select:focus-visible,.equation-editor:focus-visible,.recognize-button:focus-visible { outline:3px solid #3489b7; outline-offset:2px; }
+  .caption-input:focus,.composer:focus-within { border-color:#3489b7; box-shadow:0 0 0 3px #3489b71c; }
+  :focus-visible { outline-color:#3489b7 !important; }
+  html[data-os="windows"] .brand-name { font-size:17px; }
+  html[data-os="windows"] .brand-subtitle { font-size:14px; }
+  html[data-os="windows"] .pane-title { font-size:16px; }
+  html[data-os="windows"] .window-caption { font-size:14px; }
+  @media (max-width:600px) {
+    .app,html[data-os="windows"] .app { padding-inline:8px; }
+    .brand-subtitle { display:block; font-size:13px; }
+    .topbar { min-height:76px; flex-wrap:wrap; padding-block:8px; }
+    .brand-name { font-size:17px; }
+    .privacy-pill { font-size:13px; padding:7px 8px; }
+    .document-name { width:130px; font-size:14px; }
+    .pane-title { font-size:16px; }
+    .pane-description,.count-pill,.tool-button,.footerline { font-size:13px; }
+    .pane-head { min-height:76px; }
+    .copy-note,.privacy-note,.composer-hint,.entry-meta,.caption-label,.image-filename,.download-image { font-size:13px; }
+    .workspace { grid-template-columns:minmax(0,1fr); }
+  }
+
+
+  /* Keep every supporting label comfortable to read, including narrow screens. */
+  :root { --shadow: 0 2px 10px #29475d20; }
+  .brand-subtitle,.privacy-pill,.engine-pill,.document-name,.pane-description,.count-pill,
+  .welcome p,.tip,.entry-meta,.entry-remove,.caption-label,.download-image,.image-filename,
+  .attach-button,.send-button,.composer-hint,.privacy-note,.tool-button,.code-meta,
+  .copy-note,.footerline,.window-caption,.os-menubar,.os-menubar time,.menu-items,
+  .platform-bar,.start-button,.task-button,.tray-items,.image-mode-label,.image-mode select,
+  .equation-status,.equation-editor-label,.recognize-button,.toast,#shortcutKeys kbd {
+    font-size: 15px !important;
+  }
+  .entry-avatar { font-size: 13px; }
+  .code-block { font-size: 16px; }
+  .code-meta,.copy-note,.privacy-note,.composer-hint,.footerline { line-height: 1.5; }
+
+
+  /* Keep the Aqua and Bliss surfaces readable without tiny helper labels. */
+  html[data-os] .brand-subtitle,
+  html[data-os] .privacy-pill,
+  html[data-os] .engine-pill,
+  html[data-os] .document-name,
+  html[data-os] .pane-description,
+  html[data-os] .count-pill,
+  html[data-os] .welcome p,
+  html[data-os] .tip,
+  html[data-os] .entry-meta,
+  html[data-os] .entry-remove,
+  html[data-os] .caption-label,
+  html[data-os] .download-image,
+  html[data-os] .image-filename,
+  html[data-os] .attach-button,
+  html[data-os] .send-button,
+  html[data-os] .composer-hint,
+  html[data-os] .privacy-note,
+  html[data-os] .tool-button,
+  html[data-os] .code-meta,
+  html[data-os] .copy-note,
+  html[data-os] .footerline,
+  html[data-os] .window-caption,
+  html[data-os] .os-menubar,
+  html[data-os] .os-menubar time,
+  html[data-os] .image-mode-label,
+  html[data-os] .equation-status,
+  html[data-os] .equation-editor-label,
+  html[data-os] .recognize-button { font-size: 14px; }
+  html[data-os] .entry-avatar { font-size: 14px; }
+  html[data-os] .pane-description,
+  html[data-os] .welcome p,
+  html[data-os] .image-filename,
+  html[data-os] .equation-status,
+  html[data-os] .copy-note,
+  html[data-os] .footerline { line-height: 1.5; }
+  html[data-os] .code-meta { background: #29404f; border-bottom-color: #516574; color: #e1e9ee; }
+  html[data-os] .code-scroll { background: #1d303b; scrollbar-color: #607683 #1d303b; }
+  html[data-os] .code-block { color: #edf3f6; }
+  html[data-os] .code-line::before { color: #9babb5; }
+  html[data-os] .tex-command { color: #a7d8f0; }
+  html[data-os] .tex-comment { color: #b6c5b3; }
+  html[data-os] .toast { background: #29404f; }
+  .image-mode-menu { position: relative; display: inline-block; z-index: 4; }
+  .image-mode-trigger { min-height: 44px; display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px; border: 1px solid #8da9b7; border-radius: 7px; color: #243d50; background: linear-gradient(#fff,#e7f0f5); font: inherit; cursor: pointer; }
+  .image-mode-trigger::after { content: "▾"; color: #476879; font-size: 14px; }
+  .image-mode-options { position: absolute; top: calc(100% + 5px); left: 0; z-index: 30; min-width: 250px; display: grid; gap: 3px; padding: 5px; border: 1px solid #8da9b7; border-radius: 8px; background: #fff; box-shadow: 0 8px 22px #19384c2b; }
+  .image-mode-options[hidden] { display: none !important; }
+  .image-mode-option { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid transparent; border-radius: 5px; color: #243d50; background: #fff; text-align: left; font: inherit; cursor: pointer; }
+  .image-mode-option:hover,.image-mode-option[aria-selected="true"] { border-color: #c4d7e1; background: #edf6fa; }
+  .image-mode-option[aria-selected="true"]::before { width: 1em; color: #347b55; content: "✓"; font-weight: 800; }
+  .image-mode-trigger:focus-visible,.image-mode-option:focus-visible { outline: 3px solid #3489b7; outline-offset: 2px; }
+  .editor-guidance { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid #d5e0e6; color:#506779; background:linear-gradient(#fff,#f1f6f9); font-size:14px; line-height:1.4; }
+  .editor-guidance strong { color:#243d50; }
+  .caret-position { flex:0 0 auto; color:#52788c; font:13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .insertion-preview { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; padding:10px 14px; border-bottom:1px solid #b8cbd5; background:#f4f9fc; }
+  .insertion-preview[hidden] { display:none !important; }
+  .preview-copy { min-width:0; display:grid; gap:3px; }
+  .preview-copy strong { color:#243d50; font-size:14px; }
+  .preview-copy span { color:#506779; font-size:13px; line-height:1.4; }
+  .insertion-preview pre { grid-column:1/-1; max-height:112px; overflow:auto; margin:0; padding:8px 10px; border:1px solid #c7d4da; border-radius:6px; color:#edf3f6; background:#233441; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .insertion-review { grid-column:1/-1; display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border:1px solid #dfbf7c; border-radius:7px; color:#634e22; background:#fff8e8; font-size:14px; line-height:1.4; }
+  .insertion-review[hidden] { display:none !important; }
+  .insertion-review input { width:17px; height:17px; flex:0 0 auto; margin:1px 0 0; accent-color:#397da0; }
+  .equation-status.is-warning { color:#895222; font-weight:700; }
+  .composer-hint code { color:#405f72; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .preview-actions { display:flex; align-items:center; gap:7px; }
+  .preview-actions button { min-height:38px; padding:6px 12px; border:1px solid #8da9b7; border-radius:7px; color:#243d50; background:linear-gradient(#fff,#e7f0f5); font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .preview-actions button.primary { color:#fff; border-color:#347ba5; background:#477f9e; }
+  .preview-actions button:disabled { cursor:not-allowed; opacity:.55; }
+  .preview-actions button:focus-visible { outline:3px solid #3489b7; outline-offset:2px; }
+  html[data-os="mac"] .editor-guidance { border-bottom-color:#c2dce9; background:linear-gradient(#fff,#edf7fc); }
+  html[data-os="mac"] .preview-actions button { border-radius:11px; }
+  html[data-os="windows"] .editor-guidance { border-bottom-color:#a8bdcf; background:linear-gradient(#f9fcff,#dce8f5); }
+  html[data-os="windows"] .preview-actions button { border-radius:4px; }
+  .image-mode { position: relative; z-index: 2; }
+  .image-mode-label { flex-wrap: wrap; }
+  .equation-editor { min-height: 108px; }
+  @media (max-width:600px) {
+    .editor-guidance { align-items:flex-start; flex-direction:column; gap:4px; padding:9px 12px; }
+    .insertion-preview { grid-template-columns:minmax(0,1fr); }
+    .preview-actions { justify-content:flex-end; }
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="os-menubar"><span class="menu-glyph" aria-hidden="true">◉</span><strong>lube for latex</strong><span class="menu-items">File&nbsp;&nbsp; Edit&nbsp;&nbsp; Format&nbsp;&nbsp; View&nbsp;&nbsp; Window&nbsp;&nbsp;<button class="help-trigger" id="menuHelpTrigger" type="button" aria-haspopup="dialog" aria-controls="helpMenu" aria-expanded="false">Help</button></span><time id="macClock"></time></div>
+  <div class="windowbar"><span class="window-caption">lube for latex</span><button class="help-trigger window-help-trigger" id="windowHelpTrigger" type="button" aria-haspopup="dialog" aria-controls="helpMenu" aria-expanded="false">Help</button></div>
+  <section class="help-menu" id="helpMenu" role="dialog" aria-label="Help and frequently asked questions" hidden>
+    <div class="help-menu-head"><strong>Help · Frequently asked questions</strong><button class="help-close" id="closeHelpMenu" type="button" aria-label="Close help">×</button></div>
+    <details class="help-faq"><summary>How do I put new content exactly where I want?</summary><p>Click in the LaTeX editor to place the blinking cursor. Add text or choose material on the left, review the preview, then select “Insert at cursor.” Your own typing, deletion, and edits stay in the editor.</p></details>
+    <details class="help-faq"><summary>Which files and images can I add?</summary><p>Add Files accepts text, Markdown, LaTeX, CSV, TSV, reStructuredText, and log files. Add Images and image paste accept PNG or JPEG. Each new item opens a LaTeX preview before you insert it.</p></details>
+    <details class="help-faq"><summary>How reliable is formula extraction?</summary><p>Formula recognition can make mistakes, especially on crowded images with several small equations. Review and correct its output before inserting it. A clearer crop with one larger formula is a useful next check, but image complexity alone does not prove why a result failed.</p></details>
+    <details class="help-faq"><summary>Do my notes or images leave this device?</summary><p>Your notes, files, and images stay in this browser page. FormulaNet is downloaded for on-device recognition; formula accuracy still needs checking.</p></details>
+    <details class="help-faq"><summary>How do I use the result in Overleaf?</summary><p>Choose “Copy code” and paste the LaTeX into Overleaf yourself. If your document includes an image, download it from the left and upload that image into the same Overleaf project.</p></details>
+  </section>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">
+      <img src="./logo.svg" alt="">
+    </div>
+    <div class="brand-copy"><div class="brand-name">lube for latex</div><div class="brand-subtitle">a simple flow from thought to typeset page</div></div>
+    <div class="top-spacer"></div>
+    <div class="privacy-pill" title="This prototype works entirely in this browser tab"><span class="privacy-dot"></span> <span id="platformLabel">On this Mac</span></div>
+    <label class="sr-only" for="documentName">Document title</label>
+    <input class="document-name" id="documentName" value="Untitled note" maxlength="90" aria-label="Document title">
+  </header>
+
+  <main class="workspace">
+    <section class="pane source-pane" aria-labelledby="sourceTitle">
+      <header class="pane-head">
+        <div class="pane-icon" aria-hidden="true">↳</div>
+        <div><h1 class="pane-title" id="sourceTitle">Your material</h1><p class="pane-description">Talk it out, paste a screenshot, or drop in a page of notes.</p></div>
+        <div class="pane-head-end"><span class="count-pill" id="contentCount">0 pieces</span></div>
+      </header>
+      <div class="messages" id="messages" aria-label="Document source material">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">↻</div>
+          <h2>Start anywhere.</h2>
+          <p>Add rough notes, a heading, a list, or a figure. lube for latex keeps each piece in order and turns it into a complete LaTeX article as you go.</p>
+          <div class="welcome-tips"><span class="tip">\section{Title}</span><span class="tip">- List item</span><span class="tip">Paste an image</span></div>
+        </div>
+        <div class="drop-hint" aria-hidden="true">Drop PNG or JPEG images here</div>
+      </div>
+      <div class="composer-wrap">
+        <form class="composer" id="composeForm">
+          <label class="sr-only" for="messageInput">Text to add to the document</label>
+          <textarea id="messageInput" placeholder="Write a thought, paste your notes, or add a heading…" spellcheck="true"></textarea>
+          <div class="heading-tip" role="note">
+            LaTeX numbers sections and subsections automatically. Put each heading on its own line, then write its text below:
+            <code class="heading-example">\section{Main Section}
+\subsection{My Subsection}</code>
+          </div>
+          <div class="composer-actions">
+            <div class="attachment-controls">
+              <label class="attach-button" for="fileInput" role="button" tabindex="0" aria-label="Choose text, Markdown, LaTeX, or CSV files">
+                <span aria-hidden="true">＋</span> Add files
+              </label>
+              <input class="hidden-input" id="fileInput" type="file" accept=".txt,.md,.markdown,.tex,.csv,.tsv,.rst,.log,text/plain,text/markdown,text/csv" multiple>
+              <label class="attach-button" for="imageInput" role="button" tabindex="0" aria-label="Choose PNG or JPEG images">
+                <span aria-hidden="true">＋</span> Add images
+              </label>
+              <input class="hidden-input" id="imageInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple>
+              <span class="composer-hint-inline" id="pasteHint" style="color:#687b88;font-size:14px">Paste an image with ⌘V</span>
+            </div>
+            <button class="send-button" type="submit"><span aria-hidden="true">↗</span> Add to document</button>
+          </div>
+        </form>
+        <div class="composer-hint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
+      </div>
+      <div class="privacy-note">Your notes, files, and images stay on this device. FormulaNet downloads once (about 80 MB); your image is recognized here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
+    </section>
+
+    <section class="pane output-pane" aria-labelledby="outputTitle">
+      <header class="pane-head output-head">
+        <div class="pane-icon" aria-hidden="true">{ }</div>
+        <div><h2 class="pane-title" id="outputTitle">LaTeX output</h2><p class="pane-description">Edit the source directly, then copy it into Overleaf.</p><div class="engine-pill"><span aria-hidden="true">●</span> Works with PDFLaTeX</div></div>
+        <div class="pane-head-end output-actions">
+          <button class="tool-button" id="downloadTex" type="button" title="Download a .tex file">↓ .tex</button>
+          <button class="tool-button primary" id="copyTex" type="button">Copy code</button>
+        </div>
+      </header>
+      <div class="code-meta"><span class="file-dot"></span><span id="filenameLabel">untitled-note.tex</span><span class="code-status" id="codeStatus">Ready to copy</span></div>
+      <div class="editor-guidance"><span><strong>Click anywhere in the code</strong> to place the blinking cursor. New material will be previewed there.</span><span class="caret-position" id="caretPosition" aria-live="polite">Insertion point: preparing…</span></div>
+      <div class="insertion-preview" id="insertionPreview" hidden>
+        <div class="preview-copy"><strong id="insertionTitle">Preview before inserting</strong><span id="insertionHelp">Review the LaTeX, then choose where to add it.</span></div>
+        <div class="preview-actions"><button id="cancelInsertion" type="button">Cancel</button><button class="primary" id="insertAtCaret" type="button">Insert at cursor</button></div>
+        <label class="insertion-review" id="insertionReviewWrap" hidden><input id="insertionReviewConfirm" type="checkbox"><span>I checked the complete formula—including both ends, symbols, and punctuation—against the source image.</span></label>
+        <pre id="insertionPreviewCode" aria-label="LaTeX insertion preview"></pre>
+      </div>
+      <div class="code-scroll" id="codeScroll">
+        <textarea class="code-block" id="latexOutput" aria-label="Editable LaTeX source" spellcheck="false" wrap="off"></textarea>
+      </div>
+      <div class="copy-note"><span class="note-icon" aria-hidden="true">ⓘ</span><span><b>Using images?</b> Download each image from the left, then add it to your LaTeX project with the matching filename shown in the code. The generated <code>.tex</code> file references those image files.</span></div>
+    </section>
+  </main>
+  <div class="footerline"><span>lube for latex · local prototype</span><span>No account · Images stay on this device</span></div>
+</div>
+<footer class="platform-bar" aria-hidden="true"><span class="start-button"><b class="start-orb">✿</b><b>start</b></span><span class="task-button"><span class="task-leaf">↻</span>lube for latex</span><span class="tray-items">◖ ◉ ▴</span><time id="windowsClock"></time></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const rawPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+  const isWindows = /windows|win32|win64|winnt/i.test(rawPlatform);
+  document.documentElement.dataset.os = isWindows ? 'windows' : 'mac';
+  document.getElementById('platformLabel').textContent = isWindows ? 'On this PC' : 'On this Mac';
+  document.getElementById('pasteHint').textContent = isWindows ? 'Paste an image with Ctrl+V' : 'Paste an image with ⌘V';
+  document.getElementById('shortcutKeys').innerHTML = isWindows
+    ? '<kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>Enter</kbd>'
+    : '<kbd>⌘</kbd><kbd>↵</kbd>';
+  const clockFormat = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit' });
+  const paintClocks = () => {
+    const now = new Date();
+    const clock = document.getElementById(isWindows ? 'windowsClock' : 'macClock');
+    if (clock) clock.textContent = clockFormat.format(now);
+  };
+  paintClocks();
+  setInterval(paintClocks, 30000);
+
+  const blocks = [];
+  const documentOrder = [];
+  let nextImageNumber = 1;
+  let toastTimer;
+  const messages = document.getElementById('messages');
+  const welcome = document.getElementById('welcome');
+  const form = document.getElementById('composeForm');
+  const input = document.getElementById('messageInput');
+  const imageInput = document.getElementById('imageInput');
+  const fileInput = document.getElementById('fileInput');
+  const output = document.getElementById('latexOutput');
+  const titleInput = document.getElementById('documentName');
+  const count = document.getElementById('contentCount');
+  const filenameLabel = document.getElementById('filenameLabel');
+  const toast = document.getElementById('toast');
+  const copyButton = document.getElementById('copyTex');
+  const downloadButton = document.getElementById('downloadTex');
+  const caretPosition = document.getElementById('caretPosition');
+  const insertionPreview = document.getElementById('insertionPreview');
+  const insertionTitle = document.getElementById('insertionTitle');
+  const insertionHelp = document.getElementById('insertionHelp');
+  const insertionPreviewCode = document.getElementById('insertionPreviewCode');
+  const insertionReviewWrap = document.getElementById('insertionReviewWrap');
+  const insertionReviewConfirm = document.getElementById('insertionReviewConfirm');
+  const insertAtCaretButton = document.getElementById('insertAtCaret');
+  const cancelInsertionButton = document.getElementById('cancelInsertion');
+  const helpMenu = document.getElementById('helpMenu');
+  const helpTriggers = Array.from(document.querySelectorAll('.help-trigger'));
+  const closeHelpButton = document.getElementById('closeHelpMenu');
+  let activeHelpTrigger = null;
+  let lastSelectionStart = 0;
+  let lastSelectionEnd = 0;
+  let editorInitialized = false;
+  let pendingInsertion = null;
+  let generatedTitleLine = '';
+
+  function setHelpMenuOpen(open, trigger = activeHelpTrigger, restoreFocus = false) {
+    helpMenu.hidden = !open;
+    helpTriggers.forEach(button => button.setAttribute('aria-expanded', String(open)));
+    if (open) {
+      activeHelpTrigger = trigger;
+      requestAnimationFrame(() => helpMenu.querySelector('summary')?.focus());
+    } else if (restoreFocus && activeHelpTrigger) {
+      activeHelpTrigger.focus();
+      activeHelpTrigger = null;
+    }
+  }
+  helpTriggers.forEach(button => button.addEventListener('click', () => {
+    const opening = helpMenu.hidden;
+    setHelpMenuOpen(opening, button);
+  }));
+  helpTriggers.forEach(button => button.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); setHelpMenuOpen(true, button); }
+  }));
+  closeHelpButton.addEventListener('click', () => setHelpMenuOpen(false, activeHelpTrigger, true));
+  helpMenu.querySelectorAll('.help-faq').forEach(item => item.addEventListener('toggle', () => {
+    if (item.open) helpMenu.querySelectorAll('.help-faq').forEach(other => { if (other !== item) other.open = false; });
+  }));
+  document.addEventListener('pointerdown', event => {
+    if (!helpMenu.hidden && !helpMenu.contains(event.target) && !helpTriggers.includes(event.target)) setHelpMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !helpMenu.hidden) { event.preventDefault(); setHelpMenuOpen(false, activeHelpTrigger, true); }
+  });
+
+  const activeEquationBlocks = new Set();
+  const equationJobs = new Map();
+  let equationWorker = null;
+  let equationWorkerURL = null;
+  let equationWorkerReady = null;
+  let pageEquationRuntimePromise = null;
+  const equationWorkerSource = 'import { PreTrainedTokenizer, Tensor, VisionEncoderDecoderModel, cat, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5";\nenv.allowLocalModels = false;\nenv.useBrowserCache = true;\nenv.backends.onnx.wasm.proxy = true;\nconst MODEL = "alephpi/FormulaNet";\nlet model = null;\nlet tokenizer = null;\nlet loading = null;\nasync function loadModel() {\n  if (!loading) loading = (async () => {\n    model = await VisionEncoderDecoderModel.from_pretrained(MODEL, {\n      dtype: "fp32",\n      progress_callback: info => self.postMessage({type:"progress", loaded:info.loaded, total:info.total, file:info.file})\n    });\n    tokenizer = await PreTrainedTokenizer.from_pretrained(MODEL, {\n      progress_callback: info => self.postMessage({type:"progress", loaded:info.loaded, total:info.total, file:info.file})\n    });\n  })();\n  return loading;\n}\nasync function preprocess(file) {\n  const bitmap = await createImageBitmap(file);\n  const source = new OffscreenCanvas(bitmap.width, bitmap.height);\n  const sourceContext = source.getContext("2d", {willReadFrequently:true});\n  sourceContext.fillStyle = "white";\n  sourceContext.fillRect(0, 0, source.width, source.height);\n  sourceContext.drawImage(bitmap, 0, 0);\n  bitmap.close();\n  const rgba = sourceContext.getImageData(0, 0, source.width, source.height).data;\n  const gray = new Uint8Array(source.width * source.height);\n  let dark = 0, light = 0, minimum = 255, maximum = 0;\n  for (let i = 0; i < gray.length; i++) {\n    const value = Math.round(0.299 * rgba[i*4] + 0.587 * rgba[i*4+1] + 0.114 * rgba[i*4+2]);\n    gray[i] = value;\n    value < 200 ? dark++ : light++;\n    if (value < minimum) minimum = value;\n    if (value > maximum) maximum = value;\n  }\n  if (dark >= light) {\n    for (let i = 0; i < gray.length; i++) gray[i] = 255 - gray[i];\n    const oldMin = minimum; minimum = 255 - maximum; maximum = 255 - oldMin;\n  }\n  let minX = source.width, minY = source.height, maxX = -1, maxY = -1;\n  if (maximum > minimum) {\n    const threshold = minimum + (maximum - minimum) * (200 / 255);\n    for (let y = 0; y < source.height; y++) for (let x = 0; x < source.width; x++) {\n      if (gray[y * source.width + x] < threshold) {\n        if (x < minX) minX = x;\n        if (x > maxX) maxX = x;\n        if (y < minY) minY = y;\n        if (y > maxY) maxY = y;\n      }\n    }\n  }\n  if (maxX < minX || maxY < minY) { minX=0; minY=0; maxX=source.width-1; maxY=source.height-1; }\n  const cropWidth = Math.max(1, maxX-minX+1), cropHeight = Math.max(1, maxY-minY+1);\n  const cropped = new OffscreenCanvas(cropWidth, cropHeight);\n  const cropContext = cropped.getContext("2d");\n  const cropData = cropContext.createImageData(cropWidth, cropHeight);\n  for (let y=0; y<cropHeight; y++) for (let x=0; x<cropWidth; x++) {\n    const value=gray[(y+minY)*source.width+x+minX], i=(y*cropWidth+x)*4;\n    cropData.data[i]=value; cropData.data[i+1]=value; cropData.data[i+2]=value; cropData.data[i+3]=255;\n  }\n  cropContext.putImageData(cropData,0,0);\n  const scale=Math.min(384/cropWidth,384/cropHeight);\n  const resizedWidth=Math.max(1,Math.round(cropWidth*scale));\n  const resizedHeight=Math.max(1,Math.round(cropHeight*scale));\n  const target=new OffscreenCanvas(384,384), targetContext=target.getContext("2d",{willReadFrequently:true});\n  targetContext.fillStyle="black"; targetContext.fillRect(0,0,384,384);\n  targetContext.imageSmoothingEnabled=true;\n  targetContext.drawImage(cropped,Math.floor((384-resizedWidth)/2),Math.floor((384-resizedHeight)/2),resizedWidth,resizedHeight);\n  const pixels=targetContext.getImageData(0,0,384,384).data, normalized=new Float32Array(384*384);\n  for(let i=0;i<normalized.length;i++) normalized[i]=(pixels[i*4]/255-0.7931)/0.1738;\n  return { values: normalized, imageMetrics: { cropWidth, cropHeight, resizedWidth, resizedHeight, aspectRatio: cropWidth / cropHeight } };\n}\nself.onmessage = async event => {\n  const data=event.data;\n  if(data.type==="init") {\n    if(typeof OffscreenCanvas==="undefined" || typeof createImageBitmap!=="function") { self.postMessage({type:"init-error",error:"This browser needs a newer version with OffscreenCanvas and createImageBitmap."}); return; }\n    try { await loadModel(); self.postMessage({type:"ready"}); }\n    catch(error) { self.postMessage({type:"init-error",error:String(error && error.message || error)}); }\n  }\n  if(data.type==="recognize") {\n    try {\n      await loadModel();\n      const prepared=await preprocess(data.file);\n      const tensor=new Tensor("float32",prepared.values,[1,1,384,384]);\n      const pixels=cat([tensor,tensor,tensor],1);\n      const result=await model.generate({inputs:pixels});\n      const latex=tokenizer.batch_decode(result,{skip_special_tokens:true})[0] || "";\n      self.postMessage({type:"result",id:data.id,latex,imageMetrics:prepared.imageMetrics});\n    } catch(error) { self.postMessage({type:"job-error",id:data.id,error:String(error && error.message || error)}); }\n  }\n};';
+
+  function equationDraftWarning(latex, imageMetrics = null) {
+    const text = String(latex || '').trim();
+    if (!text) return '';
+    const warnings = [];
+    const quadCount = (text.match(/\\q?quad\b/g) || []).length;
+    const hasArray = /\\begin\s*\{\s*array\s*\}/.test(text);
+    if (quadCount >= 8 && (hasArray || quadCount / Math.max(1, text.length / 8) >= 1)) {
+      warnings.push('The result contains repeated spacing commands instead of a readable formula.');
+    }
+    const tildeCount = (text.match(/~|\\tilde\b|\\widetilde\b/g) || []).length;
+    if (tildeCount >= 8 && hasArray && !warnings.some(message => message.includes('spacing commands'))) {
+      warnings.push('The result contains repeated spacing markers and may be malformed.');
+    }
+    if (imageMetrics && Number(imageMetrics.resizedHeight) > 0 && Number(imageMetrics.resizedHeight) < 88) {
+      warnings.push('The formula was reduced to a very short image for recognition, so symbols may have changed or dropped.');
+    }
+    if (/\\(?:mathrm|text)\s*\{[^}]{1,70}\}\s*;/i.test(text)) {
+      warnings.push('A semicolon follows a text label; compare that punctuation with the source image.');
+    }
+    if (/(?:\\math(?:rm|it|bf)\s*\{)?[A-Za-z](?:\s+[A-Za-z]){3,}\s*\}?/.test(text)) {
+      warnings.push('Some letters are split apart in a text label, which can indicate a recognition error.');
+    }
+    let depth = 0;
+    let escaped = false;
+    for (const character of text) {
+      if (escaped) { escaped = false; continue; }
+      if (character === '\\') { escaped = true; continue; }
+      if (character === '{') depth++;
+      if (character === '}' && --depth < 0) {
+        warnings.push('The returned LaTeX has unmatched braces and may be incomplete.');
+        break;
+      }
+    }
+    if (depth > 0) warnings.push('The returned LaTeX has unmatched braces and may be incomplete.');
+    return [...new Set(warnings)].join(' ');
+  }
+
+  function setEquationStatus(block, message) {
+    block.equationStatus = message;
+    const node = document.getElementById(`equation-status-${block.id}`);
+    if (node) {
+      node.textContent = message;
+      node.classList.toggle('is-warning', Boolean(block.equationUnreliable));
+    }
+  }
+
+  function getEquationWorker() {
+    if (equationWorkerReady) return equationWorkerReady;
+    if (!window.isSecureContext) {
+      return Promise.reject(new Error('Formula recognition needs HTTPS or localhost.'));
+    }
+    const missing = ['Worker', 'OffscreenCanvas', 'createImageBitmap'].filter(feature => !(feature in window));
+    if (missing.length) {
+      return Promise.reject(new Error(`This browser is missing ${missing.join(', ')}. Update it or enter the LaTeX below.`));
+    }
+    equationWorkerReady = new Promise((resolve, reject) => {
+      try {
+        equationWorkerURL = URL.createObjectURL(new Blob([equationWorkerSource], { type: 'text/javascript' }));
+        equationWorker = new Worker(equationWorkerURL, { type: 'module' });
+        equationWorker.onmessage = event => {
+          const data = event.data || {};
+          if (data.type === 'progress') {
+            const percent = data.total && Number.isFinite(data.loaded) ? Math.max(0, Math.min(100, Math.round(data.loaded * 100 / data.total))) : null;
+            activeEquationBlocks.forEach(block => setEquationStatus(block, percent === null
+              ? 'Loading the equation model for first use (about 80 MB)…'
+              : `Loading the equation model for first use… ${percent}%`));
+          } else if (data.type === 'ready') {
+            resolve(equationWorker);
+          } else if (data.type === 'init-error') {
+            reject(new Error(data.error || 'The equation model could not load.'));
+          } else if (data.type === 'result' || data.type === 'job-error') {
+            const job = equationJobs.get(data.id);
+            if (!job) return;
+            equationJobs.delete(data.id);
+            data.type === 'result' ? job.resolve({ latex: data.latex, imageMetrics: data.imageMetrics || null }) : job.reject(new Error(data.error || 'Formula recognition failed.'));
+          }
+        };
+        equationWorker.onerror = event => {
+          const location = event.filename ? ` ${event.filename}${event.lineno ? `:${event.lineno}` : ''}` : '';
+          const message = event.message || 'The browser could not load the formula worker module.';
+          reject(new Error(`${message}${location}`));
+        };
+        equationWorker.postMessage({ type: 'init' });
+      } catch (error) { reject(error); }
+    });
+    equationWorkerReady.catch(() => {
+      if (equationWorker) equationWorker.terminate();
+      equationWorker = null;
+      if (equationWorkerURL) URL.revokeObjectURL(equationWorkerURL);
+      equationWorkerURL = null;
+      equationWorkerReady = null;
+    });
+    return equationWorkerReady;
+  }
+
+  async function getPageEquationRuntime() {
+    if (pageEquationRuntimePromise) return pageEquationRuntimePromise;
+    pageEquationRuntimePromise = (async () => {
+      const transformers = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5');
+      transformers.env.allowLocalModels = false;
+      transformers.env.useBrowserCache = true;
+      const runningFromFile = window.location.protocol === 'file:';
+      transformers.env.backends.onnx.wasm.proxy = !runningFromFile;
+      if (runningFromFile) transformers.env.backends.onnx.wasm.numThreads = 1;
+      const model = await transformers.VisionEncoderDecoderModel.from_pretrained('alephpi/FormulaNet', {
+        dtype: 'fp32',
+        progress_callback: info => {
+          const percent = info.total && Number.isFinite(info.loaded)
+            ? Math.max(0, Math.min(100, Math.round(info.loaded * 100 / info.total)))
+            : null;
+          activeEquationBlocks.forEach(block => setEquationStatus(block, percent === null
+            ? 'Loading the equation model for first use (about 80 MB)…'
+            : `Loading the equation model for first use… ${percent}%`));
+        }
+      });
+      const tokenizer = await transformers.PreTrainedTokenizer.from_pretrained('alephpi/FormulaNet');
+      return { transformers, model, tokenizer };
+    })();
+    pageEquationRuntimePromise.catch(() => { pageEquationRuntimePromise = null; });
+    return pageEquationRuntimePromise;
+  }
+
+  async function preprocessEquationImageOnPage(file) {
+    let imageSource;
+    let objectUrl = '';
+    if (typeof createImageBitmap === 'function') {
+      imageSource = await createImageBitmap(file);
+    } else {
+      objectUrl = URL.createObjectURL(file);
+      imageSource = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('This browser could not read the selected image.'));
+        image.src = objectUrl;
+      });
+    }
+    const width = imageSource.width || imageSource.naturalWidth;
+    const height = imageSource.height || imageSource.naturalHeight;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('This browser could not prepare the image for recognition.');
+    context.fillStyle = 'white';
+    context.fillRect(0, 0, width, height);
+    context.drawImage(imageSource, 0, 0);
+    if (typeof imageSource.close === 'function') imageSource.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+
+    const rgba = context.getImageData(0, 0, width, height).data;
+    const gray = new Uint8Array(width * height);
+    let dark = 0, light = 0, minimum = 255, maximum = 0;
+    for (let i = 0; i < gray.length; i++) {
+      const value = Math.round(0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2]);
+      gray[i] = value;
+      value < 200 ? dark++ : light++;
+      if (value < minimum) minimum = value;
+      if (value > maximum) maximum = value;
+    }
+    if (dark >= light) {
+      for (let i = 0; i < gray.length; i++) gray[i] = 255 - gray[i];
+      const oldMin = minimum;
+      minimum = 255 - maximum;
+      maximum = 255 - oldMin;
+    }
+    let minX = width, minY = height, maxX = -1, maxY = -1;
+    if (maximum > minimum) {
+      const threshold = minimum + (maximum - minimum) * (200 / 255);
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        if (gray[y * width + x] < threshold) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < minX || maxY < minY) { minX = 0; minY = 0; maxX = width - 1; maxY = height - 1; }
+    const cropWidth = Math.max(1, maxX - minX + 1);
+    const cropHeight = Math.max(1, maxY - minY + 1);
+    const crop = document.createElement('canvas');
+    crop.width = cropWidth;
+    crop.height = cropHeight;
+    const cropContext = crop.getContext('2d');
+    const cropPixels = cropContext.createImageData(cropWidth, cropHeight);
+    for (let y = 0; y < cropHeight; y++) for (let x = 0; x < cropWidth; x++) {
+      const value = gray[(y + minY) * width + x + minX];
+      const index = (y * cropWidth + x) * 4;
+      cropPixels.data[index] = cropPixels.data[index + 1] = cropPixels.data[index + 2] = value;
+      cropPixels.data[index + 3] = 255;
+    }
+    cropContext.putImageData(cropPixels, 0, 0);
+    const scale = Math.min(384 / cropWidth, 384 / cropHeight);
+    const resizedWidth = Math.max(1, Math.round(cropWidth * scale));
+    const resizedHeight = Math.max(1, Math.round(cropHeight * scale));
+    const target = document.createElement('canvas');
+    target.width = target.height = 384;
+    const targetContext = target.getContext('2d', { willReadFrequently: true });
+    targetContext.fillStyle = 'black';
+    targetContext.fillRect(0, 0, 384, 384);
+    targetContext.imageSmoothingEnabled = true;
+    targetContext.drawImage(crop, Math.floor((384 - resizedWidth) / 2), Math.floor((384 - resizedHeight) / 2), resizedWidth, resizedHeight);
+    const pixels = targetContext.getImageData(0, 0, 384, 384).data;
+    const normalized = new Float32Array(384 * 384);
+    for (let i = 0; i < normalized.length; i++) normalized[i] = (pixels[i * 4] / 255 - 0.7931) / 0.1738;
+    return { values: normalized, imageMetrics: { cropWidth, cropHeight, resizedWidth, resizedHeight, aspectRatio: cropWidth / cropHeight } };
+  }
+
+  async function recognizeOnPage(file) {
+    setEquationStatusForActive('Loading the local formula reader…');
+    const runtime = await getPageEquationRuntime();
+    const prepared = await preprocessEquationImageOnPage(file);
+    const tensor = new runtime.transformers.Tensor('float32', prepared.values, [1, 1, 384, 384]);
+    const pixels = runtime.transformers.cat([tensor, tensor, tensor], 1);
+    setEquationStatusForActive('Reading the formula on this device…');
+    const result = await runtime.model.generate({ inputs: pixels });
+    return { latex: runtime.tokenizer.batch_decode(result, { skip_special_tokens: true })[0] || '', imageMetrics: prepared.imageMetrics };
+  }
+
+  function setEquationStatusForActive(message) {
+    activeEquationBlocks.forEach(block => setEquationStatus(block, message));
+  }
+
+  async function recognizeWithWorker(file) {
+    const worker = await getEquationWorker();
+    return new Promise((resolve, reject) => {
+      const id = makeId();
+      equationJobs.set(id, { resolve, reject });
+      worker.postMessage({ type: 'recognize', id, file });
+    });
+  }
+
+  async function recognizeEquation(block) {
+    if (block.equationBusy) return;
+    block.equationBusy = true;
+    activeEquationBlocks.add(block);
+    setEquationStatus(block, 'Preparing on-device equation recognition…');
+    const button = document.getElementById(`recognize-equation-${block.id}`);
+    if (button) button.disabled = true;
+    try {
+      let recognition;
+      if (window.location.protocol === 'file:') {
+        setEquationStatus(block, 'Using the in-page reader for this local HTML file…');
+        recognition = await recognizeOnPage(block.file);
+      } else {
+        try {
+          setEquationStatus(block, 'Starting the background formula reader…');
+          recognition = await recognizeWithWorker(block.file);
+        } catch (workerError) {
+          setEquationStatus(block, 'Switching to the in-page formula reader…');
+          try {
+            recognition = await recognizeOnPage(block.file);
+          } catch (pageError) {
+            throw new Error(`${pageError.message || 'In-page recognition failed.'} Background reader: ${workerError.message || 'worker startup failed.'}`);
+          }
+        }
+      }
+      block.equationLatex = String(recognition?.latex || '').trim();
+      block.equationImageMetrics = recognition?.imageMetrics || null;
+      block.equationWarning = equationDraftWarning(block.equationLatex, block.equationImageMetrics);
+      block.equationUnreliable = Boolean(block.equationWarning);
+      block.equationReviewed = false;
+      setEquationStatus(block, block.equationUnreliable
+        ? `${block.equationWarning} Treat this as an unverified draft; compare it with the image before inserting.`
+        : (block.equationLatex ? 'Unverified recognition draft: compare the complete formula, symbols, and punctuation with the image before inserting.' : 'No formula was found. You can type or paste the LaTeX below.'));
+      renderMessages();
+      renderOutput();
+      if (pendingInsertion?.blockId === block.id) previewBlockInsertion(block);
+    } catch (error) {
+      const message = error && error.message ? error.message : 'Formula recognition did not run.';
+      setEquationStatus(block, `Recognition did not run. ${message} You can type or paste the LaTeX below.`);
+      showToast('Formula recognition did not finish. See the status above its LaTeX box.');
+    } finally {
+      block.equationBusy = false;
+      activeEquationBlocks.delete(block);
+      const currentButton = document.getElementById(`recognize-equation-${block.id}`);
+      if (currentButton) currentButton.disabled = false;
+      renderOutput();
+    }
+  }
+
+  const makeId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : `lube-${Date.now()}-${Math.random().toString(16).slice(2)}`);
+  const escapeLatex = value => String(value).replace(/[\\{}$&#%_^~]/g, character => ({
+    '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '$': '\\$', '&': '\\&', '#': '\\#', '%': '\\%', '_': '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}'
+  })[character]);
+
+  function inlineLatex(value) {
+    const parts = String(value).split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+    return parts.map(part => {
+      if (part.startsWith('**') && part.endsWith('**')) return `\\textbf{${escapeLatex(part.slice(2, -2))}}`;
+      if (part.startsWith('*') && part.endsWith('*')) return `\\emph{${escapeLatex(part.slice(1, -1))}}`;
+      if (part.startsWith('`') && part.endsWith('`')) return `\\texttt{${escapeLatex(part.slice(1, -1))}}`;
+      return escapeLatex(part);
+    }).join('');
+  }
+
+  function textToLatex(source) {
+    const lines = String(source).replace(/\r\n?/g, '\n').split('\n');
+    const result = [];
+    let paragraph = [];
+    let listMode = '';
+    const flushParagraph = () => {
+      if (paragraph.length) result.push(inlineLatex(paragraph.join(' ')));
+      paragraph = [];
+    };
+    const closeList = () => {
+      if (listMode) result.push(`\\end{${listMode}}`);
+      listMode = '';
+    };
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) { flushParagraph(); closeList(); continue; }
+      const latexHeading = line.match(/^\\(?:subsubsection|subsection|section)\*?\{.+\}$/);
+      if (latexHeading) {
+        flushParagraph(); closeList();
+        result.push(line);
+        continue;
+      }
+      const heading = line.match(/^(#{1,3})\s+(.+)$/);
+      if (heading) {
+        flushParagraph(); closeList();
+        const command = heading[1].length === 1 ? 'section' : heading[1].length === 2 ? 'subsection' : 'subsubsection';
+        result.push(`\\${command}{${inlineLatex(heading[2])}}`);
+        continue;
+      }
+      const bullet = line.match(/^[-*]\s+(.+)$/);
+      const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+      const wantedMode = bullet ? 'itemize' : numbered ? 'enumerate' : '';
+      if (wantedMode) {
+        flushParagraph();
+        if (listMode !== wantedMode) { closeList(); result.push(`\\begin{${wantedMode}}`); listMode = wantedMode; }
+        result.push(`\\item ${inlineLatex((bullet || numbered)[1])}`);
+      } else {
+        closeList();
+        paragraph.push(line);
+      }
+    }
+    flushParagraph(); closeList();
+    return result.join('\n\n');
+  }
+
+  function safeFilename(value) {
+    const base = String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 54);
+    return `${base || 'untitled-note'}.tex`;
+  }
+
+  function orderedBlocks() {
+    const byId = new Map(blocks.map(block => [block.id, block]));
+    return documentOrder.map(id => byId.get(id)).filter(Boolean);
+  }
+
+  function buildLatex() {
+    const title = titleInput.value.trim() || 'Untitled note';
+    const items = orderedBlocks();
+    const imageNames = items.filter(block => block.type === 'image' && block.mode !== 'equation').map(block => block.filename);
+    const lines = [
+      '% Generated with lube for latex',
+      '\\documentclass[11pt]{article}',
+      '\\usepackage[margin=1in]{geometry}',
+      '\\usepackage[T1]{fontenc}',
+      '\\usepackage[utf8]{inputenc}',
+      '\\usepackage{graphicx}',
+      '\\usepackage{amsmath}',
+      '\\usepackage{hyperref}',
+      '\\setlength{\\parskip}{0.65em}',
+      '\\setlength{\\parindent}{0pt}',
+      '',
+      `\\title{${escapeLatex(title)}}`,
+      '\\date{\\today}',
+      '',
+      '\\begin{document}',
+      '\\maketitle',
+      ''
+    ];
+    if (items.length) {
+      items.forEach(block => {
+        if (block.type === 'text') {
+          const converted = textToLatex(block.text);
+          if (converted) lines.push(converted, '');
+        } else if (block.mode === 'equation') {
+          const formula = (block.equationLatex || '').trim();
+          if (formula && block.equationReviewed) lines.push('\\begin{equation*}', formula, '\\end{equation*}', '');
+          else lines.push(`% Formula from ${block.filename} was withheld until its complete recognition draft is reviewed.`, '');
+        } else {
+          lines.push(
+            '\\begin{figure}[htbp]',
+            '\\centering',
+            `\\includegraphics[width=0.92\\linewidth]{${block.filename}}`,
+            `\\caption{${escapeLatex(block.caption || 'Image')}}`,
+            '\\end{figure}',
+            ''
+          );
+        }
+      });
+    }
+    if (imageNames.length) lines.splice(5, 0, `% Add these image files beside this .tex file: ${imageNames.join(', ')}`);
+    lines.push('\\end{document}', '');
+    return lines.join('\n');
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  }
+
+  function lineAtOffset(value, offset) {
+    return value.slice(0, Math.max(0, offset)).split('\n').length;
+  }
+
+  function rememberEditorSelection() {
+    lastSelectionStart = output.selectionStart ?? lastSelectionStart;
+    lastSelectionEnd = output.selectionEnd ?? lastSelectionEnd;
+    const startLine = lineAtOffset(output.value, lastSelectionStart);
+    const endLine = lineAtOffset(output.value, lastSelectionEnd);
+    caretPosition.textContent = lastSelectionStart === lastSelectionEnd
+      ? `Insertion point: line ${startLine}`
+      : `Selection: lines ${startLine}–${endLine}`;
+    refreshInsertionPreview();
+  }
+
+  function insertionTextAtSelection() {
+    if (!pendingInsertion || !pendingInsertion.latex) return '';
+    const value = output.value;
+    const start = Math.min(lastSelectionStart, value.length);
+    const end = Math.min(Math.max(start, lastSelectionEnd), value.length);
+    let text = pendingInsertion.latex.trim();
+    if (start > 0 && value[start - 1] !== '\n') text = `\n\n${text}`;
+    if (end < value.length && value[end] !== '\n') text += '\n\n';
+    return text;
+  }
+
+  function refreshInsertionPreview() {
+    if (!pendingInsertion || insertionPreview.hidden) return;
+    insertionPreviewCode.textContent = pendingInsertion.latex ? insertionTextAtSelection() : '';
+    if (pendingInsertion.latex) {
+      const startLine = lineAtOffset(output.value, lastSelectionStart);
+      const position = `This will replace the selected text at line ${startLine}. Click elsewhere in the editor to move the insertion point.`;
+      const review = pendingInsertion.warning || (pendingInsertion.requiresReview
+        ? 'OCR is only a draft. Check the whole formula, including punctuation and both ends, against the image.'
+        : 'Review the LaTeX, then choose where to add it.');
+      insertionHelp.textContent = `${review} ${position}`;
+    }
+  }
+
+  function updateInsertionReviewState() {
+    if (!pendingInsertion) return;
+    insertionReviewWrap.hidden = !pendingInsertion.requiresReview;
+    insertAtCaretButton.disabled = !pendingInsertion.latex || (pendingInsertion.requiresReview && !insertionReviewConfirm.checked);
+  }
+
+  function stageInsertion(latex, label, block = null, warning = '', requiresReview = false) {
+    const latexText = String(latex || '').trim();
+    pendingInsertion = { latex: latexText, label, blockId: block?.id || null, warning, requiresReview, reviewed: false };
+    insertionReviewConfirm.checked = false;
+    insertionPreview.hidden = false;
+    insertionTitle.textContent = requiresReview ? 'Check this formula draft' : `Preview · ${label}`;
+    insertionPreviewCode.textContent = pendingInsertion.latex ? insertionTextAtSelection() : '';
+    updateInsertionReviewState();
+    refreshInsertionPreview();
+    if (!pendingInsertion.latex) insertionHelp.textContent = 'There is no LaTeX to insert yet. Edit the formula on the left, then preview it again.';
+  }
+
+  function closeInsertionPreview({ restoreEditor = false } = {}) {
+    insertionPreview.hidden = true;
+    pendingInsertion = null;
+    if (restoreEditor) {
+      output.focus();
+      output.setSelectionRange(lastSelectionStart, lastSelectionEnd);
+      rememberEditorSelection();
+    }
+  }
+
+  function acceptInsertion() {
+    if (!pendingInsertion?.latex || (pendingInsertion.requiresReview && !insertionReviewConfirm.checked)) return;
+    if (pendingInsertion.requiresReview && pendingInsertion.blockId) {
+      const block = blocks.find(item => item.id === pendingInsertion.blockId);
+      if (block?.mode === 'equation') {
+        block.equationReviewed = true;
+        block.equationStatus = 'Marked reviewed against the source image before insertion. Recognition may still contain errors.';
+        setEquationStatus(block, block.equationStatus);
+      }
+    }
+    const start = Math.min(lastSelectionStart, output.value.length);
+    const end = Math.min(Math.max(start, lastSelectionEnd), output.value.length);
+    const insertion = insertionTextAtSelection();
+    output.setRangeText(insertion, start, end, 'end');
+    closeInsertionPreview();
+    output.focus();
+    rememberEditorSelection();
+    document.getElementById('codeStatus').textContent = 'Edited just now';
+  }
+
+  insertAtCaretButton.addEventListener('click', acceptInsertion);
+  insertionReviewConfirm.addEventListener('change', () => {
+    if (pendingInsertion) pendingInsertion.reviewed = insertionReviewConfirm.checked;
+    updateInsertionReviewState();
+  });
+  cancelInsertionButton.addEventListener('click', () => closeInsertionPreview({ restoreEditor: true }));
+  ['click', 'select', 'keyup', 'mouseup', 'input', 'blur'].forEach(type => output.addEventListener(type, rememberEditorSelection));
+  output.addEventListener('input', () => { document.getElementById('codeStatus').textContent = 'Edited just now'; });
+
+  function renderOutput() {
+    if (!editorInitialized) {
+      output.value = buildLatex();
+      editorInitialized = true;
+      generatedTitleLine = `\\title{${escapeLatex(titleInput.value.trim() || 'Untitled note')}}`;
+      const bodyStart = output.value.indexOf('\\end{document}');
+      lastSelectionStart = bodyStart >= 0 ? bodyStart : output.value.length;
+      lastSelectionEnd = lastSelectionStart;
+      output.focus({ preventScroll: true });
+      output.setSelectionRange(lastSelectionStart, lastSelectionEnd);
+    }
+    filenameLabel.textContent = safeFilename(titleInput.value);
+    count.textContent = `${blocks.length} ${blocks.length === 1 ? 'piece' : 'pieces'}`;
+    if (!pendingInsertion) document.getElementById('codeStatus').textContent = blocks.length ? 'Ready to edit' : 'Ready to copy';
+    copyButton.disabled = false;
+    downloadButton.disabled = false;
+    rememberEditorSelection();
+  }
+
+  function insertLatexForBlock(block, { includeUnreviewedFormula = false } = {}) {
+    if (block.type === 'text') return textToLatex(block.text);
+    if (block.mode === 'equation') {
+      if (!block.equationLatex || (!includeUnreviewedFormula && !block.equationReviewed)) return '';
+      return `\\begin{equation*}\n${block.equationLatex.trim()}\n\\end{equation*}`;
+    }
+    return [
+      '\\begin{figure}[htbp]',
+      '\\centering',
+      `\\includegraphics[width=0.92\\linewidth]{${block.filename}}`,
+      `\\caption{${escapeLatex(block.caption || 'Image')}}`,
+      '\\end{figure}'
+    ].join('\n');
+  }
+
+  function previewBlockInsertion(block) {
+    const isFormula = block.type === 'image' && block.mode === 'equation';
+    const warning = isFormula ? (block.equationWarning || '') : '';
+    const latex = insertLatexForBlock(block, { includeUnreviewedFormula: isFormula });
+    stageInsertion(latex, block.type === 'text' ? 'text' : (isFormula ? 'formula' : 'image figure'), block, warning, isFormula && Boolean(block.equationLatex));
+  }
+
+  function syncTitleInEditor() {
+    if (!editorInitialized) return;
+    const nextTitleLine = `\\title{${escapeLatex(titleInput.value.trim() || 'Untitled note')}}`;
+    const index = output.value.indexOf(generatedTitleLine);
+    if (index >= 0) {
+      output.setRangeText(nextTitleLine, index, index + generatedTitleLine.length, 'preserve');
+      generatedTitleLine = nextTitleLine;
+      rememberEditorSelection();
+    }
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function removeBlock(id) {
+    const index = blocks.findIndex(block => block.id === id);
+    if (index < 0) return;
+    const [removed] = blocks.splice(index, 1);
+    const documentIndex = documentOrder.indexOf(id);
+    if (documentIndex >= 0) documentOrder.splice(documentIndex, 1);
+    if (removed.type === 'image') URL.revokeObjectURL(removed.url);
+    renderMessages();
+    renderOutput();
+  }
+
+  function renderMessages() {
+    messages.querySelectorAll('.entry').forEach(entry => entry.remove());
+    welcome.hidden = blocks.length > 0;
+    blocks.forEach(block => {
+      const article = document.createElement('article');
+      article.className = `entry ${block.type}-entry`;
+      const meta = document.createElement('div');
+      meta.className = 'entry-meta';
+      const avatar = document.createElement('span');
+      avatar.className = 'entry-avatar';
+      avatar.textContent = block.type === 'image' ? '◉' : 'T';
+      const label = document.createElement('span');
+      label.textContent = block.type === 'image' ? `Image · ${block.filename}` : (block.sourceFile ? `File · ${block.sourceFile}` : 'Text');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'entry-remove';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', `Remove ${block.type === 'image' ? block.filename : 'text block'}`);
+      remove.addEventListener('click', () => removeBlock(block.id));
+      meta.append(avatar, label, remove);
+      article.append(meta);
+
+      if (block.type === 'text') {
+        const bubble = document.createElement('div');
+        bubble.className = 'text-bubble';
+        bubble.textContent = block.text;
+        article.append(bubble);
+      } else {
+        const card = document.createElement('div');
+        card.className = 'image-card';
+        const stage = document.createElement('div');
+        stage.className = 'image-stage';
+        const image = document.createElement('img');
+        image.src = block.url;
+        image.alt = block.caption || 'Added document image';
+        stage.append(image);
+        const modeRow = document.createElement('div');
+        modeRow.className = 'image-mode';
+        const modeLabel = document.createElement('div');
+        modeLabel.className = 'image-mode-label';
+        modeLabel.textContent = 'Use this image as';
+        const menu = document.createElement('div');
+        menu.className = 'image-mode-menu';
+        const selectedMode = block.mode || 'figure';
+        const choices = [
+          { value: 'figure', label: 'Keep as a figure' },
+          { value: 'equation', label: 'Extract its formula' }
+        ];
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'image-mode-trigger';
+        trigger.id = `image-mode-trigger-${block.id}`;
+        trigger.textContent = choices.find(choice => choice.value === selectedMode).label;
+        trigger.setAttribute('aria-label', `Use ${block.filename} as`);
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+        const listbox = document.createElement('div');
+        listbox.className = 'image-mode-options';
+        listbox.id = `image-mode-list-${block.id}`;
+        listbox.setAttribute('role', 'listbox');
+        listbox.setAttribute('aria-label', `Image use for ${block.filename}`);
+        listbox.hidden = true;
+        trigger.setAttribute('aria-controls', listbox.id);
+        const closeMenu = (restoreFocus = false) => {
+          listbox.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+          if (restoreFocus) trigger.focus();
+        };
+        const openMenu = () => {
+          listbox.hidden = false;
+          trigger.setAttribute('aria-expanded', 'true');
+          const selected = listbox.querySelector('[aria-selected="true"]');
+          (selected || listbox.firstElementChild)?.focus();
+        };
+        choices.forEach((choice, index) => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'image-mode-option';
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', String(choice.value === selectedMode));
+          option.tabIndex = choice.value === selectedMode ? 0 : -1;
+          option.textContent = choice.label;
+          option.addEventListener('click', () => {
+            block.mode = choice.value;
+            closeMenu();
+            renderMessages();
+            renderOutput();
+            if (pendingInsertion?.blockId === block.id) previewBlockInsertion(block);
+            requestAnimationFrame(() => document.getElementById(trigger.id)?.focus());
+            if (block.mode === 'equation' && !block.equationLatex) recognizeEquation(block);
+          });
+          option.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+              event.preventDefault();
+              closeMenu(true);
+              return;
+            }
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+              event.preventDefault();
+              const options = Array.from(listbox.querySelectorAll('[role="option"]'));
+              const current = options.indexOf(option);
+              const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
+                : (current + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length;
+              options[next].focus();
+            }
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              option.click();
+            }
+          });
+          listbox.append(option);
+        });
+        trigger.addEventListener('click', () => listbox.hidden ? openMenu() : closeMenu());
+        trigger.addEventListener('keydown', event => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openMenu();
+          } else if (event.key === 'Escape' && !listbox.hidden) {
+            event.preventDefault();
+            closeMenu();
+          }
+        });
+        menu.addEventListener('focusout', () => requestAnimationFrame(() => {
+          if (!menu.contains(document.activeElement)) closeMenu();
+        }));
+        menu.append(trigger, listbox);
+        modeLabel.append(menu);
+        modeRow.append(modeLabel);
+
+        const filename = document.createElement('div');
+        filename.className = 'image-filename';
+        filename.textContent = `${block.filename} · ${formatBytes(block.file.size)}`;
+        card.append(stage, modeRow);
+        if ((block.mode || 'figure') === 'equation') {
+          const panel = document.createElement('div');
+          panel.className = 'equation-panel';
+          const editorLabel = document.createElement('label');
+          editorLabel.className = 'equation-editor-label';
+          editorLabel.textContent = 'LaTeX for this formula';
+          const editor = document.createElement('textarea');
+          editor.className = 'equation-editor';
+          editor.value = block.equationLatex || '';
+          editor.placeholder = 'The recognized formula appears here. You can edit or paste LaTeX.';
+          editor.setAttribute('aria-label', `Editable LaTeX formula from ${block.filename}`);
+          editor.addEventListener('input', () => {
+            block.equationLatex = editor.value;
+            block.equationReviewed = false;
+            block.equationWarning = equationDraftWarning(block.equationLatex, block.equationImageMetrics);
+            block.equationUnreliable = Boolean(block.equationWarning);
+            if (block.equationUnreliable) block.equationStatus = `${block.equationWarning} Check the complete edited draft against the image before inserting it.`;
+            else block.equationStatus = block.equationLatex.trim() ? 'Edited draft is ready for a complete source-image check.' : 'Type or paste the formula LaTeX here.';
+            renderOutput();
+            if (pendingInsertion?.blockId === block.id) previewBlockInsertion(block);
+          });
+          editorLabel.append(editor);
+          const status = document.createElement('div');
+          status.className = 'equation-status';
+          status.id = `equation-status-${block.id}`;
+          status.setAttribute('role', 'status');
+          status.setAttribute('aria-live', 'polite');
+          status.textContent = block.equationStatus || 'Choose “Extract its formula” to read this image on your device.';
+          const retry = document.createElement('button');
+          retry.className = 'recognize-button';
+          retry.type = 'button';
+          retry.id = `recognize-equation-${block.id}`;
+          retry.textContent = block.equationLatex ? 'Recognize again' : 'Try recognition again';
+          retry.addEventListener('click', () => recognizeEquation(block));
+          const insertFormula = document.createElement('button');
+          insertFormula.className = 'recognize-button';
+          insertFormula.type = 'button';
+          insertFormula.textContent = 'Preview formula in output';
+          insertFormula.addEventListener('click', () => previewBlockInsertion(block));
+          panel.append(editorLabel, status, retry, insertFormula);
+          card.append(panel);
+        } else {
+          const details = document.createElement('div');
+          details.className = 'image-details';
+          const captionLabel = document.createElement('label');
+          captionLabel.className = 'caption-label';
+          captionLabel.textContent = 'Figure caption';
+          const caption = document.createElement('input');
+          caption.className = 'caption-input';
+          caption.value = block.caption;
+          caption.maxLength = 180;
+          caption.setAttribute('aria-label', `Caption for ${block.filename}`);
+          caption.addEventListener('input', () => {
+            block.caption = caption.value;
+            image.alt = caption.value || 'Added document image';
+            renderOutput();
+          });
+          captionLabel.append(caption);
+          const download = document.createElement('a');
+          download.className = 'download-image';
+          download.href = block.url;
+          download.download = block.filename;
+          download.textContent = 'Download image';
+          const insertFigure = document.createElement('button');
+          insertFigure.className = 'recognize-button';
+          insertFigure.type = 'button';
+          insertFigure.textContent = 'Preview figure in output';
+          insertFigure.addEventListener('click', () => previewBlockInsertion(block));
+          details.append(captionLabel, download, insertFigure);
+          card.append(details);
+        }
+        card.append(filename);
+        article.append(card);
+      }
+      messages.insertBefore(article, messages.querySelector('.drop-hint'));
+    });
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function addImage(file) {
+    const supported = ['image/png', 'image/jpeg'];
+    if (!supported.includes(file.type)) {
+      showToast('Please use a PNG or JPEG image so the LaTeX file can compile.');
+      return;
+    }
+    if (file.size > 18 * 1024 * 1024) {
+      showToast('That image is over 18 MB. Please add a smaller copy.');
+      return;
+    }
+    const number = String(nextImageNumber++).padStart(2, '0');
+    const extension = file.type === 'image/jpeg' ? 'jpg' : 'png';
+    const block = {
+      id: makeId(), type: 'image', file, url: URL.createObjectURL(file),
+      filename: `lube-image-${number}.${extension}`, caption: `Image ${number}`,
+      mode: 'figure', equationLatex: '', equationStatus: ''
+    };
+    blocks.push(block);
+    documentOrder.push(block.id);
+    renderMessages();
+    renderOutput();
+    previewBlockInsertion(block);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) { showToast('Add some text first, or choose an image.'); input.focus(); return; }
+    const block = { id: makeId(), type: 'text', text };
+    blocks.push(block);
+    documentOrder.push(block.id);
+    input.value = '';
+    renderMessages();
+    renderOutput();
+    previewBlockInsertion(block);
+    messages.scrollTop = messages.scrollHeight;
+    input.focus();
+  });
+
+  input.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  imageInput.addEventListener('change', () => {
+    Array.from(imageInput.files || []).forEach(addImage);
+    imageInput.value = '';
+  });
+
+  fileInput.addEventListener('change', async () => {
+    const files = Array.from(fileInput.files || []);
+    const additions = [];
+    for (const file of files) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      const supportedExtensions = new Set(['txt', 'md', 'markdown', 'tex', 'csv', 'tsv', 'rst', 'log']);
+      if (!supportedExtensions.has(extension) && !file.type.startsWith('text/')) {
+        showToast(`${file.name} is not a supported text file. Choose TXT, Markdown, LaTeX, or CSV.`);
+        continue;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast(`${file.name} is over 5 MB. Add a smaller text file.`);
+        continue;
+      }
+      try {
+        const text = await file.text();
+        if (text.includes('\u0000')) throw new Error('This does not look like a text file.');
+        if (!text.trim()) {
+          showToast(`${file.name} is empty.`);
+          continue;
+        }
+        const block = { id: makeId(), type: 'text', text, sourceFile: file.name };
+        blocks.push(block);
+        documentOrder.push(block.id);
+        additions.push(block);
+      } catch (error) {
+        showToast(`${file.name} could not be read as text.`);
+      }
+    }
+    fileInput.value = '';
+    if (!additions.length) return;
+    renderMessages();
+    renderOutput();
+    const combinedLatex = additions.map(insertLatexForBlock).filter(Boolean).join('\n\n');
+    stageInsertion(combinedLatex, additions.length === 1 ? `file · ${additions[0].sourceFile}` : `${additions.length} files`);
+    messages.scrollTop = messages.scrollHeight;
+  });
+
+  document.addEventListener('paste', event => {
+    const items = Array.from((event.clipboardData && event.clipboardData.items) || []);
+    const images = items.filter(item => item.kind === 'file' && item.type.startsWith('image/'));
+    if (!images.length) return;
+    event.preventDefault();
+    images.forEach(item => {
+      const file = item.getAsFile();
+      if (file) addImage(file);
+    });
+  });
+
+  messages.addEventListener('dragover', event => {
+    if (!event.dataTransfer || !Array.from(event.dataTransfer.types || []).includes('Files')) return;
+    event.preventDefault();
+    messages.classList.add('is-dragging');
+  });
+  messages.addEventListener('dragleave', event => {
+    if (!messages.contains(event.relatedTarget)) messages.classList.remove('is-dragging');
+  });
+  messages.addEventListener('drop', event => {
+    event.preventDefault();
+    messages.classList.remove('is-dragging');
+    Array.from((event.dataTransfer && event.dataTransfer.files) || []).filter(file => file.type.startsWith('image/')).forEach(addImage);
+  });
+
+  titleInput.addEventListener('input', () => { syncTitleInEditor(); renderOutput(); });
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
+      showToast('LaTeX copied. Paste it into your editor.');
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.append(helper);
+      helper.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      helper.remove();
+      showToast(copied ? 'LaTeX copied. Paste it into your editor.' : 'Select the code panel and copy it manually.');
+    }
+  }
+
+  copyButton.addEventListener('click', () => copyText(output.value));
+  downloadButton.addEventListener('click', () => {
+    const blob = new Blob([output.value], { type: 'application/x-tex;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = safeFilename(titleInput.value);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('LaTeX file downloaded. Add the matching images too.');
+  });
+
+  renderOutput();
+})();
+</script>
+</body>
+</html>
