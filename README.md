@@ -26,6 +26,6 @@ Then open <http://localhost:4173>.
 
 ## Hosting
 
-The site is deployed on Vercel at <https://lube-for-latex-site.vercel.app>. The first deployment created the Vercel project’s default production address; custom-domain registration is still pending. The separate review preview requires Vercel authentication.
+The site is connected to Vercel at <https://lube-for-latex-site.vercel.app>. Vercel Authentication currently gates its generated production and review URLs. Custom-domain registration is pending; this project excludes custom domains from that login protection, so the connected custom domain will be public.
 
 This is a static site. Publish the repository root with `index.html` as the entry point; there is no build step or package installation. `logo.svg` is the app mark and browser tab icon.
