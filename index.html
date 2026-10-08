@@ -160,9 +160,16 @@
   html[data-os="mac"] body { background: linear-gradient(180deg,#65aeda 0%,#b9e6f8 54%,#77badb 100%); }
   html[data-os="mac"] body::before { background: radial-gradient(ellipse at 17% 22%,#fff9 0 5%,transparent 20%),radial-gradient(ellipse at 77% 31%,#fff8 0 7%,transparent 22%),linear-gradient(180deg,transparent 66%,#2f8caf36 67%,transparent 72%); }
   html[data-os="mac"] body::after { opacity: .2; background: repeating-linear-gradient(175deg,transparent 0 22px,#eaffff 23px 24px,transparent 25px 39px); mask-image: linear-gradient(transparent 55%,black); }
-  html[data-os="windows"] body { background: linear-gradient(180deg,#64b9ef 0%,#a9ddf7 48%,#c9ebfa 60%,#7ebe49 61%,#3c9a2f 100%); }
-  html[data-os="windows"] body::before { background: radial-gradient(ellipse at 74% 17%,#fff9 0 5%,transparent 15%),radial-gradient(ellipse at 23% 26%,#fff9 0 7%,transparent 18%),radial-gradient(ellipse at 37% 87%,#a9d451 0 17%,transparent 37%),radial-gradient(ellipse at 83% 93%,#76bd32 0 23%,transparent 48%); }
-  html[data-os="windows"] body::after { inset: auto -8% -18%; height: 43%; border-radius: 53% 47% 0 0 / 18% 28% 0 0; transform: rotate(-3deg); background: linear-gradient(175deg,#83c63c 0%,#3f9b2d 55%,#287d25 100%); box-shadow: 0 -10px 25px #397d3440; }
+  /* Use the supplied Windows XP Bliss desktop as the Windows-only backdrop. */
+  html[data-os="windows"] body {
+    background-color:#398de0;
+    background-image:url("./assets/windows-xp-bliss-desktop.webp");
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+  }
+  html[data-os="windows"] body::before,html[data-os="windows"] body::after { display:none; }
   .app { position: relative; z-index: 1; width: min(1660px,calc(100% - 48px)); height: min(1050px,calc(100vh - 64px)); height: min(1050px,calc(100dvh - 64px)); min-height: 540px; padding: 0 9px 8px; border: 1px solid #72899d; border-radius: 11px; background: linear-gradient(#f3f7fa,#dce5ed); box-shadow: 0 22px 60px #12385750, inset 0 1px #fff; }
   .os-menubar { height: 27px; display: flex; align-items: center; gap: 13px; padding: 0 10px; border-bottom: 1px solid #a5b1be; color: #26333f; background: linear-gradient(#fff,#e2e8ee); font: 11px/1 "Lucida Grande",-apple-system,sans-serif; }
   .menu-glyph { color: #3484bd; font-size: 13px; }
