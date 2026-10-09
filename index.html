@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f5f0">
-<meta name="description" content="A private, local-first workspace that turns notes and images into copyable LaTeX.">
+<meta name="description" content="A private, local-first workspace that turns notes, Word documents, PDFs, and images into editable LaTeX.">
 <title>lube for latex</title>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <style>
@@ -443,6 +443,58 @@
     .preview-actions { justify-content:flex-end; }
   }
 
+
+  .composer-mode { display:flex; align-items:center; gap:6px; padding:8px 10px 0; }
+  .composer-mode-button { min-height:36px; padding:5px 10px; border:1px solid #d3dfe5; border-radius:8px; color:#405a6c; background:#f5f8fa; font-size:15px; font-weight:700; cursor:pointer; }
+  .composer-mode-button.is-active { border-color:#6c9bb4; color:#174f74; background:#e6f2f8; box-shadow:inset 0 1px #fff; }
+  .composer-mode-button:focus-visible { outline:3px solid #3489b7; outline-offset:2px; }
+  .composer-mode-hint { margin-left:auto; color:#687b88; font-size:15px; }
+  .conversation-entry { max-width:620px; margin:0 auto 15px; }
+  .conversation-question { margin-left:auto; max-width:88%; padding:11px 13px; border:1px solid #b9d5e2; border-radius:14px 14px 4px 14px; color:#203d50; background:#eaf5fa; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.5; }
+  .conversation-answer { max-width:95%; padding:12px 14px; border:1px solid #e2ded6; border-radius:4px 14px 14px 14px; color:#344c5d; background:#fffefa; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.55; }
+  .conversation-answer-meta { margin:0 0 6px 2px; color:#627887; font-size:15px; font-weight:700; }
+  .source-full-text { margin-top:8px; border-top:1px solid #e2e7e9; padding-top:7px; }
+  .source-full-text summary { color:#1b638d; cursor:pointer; font-size:15px; font-weight:700; }
+  .source-full-text pre { max-height:280px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .document-preview-dialog[open] { display:flex; flex-direction:column; }
+  .document-preview-dialog { width:min(980px,calc(100vw - 24px)); max-width:none; max-height:min(92dvh,1000px); padding:0; border:1px solid #b8cbd5; border-radius:18px; color:#243d50; background:#edf2f5; box-shadow:0 24px 80px #162b3b55; overflow:hidden; }
+  .document-preview-dialog::backdrop { background:#17283888; backdrop-filter:blur(3px); }
+  .document-preview-header { flex:0 0 auto; display:flex; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid #c4d0d8; background:linear-gradient(#fff,#e7eff4); }
+  .document-preview-header > div { display:grid; gap:3px; min-width:0; }
+  .document-preview-header strong { font-size:16px; }
+  .document-preview-header span { color:#667b88; font-size:15px; }
+  .preview-close { width:34px; height:34px; margin-left:auto; border:1px solid #b8c5ce; border-radius:50%; color:#40576a; background:#fff; font-size:23px; line-height:1; cursor:pointer; }
+  .preview-disclaimer { flex:0 0 auto; margin:0; padding:10px 18px; border-bottom:1px solid #d2dce2; color:#566d7c; background:#f7fafb; font-size:15px; line-height:1.45; }
+  .document-preview-scroll { min-height:0; overflow:auto; padding:24px; overscroll-behavior:contain; }
+  .preview-paper { width:min(100%,760px); min-height:860px; margin:0 auto 24px; padding:clamp(32px,7vw,76px); color:#20252b; background:#fff; box-shadow:0 4px 18px #19364b20; font:16px/1.65 Georgia,"Times New Roman",serif; }
+  .preview-paper h1 { margin:0 0 15px; text-align:center; font-size:29px; line-height:1.25; }
+  .preview-title-date { margin:0 0 38px; color:#67717a; text-align:center; font-size:15px; }
+  .preview-paper h2 { margin:1.65em 0 .5em; font-size:21px; }
+  .preview-paper h3 { margin:1.45em 0 .45em; font-size:18px; }
+  .preview-paper h4 { margin:1.2em 0 .4em; font-size:16px; }
+  .preview-paper p { margin:.7em 0; }
+  .preview-toc { margin:1em 0 1.6em; padding:0 0 0 1.5em; }
+  .preview-toc li { margin:.3em 0; }
+  .preview-toc a { color:inherit; text-decoration:none; }
+  .preview-list { margin:.5em 0; padding-left:2em; }
+  .preview-equation { margin:1em 0; padding:12px; overflow:auto; border:1px solid #e3e6e8; background:#f7f8f9; text-align:center; font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .preview-figure { margin:1.2em auto; text-align:center; }
+  .preview-figure img { display:block; max-width:100%; max-height:540px; margin:auto; object-fit:contain; }
+  .preview-figure figcaption { margin-top:8px; color:#56616a; font-size:15px; }
+  .preview-empty { color:#687b88; text-align:center; }
+  html[data-os="windows"] .composer-mode-button { border-radius:3px; font-family:Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .composer-mode-button.is-active { border-color:#679bd2; color:#174e84; background:linear-gradient(#fff,#d9eafa); }
+  html[data-os="windows"] .document-preview-dialog { border-radius:5px; font-family:Tahoma,Arial,sans-serif; }
+  html[data-os="windows"] .document-preview-header { color:#fff; border-color:#6b9bd0; background:linear-gradient(#56a5f5,#1762bd); }
+  html[data-os="windows"] .document-preview-header span { color:#e5f1ff; }
+  html[data-os="windows"] .preview-close { border-radius:3px; }
+  @media (max-width:650px) {
+    .composer-mode { flex-wrap:wrap; padding-inline:7px; }
+    .composer-mode-hint { flex:1 0 100%; margin:0; }
+    .document-preview-scroll { padding:12px; }
+    .preview-paper { min-height:70vh; padding:32px 24px; }
+  }
+
 </style>
 </head>
 <body>
@@ -452,8 +504,11 @@
   <section class="help-menu" id="helpMenu" role="dialog" aria-label="Help and frequently asked questions" hidden>
     <div class="help-menu-head"><strong>Help · Frequently asked questions</strong><button class="help-close" id="closeHelpMenu" type="button" aria-label="Close help">×</button></div>
     <details class="help-faq"><summary>How do I put new content exactly where I want?</summary><p>Click in the LaTeX editor to place the blinking cursor. Add text or choose material on the left, review the preview, then select “Insert at cursor.” Your own typing, deletion, and edits stay in the editor.</p></details>
-    <details class="help-faq"><summary>Which files and images can I add?</summary><p>Add Files accepts text, Markdown, LaTeX, CSV, TSV, reStructuredText, and log files. Add Images and image paste accept PNG or JPEG. Each new item opens a LaTeX preview before you insert it.</p></details>
+    <details class="help-faq"><summary>Which files and images can I add?</summary><p>Add Files reads TXT, Markdown, LaTeX, CSV, TSV, RST, LOG, HTML, JSON, XML, Word DOCX, and selectable-text PDFs. Legacy .doc files are not supported. Scanned PDFs are not OCR-read; PDF columns, tables, figures, and layout may be flattened. Word headings, lists, and tables are preserved when the document has recognizable structure. Add Images accepts PNG or JPEG.</p></details>
+    <details class="help-faq"><summary>What can Ask help with?</summary><p>Ask searches a small built-in LaTeX guide and quotes matching passages from files you added. It runs locally without a generative AI service, so answers may say when there is not enough evidence. Image questions are limited to captions and a clearly marked, unverified formula-recognition draft.</p></details>
+    <details class="help-faq"><summary>What does Layout preview show?</summary><p>Layout preview opens a scrollable view of the current editor text without downloading a file. It is an approximation, not a compiled PDF: equations are shown as LaTeX source, and custom packages, macros, page breaks, and final typesetting need a check in Overleaf.</p></details>
     <details class="help-faq"><summary>How reliable is formula extraction?</summary><p>Formula recognition can make mistakes, especially on crowded images with several small equations. Review and correct its output before inserting it. A clearer crop with one larger formula is a useful next check, but image complexity alone does not prove why a result failed.</p></details>
+    <details class="help-faq"><summary>Why am I seeing the Mac design?</summary><p>The page automatically shows Aqua on macOS and Windows XP Bliss on Windows. For a Windows-theme review on a Mac, add <code>?theme=windows</code> to the page address; remove it to return to automatic detection.</p></details>
     <details class="help-faq"><summary>Do my notes or images leave this device?</summary><p>Your notes, files, and images stay in this browser page. FormulaNet is downloaded for on-device recognition; formula accuracy still needs checking.</p></details>
     <details class="help-faq"><summary>How do I use the result in Overleaf?</summary><p>Choose “Copy code” and paste the LaTeX into Overleaf yourself. If your document includes an image, download it from the left and upload that image into the same Overleaf project.</p></details>
   </section>
@@ -479,14 +534,19 @@
         <div class="welcome" id="welcome">
           <div class="welcome-mark" aria-hidden="true">↻</div>
           <h2>Start anywhere.</h2>
-          <p>Add rough notes, a heading, a list, or a figure. lube for latex keeps each piece in order and turns it into a complete LaTeX article as you go.</p>
+          <p>Add rough notes, Word or PDF files, a heading, a list, or a figure. Switch to Ask to search your material or get help from the local LaTeX guide.</p>
           <div class="welcome-tips"><span class="tip">\section{Title}</span><span class="tip">- List item</span><span class="tip">Paste an image</span></div>
         </div>
         <div class="drop-hint" aria-hidden="true">Drop PNG or JPEG images here</div>
       </div>
       <div class="composer-wrap">
         <form class="composer" id="composeForm">
-          <label class="sr-only" for="messageInput">Text to add to the document</label>
+          <div class="composer-mode" role="tablist" aria-label="Composer mode">
+            <button class="composer-mode-button is-active" id="addModeButton" type="button" role="tab" aria-selected="true">Add to document</button>
+            <button class="composer-mode-button" id="askModeButton" type="button" role="tab" aria-selected="false">Ask</button>
+            <span class="composer-mode-hint" id="composerModeHint">Material you add becomes editable LaTeX.</span>
+          </div>
+          <label class="sr-only" for="messageInput">Text to add to the document or ask a question</label>
           <textarea id="messageInput" placeholder="Write a thought, paste your notes, or add a heading…" spellcheck="true"></textarea>
           <div class="heading-tip" role="note">
             LaTeX numbers sections and subsections automatically. Put each heading on its own line, then write its text below:
@@ -495,22 +555,22 @@
           </div>
           <div class="composer-actions">
             <div class="attachment-controls">
-              <label class="attach-button" for="fileInput" role="button" tabindex="0" aria-label="Choose text, Markdown, LaTeX, or CSV files">
+              <label class="attach-button" for="fileInput" role="button" tabindex="0" aria-label="Choose text, Word DOCX, or PDF files">
                 <span aria-hidden="true">＋</span> Add files
               </label>
-              <input class="hidden-input" id="fileInput" type="file" accept=".txt,.md,.markdown,.tex,.csv,.tsv,.rst,.log,text/plain,text/markdown,text/csv" multiple>
+              <input class="hidden-input" id="fileInput" type="file" accept=".txt,.md,.markdown,.tex,.csv,.tsv,.rst,.log,.html,.htm,.json,.xml,.docx,.pdf,text/plain,text/markdown,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" multiple>
               <label class="attach-button" for="imageInput" role="button" tabindex="0" aria-label="Choose PNG or JPEG images">
                 <span aria-hidden="true">＋</span> Add images
               </label>
               <input class="hidden-input" id="imageInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple>
               <span class="composer-hint-inline" id="pasteHint" style="color:#687b88;font-size:14px">Paste an image with ⌘V</span>
             </div>
-            <button class="send-button" type="submit"><span aria-hidden="true">↗</span> Add to document</button>
+            <button class="send-button" id="submitButton" type="submit"><span aria-hidden="true" id="submitIcon">↗</span> <span id="submitLabel">Add to document</span></button>
           </div>
         </form>
-        <div class="composer-hint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
+        <div class="composer-hint" id="composerHint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
       </div>
-      <div class="privacy-note">Your notes, files, and images stay on this device. FormulaNet downloads once (about 80 MB); your image is recognized here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
+      <div class="privacy-note">Your notes, Word/PDF files, and images stay in this browser. Word/PDF text extraction runs locally. FormulaNet downloads once (about 80 MB); formula recognition runs here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
     </section>
 
     <section class="pane output-pane" aria-labelledby="outputTitle">
@@ -518,6 +578,7 @@
         <div class="pane-icon" aria-hidden="true">{ }</div>
         <div><h2 class="pane-title" id="outputTitle">LaTeX output</h2><p class="pane-description">Edit the source directly, then copy it into Overleaf.</p><div class="engine-pill"><span aria-hidden="true">●</span> Works with PDFLaTeX</div></div>
         <div class="pane-head-end output-actions">
+          <button class="tool-button" id="previewPdf" type="button" aria-haspopup="dialog" aria-label="Open document layout preview">Layout preview</button>
           <button class="tool-button" id="downloadTex" type="button" title="Download a .tex file">↓ .tex</button>
           <button class="tool-button primary" id="copyTex" type="button">Copy code</button>
         </div>
@@ -536,16 +597,29 @@
       <div class="copy-note"><span class="note-icon" aria-hidden="true">ⓘ</span><span><b>Using images?</b> Download each image from the left, then add it to your LaTeX project with the matching filename shown in the code. The generated <code>.tex</code> file references those image files.</span></div>
     </section>
   </main>
-  <div class="footerline"><span>lube for latex · local prototype</span><span>No account · Images stay on this device</span></div>
+  <div class="footerline"><span>lube for latex · local prototype</span><span>No account · Files and images stay on this device</span></div>
 </div>
+<dialog class="document-preview-dialog" id="documentPreviewDialog" aria-labelledby="documentPreviewTitle">
+  <header class="document-preview-header">
+    <div><strong id="documentPreviewTitle">Document preview</strong><span id="documentPreviewFilename">untitled-note.tex</span></div>
+    <button class="preview-close" id="closeDocumentPreview" type="button" aria-label="Close document preview">×</button>
+  </header>
+  <p class="preview-disclaimer">Scrollable on-device layout view; no download. This is not a compiled PDF. Equations appear as LaTeX source, and packages, macros, page breaks, and final typesetting can differ.</p>
+  <div class="document-preview-scroll" id="documentPreviewScroll" tabindex="0" aria-label="Scrollable document preview">
+    <article class="preview-paper" id="documentPreviewPaper"></article>
+  </div>
+</dialog>
+<script src="./vendor/mammoth.browser.min.js"></script>
 <footer class="platform-bar" aria-hidden="true"><span class="start-button"><b class="start-orb"><svg viewBox="0 0 36 32" aria-hidden="true" focusable="false"><path fill="#f34235" d="M4 3c4 0 8 1.2 13 2.6l-1.2 9.1C11 13.3 7 12 2.6 12z"/><path fill="#80bc06" d="M19 5.8c4.8 1.3 8.7 2.2 13.5 2.4l-1.1 8.6c-4.6-.2-8.7-1.1-13.6-2.3z"/><path fill="#00a4ef" d="M2.3 14c4.7.1 8.8 1.5 13.2 2.8l-1.2 10C10 25.2 6.4 23.7 1 23.6z"/><path fill="#ffba08" d="M18 16.8c4.7 1.2 8.8 2 13.1 2.1l-1.1 9.8c-4.7-.2-8.5-1.1-13.3-2.4z"/></svg></b><b class="start-label">start</b></span><span class="task-button"><span class="task-leaf">↻</span>lube for latex</span><span class="tray-items">◖ ◉ ▴</span><time id="windowsClock"></time></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
   const rawPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-  const isWindows = /windows|win32|win64|winnt/i.test(rawPlatform);
+  const requestedTheme = new URLSearchParams(window.location.search).get('theme')?.toLowerCase();
+  const previewTheme = requestedTheme === 'windows' || requestedTheme === 'mac' ? requestedTheme : null;
+  const isWindows = previewTheme ? previewTheme === 'windows' : /windows|win32|win64|winnt/i.test(rawPlatform);
   document.documentElement.dataset.os = isWindows ? 'windows' : 'mac';
-  document.getElementById('platformLabel').textContent = isWindows ? 'On this PC' : 'On this Mac';
+  document.getElementById('platformLabel').textContent = previewTheme === 'windows' ? 'Windows XP preview' : previewTheme === 'mac' ? 'Mac Aqua preview' : isWindows ? 'On this PC' : 'On this Mac';
   document.getElementById('pasteHint').textContent = isWindows ? 'Paste an image with Ctrl+V' : 'Paste an image with ⌘V';
   document.getElementById('shortcutKeys').innerHTML = isWindows
     ? '<kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>Enter</kbd>'
@@ -567,6 +641,13 @@
   const welcome = document.getElementById('welcome');
   const form = document.getElementById('composeForm');
   const input = document.getElementById('messageInput');
+  const addModeButton = document.getElementById('addModeButton');
+  const askModeButton = document.getElementById('askModeButton');
+  const composerModeHint = document.getElementById('composerModeHint');
+  const composerHint = document.getElementById('composerHint');
+  const submitButton = document.getElementById('submitButton');
+  const submitIcon = document.getElementById('submitIcon');
+  const submitLabel = document.getElementById('submitLabel');
   const imageInput = document.getElementById('imageInput');
   const fileInput = document.getElementById('fileInput');
   const output = document.getElementById('latexOutput');
@@ -588,6 +669,15 @@
   const helpMenu = document.getElementById('helpMenu');
   const helpTriggers = Array.from(document.querySelectorAll('.help-trigger'));
   const closeHelpButton = document.getElementById('closeHelpMenu');
+  const previewButton = document.getElementById('previewPdf');
+  const previewDialog = document.getElementById('documentPreviewDialog');
+  const previewCloseButton = document.getElementById('closeDocumentPreview');
+  const previewPaper = document.getElementById('documentPreviewPaper');
+  const previewFilename = document.getElementById('documentPreviewFilename');
+  const previewScroll = document.getElementById('documentPreviewScroll');
+  const conversationTurns = [];
+  let composeMode = 'add';
+  let pdfRuntimePromise = null;
   let activeHelpTrigger = null;
   let lastSelectionStart = 0;
   let lastSelectionEnd = 0;
@@ -941,20 +1031,54 @@
       if (listMode) result.push(`\\end{${listMode}}`);
       listMode = '';
     };
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
       if (!line) { flushParagraph(); closeList(); continue; }
-      const latexHeading = line.match(/^\\(?:subsubsection|subsection|section)\*?\{.+\}$/);
+      const latexHeading = line.match(/^\\(?:subparagraph|paragraph|subsubsection|subsection|section)\*?\{.+\}$/);
       if (latexHeading) {
         flushParagraph(); closeList();
         result.push(line);
         continue;
       }
-      const heading = line.match(/^(#{1,3})\s+(.+)$/);
+      const heading = line.match(/^(#{1,6})\s+(.+)$/);
       if (heading) {
         flushParagraph(); closeList();
-        const command = heading[1].length === 1 ? 'section' : heading[1].length === 2 ? 'subsection' : 'subsubsection';
+        const command = heading[1].length === 1 ? 'section' : heading[1].length === 2 ? 'subsection' : heading[1].length === 3 ? 'subsubsection' : heading[1].length === 4 ? 'paragraph' : 'subparagraph';
         result.push(`\\${command}{${inlineLatex(heading[2])}}`);
+        continue;
+      }
+      const nextLine = lines[i + 1]?.trim() || '';
+      if (line.startsWith('|') && /^\|\s*:?-{3,}/.test(nextLine)) {
+        flushParagraph(); closeList();
+        const tableLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) tableLines.push(lines[i++].trim());
+        i--;
+        const splitRow = row => {
+          const content = row.replace(/^\|/, '').replace(/\|$/, '');
+          const cells = [];
+          let cell = '', escaped = false;
+          for (const character of content) {
+            if (character === '|' && !escaped) { cells.push(cell); cell = ''; continue; }
+            if (character === '\\' && !escaped) escaped = true;
+            else escaped = false;
+            cell += character;
+          }
+          cells.push(cell);
+          return cells.map(value => value.trim().replace(/\\\|/g, '\uE000'));
+        };
+        const rows = tableLines.filter((_, rowIndex) => rowIndex !== 1).map(splitRow);
+        const columns = Math.max(1, ...rows.map(row => row.length));
+        result.push('\\begin{center}', `\\begin{tabular}{${'|l'.repeat(columns)}|}`, '\\hline');
+        rows.forEach((row, rowIndex) => {
+          const cells = Array.from({length: columns}, (_, column) => {
+            let cell = row[column] || '';
+            cell = cell.replace(/\uE000/g, '\\textbar{}');
+            const content = inlineLatex(cell);
+            return rowIndex === 0 ? `\\textbf{${content}}` : content;
+          });
+          result.push(`${cells.join(' & ')} \\\\`, '\\hline');
+        });
+        result.push('\\end{tabular}', '\\end{center}');
         continue;
       }
       const bullet = line.match(/^[-*]\s+(.+)$/);
@@ -1005,6 +1129,7 @@
       '',
       '\\begin{document}',
       '\\maketitle',
+      '\\tableofcontents',
       ''
     ];
     if (items.length) {
@@ -1153,7 +1278,7 @@
   }
 
   function insertLatexForBlock(block, { includeUnreviewedFormula = false } = {}) {
-    if (block.type === 'text') return textToLatex(block.text);
+    if (block.type === 'text') return block.sourceKind === 'TEX' ? block.text : textToLatex(block.text);
     if (block.mode === 'equation') {
       if (!block.equationLatex || (!includeUnreviewedFormula && !block.equationReviewed)) return '';
       return `\\begin{equation*}\n${block.equationLatex.trim()}\n\\end{equation*}`;
@@ -1204,7 +1329,7 @@
   }
 
   function renderMessages() {
-    messages.querySelectorAll('.entry').forEach(entry => entry.remove());
+    messages.querySelectorAll('.entry, .conversation-entry').forEach(entry => entry.remove());
     welcome.hidden = blocks.length > 0;
     blocks.forEach(block => {
       const article = document.createElement('article');
@@ -1228,8 +1353,25 @@
       if (block.type === 'text') {
         const bubble = document.createElement('div');
         bubble.className = 'text-bubble';
-        bubble.textContent = block.text;
+        const sourceText = String(block.text || '');
+        bubble.textContent = sourceText.length > 6500 ? `${sourceText.slice(0, 6500).trimEnd()}…` : sourceText;
         article.append(bubble);
+        if (sourceText.length > 6500) {
+          const fullText = document.createElement('details');
+          fullText.className = 'source-full-text';
+          const summary = document.createElement('summary');
+          summary.textContent = `Show full extracted text · ${sourceText.length.toLocaleString()} characters`;
+          const pre = document.createElement('pre');
+          pre.textContent = sourceText;
+          fullText.append(summary, pre);
+          article.append(fullText);
+        }
+        if (block.extractionWarning) {
+          const warning = document.createElement('div');
+          warning.className = 'equation-status is-warning';
+          warning.textContent = block.extractionWarning;
+          article.append(warning);
+        }
       } else {
         const card = document.createElement('div');
         card.className = 'image-card';
@@ -1412,6 +1554,31 @@
       }
       messages.insertBefore(article, messages.querySelector('.drop-hint'));
     });
+    conversationTurns.forEach(turn => {
+      const article = document.createElement('article');
+      article.className = `conversation-entry ${turn.role === 'question' ? 'question-entry' : 'answer-entry'}`;
+      if (turn.role === 'question') {
+        const bubble = document.createElement('div');
+        bubble.className = 'conversation-question';
+        bubble.textContent = turn.text;
+        article.append(bubble);
+      } else {
+        const meta = document.createElement('div');
+        meta.className = 'conversation-answer-meta';
+        meta.textContent = 'Local answer';
+        const bubble = document.createElement('div');
+        bubble.className = 'conversation-answer';
+        bubble.textContent = turn.text;
+        article.append(meta, bubble);
+        if (turn.source) {
+          const source = document.createElement('div');
+          source.className = 'image-filename';
+          source.textContent = `Source · ${turn.source}`;
+          article.append(source);
+        }
+      }
+      messages.insertBefore(article, messages.querySelector('.drop-hint'));
+    });
   }
 
   function formatBytes(bytes) {
@@ -1444,14 +1611,164 @@
     messages.scrollTop = messages.scrollHeight;
   }
 
+  const latexHelpIndex = [
+    { topic: 'Table of contents', terms: ['table of contents', 'contents', 'toc', 'maketitle'], answer: 'The document now includes \\tableofcontents after \\maketitle. Add numbered \\section{...} and \\subsection{...} headings; LaTeX builds the entries from them. Overleaf may need two compilations to refresh page numbers.' },
+    { topic: 'Section headings', terms: ['section', 'subsection', 'subsubsection', 'heading', 'numbered'], answer: 'Use one heading per line: \\section{Title}, \\subsection{Title}, or \\subsubsection{Title}. The generated article numbers these headings and includes them in its table of contents.' },
+    { topic: 'Lists', terms: ['list', 'bullet', 'itemize', 'enumerate', 'numbered list'], answer: 'In Add mode, start lines with “- ” for a bullet list or “1. ” for a numbered list. They become LaTeX itemize or enumerate environments.' },
+    { topic: 'Math', terms: ['math', 'equation', 'formula', 'display math', 'equation*'], answer: 'Use an equation environment for displayed math. For an uploaded formula image, recognition is only an unverified draft: compare every symbol, term, and punctuation mark against the complete image before inserting it.' },
+    { topic: 'Figures', terms: ['image', 'figure', 'caption', 'graphicx', 'overleaf image'], answer: 'Images are added as figures with a caption. For Overleaf, download the image from the source pane and add it to the same project as the .tex file; its filename must match \\includegraphics.' },
+    { topic: 'Escaping special characters', terms: ['special character', 'escape', 'percent', 'underscore', 'ampersand', 'hash'], answer: 'In ordinary LaTeX text, characters such as %, _, &, #, and $ have special meaning. Escape them as \\%, \\_, \\&, \\#, and \\$ unless they belong in a command or math expression.' },
+    { topic: 'References and citations', terms: ['citation', 'cite', 'bibliography', 'reference', 'bibtex'], answer: 'For a larger paper, the next useful feature would be a BibTeX library with cite-key checks and a generated bibliography. This prototype does not yet manage reference databases, so add and verify citation commands in your LaTeX editor.' },
+    { topic: 'Compiler errors', terms: ['error', 'compile', 'compilation', 'overleaf', 'undefined control sequence'], answer: 'Check the first LaTeX error in Overleaf, then the line it points to and the line immediately above it. Common causes are an unmatched brace, a missing image file, or a command whose package is not loaded. This in-page preview is only a layout approximation.' },
+    { topic: 'Product ideas', terms: ['feature', 'roadmap', 'what else', 'next', 'could add'], answer: 'Useful next additions are undo and document history, draggable section ordering, BibTeX reference support, reusable article templates, and a project export that bundles the .tex file with its images. Formula recognition should keep its review warnings.' }
+  ];
+  const queryStopWords = new Set(['a','an','and','are','as','at','be','can','could','did','do','does','for','from','how','i','in','is','it','my','of','on','or','please','say','should','the','this','to','was','what','when','where','which','with','would','you','your','about','me','tell','explain','find','show','look','up']);
+
+  function queryTokens(value) {
+    return [...new Set(String(value).toLowerCase().match(/[a-z0-9]+/g) || [])].filter(token => token.length > 1 && !queryStopWords.has(token));
+  }
+
+  function setComposerMode(mode) {
+    composeMode = mode === 'ask' ? 'ask' : 'add';
+    const asking = composeMode === 'ask';
+    addModeButton.classList.toggle('is-active', !asking);
+    askModeButton.classList.toggle('is-active', asking);
+    addModeButton.setAttribute('aria-selected', String(!asking));
+    askModeButton.setAttribute('aria-selected', String(asking));
+    input.placeholder = asking ? 'Ask about your files, images, or LaTeX…' : 'Write a thought, paste your notes, or add a heading…';
+    composerModeHint.textContent = asking ? 'Searches this browser’s files and local LaTeX guide.' : 'Material you add becomes editable LaTeX.';
+    composerHint.textContent = asking ? 'Answers use local keyword search and extracted text; your question and files stay in this tab.' : 'Bullets like - point become \\item. Use section commands for headings.';
+    submitIcon.textContent = asking ? '⌕' : '↗';
+    submitLabel.textContent = asking ? 'Ask' : 'Add to document';
+    input.setAttribute('aria-label', asking ? 'Ask about your material or LaTeX' : 'Text to add to the document');
+    document.querySelector('.heading-tip').hidden = asking;
+    if (asking) input.focus();
+  }
+  addModeButton.addEventListener('click', () => setComposerMode('add'));
+  askModeButton.addEventListener('click', () => setComposerMode('ask'));
+
+  function searchChunks(value) {
+    const chunks = [];
+    let lines = [], length = 0;
+    const flush = () => {
+      if (lines.length) chunks.push(lines.join(' ').trim());
+      lines = []; length = 0;
+    };
+    for (const raw of String(value || '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) { flush(); continue; }
+      let rest = line;
+      while (rest.length > 850) {
+        const splitAt = rest.lastIndexOf(' ', 850);
+        const take = splitAt > 350 ? splitAt : 850;
+        lines.push(rest.slice(0, take));
+        flush();
+        rest = rest.slice(take).trimStart();
+      }
+      if (length && length + rest.length > 850) flush();
+      if (rest) { lines.push(rest); length += rest.length; }
+      if (lines.length >= 5) flush();
+    }
+    flush();
+    return chunks;
+  }
+
+  function documentMatches(question) {
+    const terms = queryTokens(question);
+    if (!terms.length) return [];
+    const segments = [];
+    for (const block of orderedBlocks()) {
+      if (block.type !== 'text') continue;
+      if (Array.isArray(block.sourcePages) && block.sourcePages.length) {
+        block.sourcePages.forEach(page => searchChunks(page.text).forEach(chunk => segments.push({ text: chunk, file: block.sourceFile || 'Uploaded file', page: page.page })));
+      } else {
+        searchChunks(block.text).forEach(chunk => segments.push({ text: chunk, file: block.sourceFile || 'Added notes', page: null }));
+      }
+    }
+    return segments.map(segment => {
+      const content = new Set(queryTokens(segment.text));
+      const matched = terms.filter(term => content.has(term));
+      return { ...segment, matched: matched.length, score: matched.length / terms.length };
+    }).filter(result => result.matched && result.score >= (terms.length === 1 ? 1 : 0.34))
+      .sort((a, b) => b.score - a.score || b.matched - a.matched).slice(0, 3);
+  }
+
+  function bestGuideMatch(question) {
+    const normalized = String(question).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const terms = new Set(queryTokens(question));
+    return latexHelpIndex.map(item => {
+      const itemTerms = new Set(item.terms.flatMap(queryTokens));
+      const overlap = [...terms].filter(term => itemTerms.has(term)).length;
+      const phrase = item.terms.some(term => term.includes(' ') && normalized.includes(term));
+      return { ...item, overlap, score: overlap + (phrase ? 3 : 0) };
+    }).filter(item => item.score > 0).sort((a, b) => b.score - a.score)[0] || null;
+  }
+
+  function buildAnswer(question) {
+    const images = orderedBlocks().filter(block => block.type === 'image');
+    const asksAboutImage = /\b(image|picture|photo|screenshot|formula|equation|diagram|figure)\b/i.test(question);
+    const matches = documentMatches(question);
+    const documentFirst = /\b(my|uploaded|attached|file|document|pdf|word|notes|material|report)\b/i.test(question);
+    if (asksAboutImage && images.length && !(documentFirst && matches.length)) {
+      const equation = images.find(block => block.mode === 'equation' && block.equationLatex);
+      if (equation) {
+        return {
+          text: `${equation.filename} has this formula-recognition draft:\n${equation.equationLatex}\n\nThis is unverified OCR, not a reliable reading of the image. Compare the whole formula—including symbols and punctuation—with the source image before using it. I cannot identify other visual details from the image.`,
+          source: `Image · ${equation.filename} · unverified recognition`
+        };
+      }
+      const labels = images.map(block => `${block.filename}${block.caption ? ` (“${block.caption}”)` : ''}`).join(', ');
+      return {
+        text: `I can see the attached image file names and captions (${labels}), but this app does not interpret general image content. If an image contains a formula, choose “Extract its formula” to get an on-device draft, then review it against the full image.`,
+        source: 'Image metadata only'
+      };
+    }
+
+    const guide = bestGuideMatch(question);
+    if (matches.length && (documentFirst || !guide || matches[0].score >= 0.67)) {
+      const hit = matches[0];
+      const snippet = hit.text.length > 620 ? `${hit.text.slice(0, 617).trimEnd()}…` : hit.text;
+      const location = hit.page ? `${hit.file}, page ${hit.page}` : hit.file;
+      return {
+        text: `A matching passage in ${location} says:\n“${snippet}”\n\nI’m quoting extracted text; this local search does not infer beyond the passage. Check the source page if layout, columns, or table structure matters.`,
+        source: location
+      };
+    }
+    if (guide && guide.score >= 1.5) return { text: guide.answer, source: `Built-in LaTeX guide · ${guide.topic}` };
+    if (matches.length) {
+      const hit = matches[0];
+      const snippet = hit.text.length > 620 ? `${hit.text.slice(0, 617).trimEnd()}…` : hit.text;
+      const location = hit.page ? `${hit.file}, page ${hit.page}` : hit.file;
+      return { text: `A matching passage in ${location} says:\n“${snippet}”\n\nI’m quoting extracted text rather than inferring beyond it.`, source: location };
+    }
+    return {
+      text: 'I couldn’t find a strong match in the material or the built-in LaTeX guide. Try a more specific term, or check whether the PDF contains selectable text. Scanned pages and general image meaning are not recognized here.',
+      source: 'No reliable local match'
+    };
+  }
+
+  function askQuestion(question) {
+    conversationTurns.push({ role: 'question', text: question });
+    const result = buildAnswer(question);
+    conversationTurns.push({ role: 'answer', text: result.text, source: result.source });
+    renderMessages();
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     const text = input.value.trim();
-    if (!text) { showToast('Add some text first, or choose an image.'); input.focus(); return; }
+    if (!text) { showToast(composeMode === 'ask' ? 'Type a question first.' : 'Add some text first, or choose an image.'); input.focus(); return; }
+    input.value = '';
+    if (composeMode === 'ask') {
+      askQuestion(text);
+      input.focus();
+      return;
+    }
     const block = { id: makeId(), type: 'text', text };
     blocks.push(block);
     documentOrder.push(block.id);
-    input.value = '';
     renderMessages();
     renderOutput();
     previewBlockInsertion(block);
@@ -1471,33 +1788,189 @@
     imageInput.value = '';
   });
 
+  function docxNodeText(node, includeLists = true) {
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+    if (node.nodeType !== Node.ELEMENT_NODE) return '';
+    const tag = node.tagName.toLowerCase();
+    if (!includeLists && (tag === 'ul' || tag === 'ol')) return '';
+    const content = Array.from(node.childNodes).map(child => docxNodeText(child, includeLists)).join('');
+    if (tag === 'strong' || tag === 'b') return `**${content}**`;
+    if (tag === 'em' || tag === 'i') return `*${content}*`;
+    if (tag === 'code') return `\`${content}\``;
+    if (tag === 'br') return '\n';
+    return content;
+  }
+
+  function htmlDocumentToMarkdown(html) {
+    const parsed = new DOMParser().parseFromString(String(html), 'text/html');
+    parsed.querySelectorAll('script,style,iframe,object,embed,svg').forEach(node => node.remove());
+    function listToMarkdown(list, depth = 0) {
+      const ordered = list.tagName.toLowerCase() === 'ol';
+      let number = Number(list.getAttribute('start')) || 1;
+      const lines = [];
+      Array.from(list.children).filter(child => child.tagName.toLowerCase() === 'li').forEach(item => {
+        const nested = Array.from(item.children).filter(child => ['ul','ol'].includes(child.tagName.toLowerCase()));
+        const label = docxNodeText(item, false).trim().replace(/\s+/g, ' ');
+        lines.push(`${'  '.repeat(depth)}${ordered ? `${number++}.` : '-'} ${label}`.trimEnd());
+        nested.forEach(child => lines.push(listToMarkdown(child, depth + 1)));
+      });
+      return lines.join('\n');
+    }
+    function tableToMarkdown(table) {
+      const rows = Array.from(table.querySelectorAll('tr')).map(row => Array.from(row.children)
+        .filter(cell => ['td','th'].includes(cell.tagName.toLowerCase()))
+        .map(cell => docxNodeText(cell).trim().replace(/\s+/g, ' ').replace(/\|/g, '\\|')));
+      if (!rows.length) return '';
+      const width = Math.max(...rows.map(row => row.length));
+      const formatted = rows.map(row => `| ${Array.from({length: width}, (_, i) => row[i] || '').join(' | ')} |`);
+      const divider = `| ${Array.from({length: width}, () => '---').join(' | ')} |`;
+      formatted.splice(1, 0, divider);
+      return formatted.join('\n');
+    }
+    function blockToMarkdown(node) {
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'ul' || tag === 'ol') return listToMarkdown(node);
+      if (tag === 'table') return tableToMarkdown(node);
+      if (/^h[1-6]$/.test(tag)) {
+        const level = Number(tag[1]);
+        return `${'#'.repeat(level)} ${docxNodeText(node).trim()}`;
+      }
+      if (tag === 'p' || tag === 'div' || tag === 'blockquote') return docxNodeText(node).trim();
+      return Array.from(node.children).map(blockToMarkdown).filter(Boolean).join('\n\n');
+    }
+    return Array.from(parsed.body.children).map(blockToMarkdown).filter(Boolean).join('\n\n').trim();
+  }
+
+  function textFromPdfItems(items) {
+    const lines = [];
+    let line = '';
+    let previous = null;
+    const finishLine = () => {
+      if (line.trim()) lines.push(line.trimEnd());
+      line = '';
+      previous = null;
+    };
+    for (const item of items || []) {
+      if (!item || typeof item.str !== 'string') continue;
+      const text = item.str;
+      if (!text) continue;
+      const transform = item.transform || [];
+      const x = Number(transform[4]) || 0;
+      const y = Number(transform[5]) || 0;
+      const height = Math.max(5, Math.abs(Number(item.height || transform[3]) || 10));
+      if (previous && Math.abs(y - previous.y) > Math.max(2.5, height * 0.45)) finishLine();
+      else if (previous) {
+        const gap = x - previous.endX;
+        if (gap > Math.max(1.5, previous.height * 0.17) && !/\s$/.test(line) && !/^\s|^[,.;:!?%)\]}]/.test(text)) line += ' ';
+      }
+      line += text;
+      if (item.hasEOL) finishLine();
+      else previous = { y, endX: x + (Number(item.width) || 0), height };
+    }
+    finishLine();
+    return lines.join('\n').trim();
+  }
+
+  async function getPdfRuntime() {
+    if (!pdfRuntimePromise) {
+      pdfRuntimePromise = import('./vendor/pdfjs/pdf.mjs').then(pdfjs => {
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.mjs', document.baseURI).href;
+        return pdfjs;
+      }).catch(error => {
+        pdfRuntimePromise = null;
+        throw error;
+      });
+    }
+    return pdfRuntimePromise;
+  }
+
+  async function extractPdf(file) {
+    if (file.size > 25 * 1024 * 1024) throw new Error('PDFs over 25 MB are not supported in this browser preview.');
+    const pdfjs = await getPdfRuntime();
+    const loading = pdfjs.getDocument({
+      data: new Uint8Array(await file.arrayBuffer()),
+      cMapUrl: new URL('./vendor/pdfjs/cmaps/', document.baseURI).href,
+      cMapPacked: true,
+      standardFontDataUrl: new URL('./vendor/pdfjs/standard_fonts/', document.baseURI).href
+    });
+    const pdf = await loading.promise;
+    if (pdf.numPages > 200) {
+      await pdf.destroy();
+      throw new Error('PDFs are limited to 200 pages so extraction stays responsive.');
+    }
+    const sourcePages = [];
+    let characterCount = 0;
+    let skippedPages = 0;
+    for (let number = 1; number <= pdf.numPages; number++) {
+      const page = await pdf.getPage(number);
+      const content = await page.getTextContent();
+      const text = textFromPdfItems(content.items || []);
+      if (text) {
+        sourcePages.push({ page: number, text });
+        characterCount += text.length;
+      } else skippedPages++;
+      if (characterCount > 1_200_000) break;
+    }
+    await pdf.destroy();
+    if (!sourcePages.length) throw new Error('No selectable text was found. This PDF may be scanned; OCR is not included.');
+    const text = sourcePages.map(source => source.text).join('\n\n');
+    const warnings = ['PDF extraction reads selectable text only; columns, tables, figures, and visual layout may be flattened.'];
+    if (skippedPages) warnings.push(`${skippedPages} page(s) had no selectable text; scanned pages are not OCR-read.`);
+    if (characterCount > 1_200_000) warnings.push('Text extraction stopped at 1.2 million characters.');
+    return { text, sourcePages, warnings };
+  }
+
+  async function readImportedFile(file) {
+    const extension = file.name.split('.').pop().toLowerCase();
+    if (extension === 'pdf' || file.type === 'application/pdf') {
+      const result = await extractPdf(file);
+      return { ...result, kind: 'PDF' };
+    }
+    if (extension === 'docx' || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      if (file.size > 20 * 1024 * 1024) throw new Error('Word files over 20 MB are not supported.');
+      const result = await window.mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+      const text = htmlDocumentToMarkdown(result.value || '');
+      if (!text.trim()) throw new Error('No readable text was found in this Word document.');
+      const warnings = (result.messages || []).filter(message => message.type === 'warning').map(message => message.message);
+      if (warnings.length) warnings.unshift('Some Word formatting could not be represented and may need review.');
+      return { text, sourcePages: null, warnings, kind: 'Word DOCX' };
+    }
+    const textExtensions = new Set(['txt','md','markdown','tex','csv','tsv','rst','log','html','htm','json','xml']);
+    if (!textExtensions.has(extension) && !file.type.startsWith('text/')) {
+      throw new Error('Supported files are TXT, Markdown, LaTeX, CSV, TSV, RST, LOG, HTML, JSON, Word DOCX, and PDF.');
+    }
+    if (file.size > 5 * 1024 * 1024) throw new Error('Text files over 5 MB are not supported.');
+    let text = await file.text();
+    if (text.includes('\u0000')) throw new Error('This does not look like a readable text file.');
+    if (extension === 'html' || extension === 'htm') text = htmlDocumentToMarkdown(text);
+    if (extension === 'tex') {
+      const body = text.match(/\\begin\s*\{document\}([\s\S]*?)\\end\s*\{document\}/);
+      if (body) text = body[1].replace(/\\maketitle\b/g, '').trim();
+    }
+    if (!text.trim()) throw new Error('This file is empty or contains no readable text.');
+    return { text, sourcePages: null, warnings: [], kind: extension.toUpperCase() };
+  }
+
+
   fileInput.addEventListener('change', async () => {
     const files = Array.from(fileInput.files || []);
     const additions = [];
+    let rejected = 0;
     for (const file of files) {
-      const extension = file.name.split('.').pop().toLowerCase();
-      const supportedExtensions = new Set(['txt', 'md', 'markdown', 'tex', 'csv', 'tsv', 'rst', 'log']);
-      if (!supportedExtensions.has(extension) && !file.type.startsWith('text/')) {
-        showToast(`${file.name} is not a supported text file. Choose TXT, Markdown, LaTeX, or CSV.`);
-        continue;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        showToast(`${file.name} is over 5 MB. Add a smaller text file.`);
-        continue;
-      }
       try {
-        const text = await file.text();
-        if (text.includes('\u0000')) throw new Error('This does not look like a text file.');
-        if (!text.trim()) {
-          showToast(`${file.name} is empty.`);
-          continue;
-        }
-        const block = { id: makeId(), type: 'text', text, sourceFile: file.name };
+        const imported = await readImportedFile(file);
+        const block = {
+          id: makeId(), type: 'text', text: imported.text, sourceFile: file.name,
+          sourceKind: imported.kind, sourcePages: imported.sourcePages || null,
+          extractionWarning: imported.warnings?.length ? imported.warnings.join(' ') : ''
+        };
         blocks.push(block);
         documentOrder.push(block.id);
         additions.push(block);
       } catch (error) {
-        showToast(`${file.name} could not be read as text.`);
+        rejected++;
+        showToast(`${file.name}: ${error?.message || 'could not be read.'}`);
       }
     }
     fileInput.value = '';
@@ -1505,7 +1978,9 @@
     renderMessages();
     renderOutput();
     const combinedLatex = additions.map(insertLatexForBlock).filter(Boolean).join('\n\n');
-    stageInsertion(combinedLatex, additions.length === 1 ? `file · ${additions[0].sourceFile}` : `${additions.length} files`);
+    if (combinedLatex) stageInsertion(combinedLatex, additions.length === 1 ? `file · ${additions[0].sourceFile}` : `${additions.length} files`);
+    if (additions.some(block => block.extractionWarning)) showToast('Some imported structure needs review; see the note on its file card.');
+    if (rejected && additions.length) showToast(`${rejected} file(s) could not be read; the rest were added.`);
     messages.scrollTop = messages.scrollHeight;
   });
 
@@ -1558,6 +2033,248 @@
       showToast(copied ? 'LaTeX copied. Paste it into your editor.' : 'Select the code panel and copy it manually.');
     }
   }
+
+  function readTexArgument(source, command, fromIndex = 0) {
+    const marker = `\\${command}`;
+    const start = source.indexOf(marker, fromIndex);
+    if (start < 0) return null;
+    let cursor = start + marker.length;
+    const starred = source[cursor] === '*';
+    if (starred) cursor++;
+    while (/\s/.test(source[cursor] || '')) cursor++;
+    if (source[cursor] !== '{') return null;
+    const contentStart = cursor + 1;
+    let depth = 1, escaped = false;
+    for (cursor = contentStart; cursor < source.length; cursor++) {
+      const character = source[cursor];
+      if (escaped) { escaped = false; continue; }
+      if (character === '\\') { escaped = true; continue; }
+      if (character === '{') depth++;
+      if (character === '}' && --depth === 0) return { value: source.slice(contentStart, cursor), end: cursor + 1, starred };
+    }
+    return null;
+  }
+
+  function formatPreviewInline(source) {
+    const formatted = [];
+    let text = String(source);
+    const replacements = [
+      [/\\textbf\{([^{}]*)\}/g, 'strong'],
+      [/\\emph\{([^{}]*)\}/g, 'em'],
+      [/\\textit\{([^{}]*)\}/g, 'em'],
+      [/\\texttt\{([^{}]*)\}/g, 'code']
+    ];
+    replacements.forEach(([pattern, tag]) => {
+      text = text.replace(pattern, (_, content) => {
+        const token = `LUBEFMT${formatted.length}END`;
+        const child = escapeHtml(content)
+          .replace(/\\%/g, '%').replace(/\\_/g, '_').replace(/\\&/g, '&amp;')
+          .replace(/\\\{/g, '{').replace(/\\\}/g, '}');
+        formatted.push(`<${tag}>${child}</${tag}>`);
+        return token;
+      });
+    });
+    text = text.replace(/\\label\s*\{[^{}]*\}/g, '')
+      .replace(/\\LaTeX\b/g, 'LaTeX').replace(/\\today\b/g, new Intl.DateTimeFormat().format(new Date()))
+      .replace(/\\textbackslash\s*\{\}/g, '\\')
+      .replace(/\\([%_&#${}])/g, '$1')
+      .replace(/\\~/g, ' ').replace(/\\\\/g, '<br>');
+    let html = escapeHtml(text).replace(/&lt;br&gt;/g, '<br>');
+    formatted.forEach((replacement, index) => { html = html.replace(`LUBEFMT${index}END`, replacement); });
+    return html;
+  }
+
+  function renderDocumentPreview() {
+    const source = output.value || '';
+    const titleArg = readTexArgument(source, 'title');
+    const dateArg = readTexArgument(source, 'date');
+    const titleText = titleArg ? titleArg.value : (titleInput.value.trim() || 'Untitled note');
+    previewFilename.textContent = safeFilename(titleInput.value);
+    previewPaper.replaceChildren();
+
+    const title = document.createElement('h1');
+    title.innerHTML = formatPreviewInline(titleText);
+    previewPaper.append(title);
+    if (dateArg) {
+      const date = document.createElement('p');
+      date.className = 'preview-title-date';
+      date.innerHTML = formatPreviewInline(dateArg.value);
+      previewPaper.append(date);
+    }
+
+    const documentStart = source.search(/\\begin\s*\{document\}/);
+    let body = documentStart >= 0 ? source.slice(documentStart).replace(/^.*?\\begin\s*\{document\}/s, '') : source;
+    body = body.replace(/\\end\s*\{document\}[\s\S]*$/m, '');
+    const sectionPattern = /^\\(section|subsection|subsubsection|paragraph|subparagraph)\*?\s*\{/gm;
+    const sections = [];
+    let sectionMatch;
+    while ((sectionMatch = sectionPattern.exec(body))) {
+      const argument = readTexArgument(body, sectionMatch[1], sectionMatch.index);
+      if (argument) sections.push({ level: sectionMatch[1], title: argument.value, starred: argument.starred, id: `preview-section-${sections.length + 1}` });
+      sectionPattern.lastIndex = argument ? argument.end : sectionPattern.lastIndex;
+    }
+    let sectionNumber = 0, subsectionNumber = 0, subsubsectionNumber = 0, headingIndex = 0;
+    let paragraph = [];
+    let list = null;
+    let figure = null;
+    let equation = null;
+    let tocCount = 0;
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      const node = document.createElement('p');
+      node.innerHTML = formatPreviewInline(paragraph.join(' '));
+      (list && list.lastElementChild ? list.lastElementChild : previewPaper).append(node);
+      paragraph = [];
+    };
+    const appendToc = () => {
+      const heading = document.createElement('h2');
+      heading.textContent = 'Contents';
+      previewPaper.append(heading);
+      if (!sections.length) {
+        const note = document.createElement('p');
+        note.className = 'preview-empty';
+        note.textContent = 'Add section headings to populate the table of contents.';
+        previewPaper.append(note);
+        return;
+      }
+      const outline = document.createElement('ol');
+      outline.className = 'preview-toc';
+      sections.filter(section => !section.starred && ['section','subsection','subsubsection'].includes(section.level)).forEach(section => {
+        const item = document.createElement('li');
+        if (section.level === 'subsection') item.style.marginLeft = '1.25em';
+        if (section.level === 'subsubsection') item.style.marginLeft = '2.5em';
+        const link = document.createElement('a');
+        link.href = `#${section.id}`;
+        link.textContent = formatPlainLatex(section.title);
+        item.append(link);
+        outline.append(item);
+      });
+      previewPaper.append(outline);
+    };
+    const appendFigure = () => {
+      if (!figure) return;
+      const imageArg = figure.match(/\\includegraphics(?:\[[^\]]*\])?\s*\{([^{}]+)\}/);
+      const captionArg = readTexArgument(figure, 'caption');
+      const imageName = imageArg?.[1] || '';
+      const imageBlock = orderedBlocks().find(block => block.type === 'image' && block.filename === imageName);
+      const container = document.createElement('figure');
+      container.className = 'preview-figure';
+      if (imageBlock?.url) {
+        const image = document.createElement('img');
+        image.src = imageBlock.url;
+        image.alt = imageBlock.caption || 'Document figure';
+        container.append(image);
+      } else {
+        const missing = document.createElement('p');
+        missing.className = 'preview-empty';
+        missing.textContent = imageName ? `Image file “${imageName}” is not attached in this browser tab.` : 'Figure image is not available in this browser tab.';
+        container.append(missing);
+      }
+      if (captionArg) {
+        const caption = document.createElement('figcaption');
+        caption.innerHTML = formatPreviewInline(captionArg.value);
+        container.append(caption);
+      }
+      previewPaper.append(container);
+      figure = null;
+    };
+    const appendHeading = (command, rawTitle) => {
+      flushParagraph();
+      const section = sections[headingIndex++];
+      const heading = document.createElement(command === 'section' ? 'h2' : command === 'subsection' ? 'h3' : command === 'subsubsection' ? 'h4' : 'h5');
+      const label = formatPreviewInline(rawTitle);
+      if (command === 'section') { if (!section?.starred) sectionNumber++; subsectionNumber = 0; subsubsectionNumber = 0; heading.id = section?.id || `preview-section-${sectionNumber}`; }
+      if (command === 'subsection') { subsectionNumber++; subsubsectionNumber = 0; heading.id = section?.id || `preview-section-${sectionNumber}-${subsectionNumber}`; }
+      if (command === 'subsubsection') { subsubsectionNumber++; heading.id = section?.id || `preview-section-${sectionNumber}-${subsectionNumber}-${subsubsectionNumber}`; }
+      const star = section?.starred;
+      const numbering = section?.starred ? '' : command === 'section' ? `${sectionNumber}. ` : command === 'subsection' ? `${sectionNumber}.${subsectionNumber} ` : command === 'subsubsection' ? `${sectionNumber}.${subsectionNumber}.${subsubsectionNumber} ` : '';
+      heading.innerHTML = `${star ? '' : numbering}${label}`;
+      previewPaper.append(heading);
+    };
+
+    const lines = body.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || /^%/.test(line) || /^\\maketitle\b/.test(line)) { flushParagraph(); continue; }
+      if (/^\\tableofcontents\b/.test(line)) { flushParagraph(); appendToc(); tocCount++; continue; }
+      const heading = line.match(/^\\(section|subsection|subsubsection|paragraph|subparagraph)(\*)?\s*\{/);
+      if (heading) {
+        const argument = readTexArgument(line, heading[1], 0);
+        if (argument) appendHeading(heading[1], argument.value);
+        continue;
+      }
+      const equationStart = line.match(/^\\begin\s*\{(equation\*?|align\*?|gather\*?)\}/);
+      if (equationStart) {
+        flushParagraph();
+        const environment = equationStart[1];
+        const chunks = [line.replace(/^\\begin\s*\{[^}]+\}/, '')];
+        while (i + 1 < lines.length && !new RegExp(`\\\\end\\s*\\{${environment.replace('*','\\*')}\\}`).test(lines[i + 1])) chunks.push(lines[++i]);
+        if (i + 1 < lines.length) chunks.push(lines[++i].replace(new RegExp(`\\\\end\\s*\\{${environment.replace('*','\\*')}\\}`), ''));
+        const display = document.createElement('pre');
+        display.className = 'preview-equation';
+        display.textContent = chunks.join('\n').trim() || 'Empty equation';
+        previewPaper.append(display);
+        continue;
+      }
+      if (/^\\begin\s*\{(?:itemize|enumerate)\}/.test(line)) {
+        flushParagraph();
+        const ordered = /enumerate/.test(line);
+        list = document.createElement(ordered ? 'ol' : 'ul');
+        list.className = 'preview-list';
+        previewPaper.append(list);
+        continue;
+      }
+      if (/^\\end\s*\{(?:itemize|enumerate)\}/.test(line)) { flushParagraph(); list = null; continue; }
+      if (/^\\item\b/.test(line)) {
+        flushParagraph();
+        if (!list) { list = document.createElement('ul'); list.className = 'preview-list'; previewPaper.append(list); }
+        const item = document.createElement('li');
+        item.innerHTML = formatPreviewInline(line.replace(/^\\item\s*/, ''));
+        list.append(item);
+        continue;
+      }
+      if (/^\\begin\s*\{figure\}/.test(line)) { flushParagraph(); figure = line; continue; }
+      if (figure) {
+        figure += `\n${line}`;
+        if (/^\\end\s*\{figure\}/.test(line)) appendFigure();
+        continue;
+      }
+      if (/^\\(?:newpage|clearpage|centering|small|normalsize|vspace|hspace|label|setlength)\b/.test(line)) { flushParagraph(); continue; }
+      if (/^\\includegraphics/.test(line)) { figure = line; appendFigure(); continue; }
+      if (/^\\caption\b/.test(line)) { const caption = readTexArgument(line, 'caption'); if (caption) paragraph.push(caption.value); continue; }
+      paragraph.push(line.replace(/\\\\/g, ' '));
+    }
+    flushParagraph();
+    if (!tocCount && sections.length) appendToc();
+    if (!previewPaper.children.length) {
+      const empty = document.createElement('p');
+      empty.className = 'preview-empty';
+      empty.textContent = 'Your document is empty. Add a heading or some text to preview it.';
+      previewPaper.append(empty);
+    }
+  }
+
+  function formatPlainLatex(source) {
+    return String(source).replace(/\\(?:textbf|emph|textit|texttt|textrm|textsf)\s*/g, '')
+      .replace(/\\(?:LaTeX)\b/g, 'LaTeX').replace(/\\([%_&#{}])/g, '$1').replace(/[{}]/g, '');
+  }
+
+  previewButton.addEventListener('click', () => {
+    renderDocumentPreview();
+    if (typeof previewDialog.showModal === 'function') previewDialog.showModal();
+    else previewDialog.setAttribute('open', '');
+    previewScroll.scrollTop = 0;
+    previewCloseButton.focus();
+  });
+  previewCloseButton.addEventListener('click', () => {
+    if (typeof previewDialog.close === 'function') previewDialog.close();
+    else previewDialog.removeAttribute('open');
+    previewButton.focus();
+  });
+  previewDialog.addEventListener('click', event => {
+    if (event.target === previewDialog) previewDialog.close();
+  });
+
 
   copyButton.addEventListener('click', () => copyText(output.value));
   downloadButton.addEventListener('click', () => {
