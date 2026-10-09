@@ -466,22 +466,16 @@
   .preview-close { width:34px; height:34px; margin-left:auto; border:1px solid #b8c5ce; border-radius:50%; color:#40576a; background:#fff; font-size:23px; line-height:1; cursor:pointer; }
   .preview-disclaimer { flex:0 0 auto; margin:0; padding:10px 18px; border-bottom:1px solid #d2dce2; color:#566d7c; background:#f7fafb; font-size:15px; line-height:1.45; }
   .document-preview-scroll { min-height:0; overflow:auto; padding:24px; overscroll-behavior:contain; }
-  .preview-paper { width:min(100%,760px); min-height:860px; margin:0 auto 24px; padding:clamp(32px,7vw,76px); color:#20252b; background:#fff; box-shadow:0 4px 18px #19364b20; font:16px/1.65 Georgia,"Times New Roman",serif; }
-  .preview-paper h1 { margin:0 0 15px; text-align:center; font-size:29px; line-height:1.25; }
-  .preview-title-date { margin:0 0 38px; color:#67717a; text-align:center; font-size:15px; }
-  .preview-paper h2 { margin:1.65em 0 .5em; font-size:21px; }
-  .preview-paper h3 { margin:1.45em 0 .45em; font-size:18px; }
-  .preview-paper h4 { margin:1.2em 0 .4em; font-size:16px; }
-  .preview-paper p { margin:.7em 0; }
-  .preview-toc { margin:1em 0 1.6em; padding:0 0 0 1.5em; }
-  .preview-toc li { margin:.3em 0; }
-  .preview-toc a { color:inherit; text-decoration:none; }
-  .preview-list { margin:.5em 0; padding-left:2em; }
-  .preview-equation { margin:1em 0; padding:12px; overflow:auto; border:1px solid #e3e6e8; background:#f7f8f9; text-align:center; font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .preview-figure { margin:1.2em auto; text-align:center; }
-  .preview-figure img { display:block; max-width:100%; max-height:540px; margin:auto; object-fit:contain; }
-  .preview-figure figcaption { margin-top:8px; color:#56616a; font-size:15px; }
-  .preview-empty { color:#687b88; text-align:center; }
+  .pdf-page-list { display:grid; justify-items:center; gap:18px; padding:0 0 20px; }
+  .pdf-page { position:relative; width:min(100%,880px); border:1px solid #ccd4d9; background:#fff; box-shadow:0 4px 18px #19364b20; }
+  .pdf-page canvas { display:block; width:100%; height:100%; }
+  .preview-status { max-width:760px; margin:0 auto 16px; padding:12px 14px; border:1px solid #cbd6dc; border-radius:10px; color:#415968; background:#fff; font-size:15px; line-height:1.5; }
+  .preview-status.is-loading { border-color:#9fc3db; color:#235879; background:#f0f8fd; }
+  .preview-status.is-success { border-color:#acd0b0; color:#225d31; background:#f2faf2; }
+  .preview-status.is-error { border-color:#d7a4a4; color:#782c2c; background:#fff4f3; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .preview-error-log { max-width:760px; margin:0 auto 16px; color:#5c3640; font-size:15px; }
+  .preview-error-log summary { cursor:pointer; font-weight:700; }
+  .preview-error-log pre { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; }
   html[data-os="windows"] .composer-mode-button { border-radius:3px; font-family:Tahoma,Arial,sans-serif; }
   html[data-os="windows"] .composer-mode-button.is-active { border-color:#679bd2; color:#174e84; background:linear-gradient(#fff,#d9eafa); }
   html[data-os="windows"] .document-preview-dialog { border-radius:5px; font-family:Tahoma,Arial,sans-serif; }
@@ -492,7 +486,7 @@
     .composer-mode { flex-wrap:wrap; padding-inline:7px; }
     .composer-mode-hint { flex:1 0 100%; margin:0; }
     .document-preview-scroll { padding:12px; }
-    .preview-paper { min-height:70vh; padding:32px 24px; }
+    .pdf-page-list { gap:12px; }
   }
 
 </style>
@@ -506,7 +500,7 @@
     <details class="help-faq"><summary>How do I put new content exactly where I want?</summary><p>Click in the LaTeX editor to place the blinking cursor. Add text or choose material on the left, review the preview, then select “Insert at cursor.” Your own typing, deletion, and edits stay in the editor.</p></details>
     <details class="help-faq"><summary>Which files and images can I add?</summary><p>Add Files reads TXT, Markdown, LaTeX, CSV, TSV, RST, LOG, HTML, JSON, XML, Word DOCX, and selectable-text PDFs. Legacy .doc files are not supported. Scanned PDFs are not OCR-read; PDF columns, tables, figures, and layout may be flattened. Word headings, lists, and tables are preserved when the document has recognizable structure. Add Images accepts PNG or JPEG.</p></details>
     <details class="help-faq"><summary>What can Ask help with?</summary><p>Ask searches a small built-in LaTeX guide and quotes matching passages from files you added. It runs locally without a generative AI service, so answers may say when there is not enough evidence. Image questions are limited to captions and a clearly marked, unverified formula-recognition draft.</p></details>
-    <details class="help-faq"><summary>What does Layout preview show?</summary><p>Layout preview opens a scrollable view of the current editor text without downloading a file. It is an approximation, not a compiled PDF: equations are shown as LaTeX source, and custom packages, macros, page breaks, and final typesetting need a check in Overleaf.</p></details>
+    <details class="help-faq"><summary>What does PDF preview do?</summary><p>PDF preview compiles the current LaTeX on this device and opens a scrollable PDF inside the app. First use downloads the compiler and core files, which the browser caches. Your source and images are not sent to a compile server. Packages outside the bundled set may fail; check those documents in Overleaf.</p></details>
     <details class="help-faq"><summary>How reliable is formula extraction?</summary><p>Formula recognition can make mistakes, especially on crowded images with several small equations. Review and correct its output before inserting it. A clearer crop with one larger formula is a useful next check, but image complexity alone does not prove why a result failed.</p></details>
     <details class="help-faq"><summary>Why am I seeing the Mac design?</summary><p>The page automatically shows Aqua on macOS and Windows XP Bliss on Windows. For a Windows-theme review on a Mac, add <code>?theme=windows</code> to the page address; remove it to return to automatic detection.</p></details>
     <details class="help-faq"><summary>Do my notes or images leave this device?</summary><p>Your notes, files, and images stay in this browser page. FormulaNet is downloaded for on-device recognition; formula accuracy still needs checking.</p></details>
@@ -542,11 +536,11 @@
       <div class="composer-wrap">
         <form class="composer" id="composeForm">
           <div class="composer-mode" role="tablist" aria-label="Composer mode">
-            <button class="composer-mode-button is-active" id="addModeButton" type="button" role="tab" aria-selected="true">Add to document</button>
+            <button class="composer-mode-button is-active" id="addModeButton" type="button" role="tab" aria-selected="true">Add material</button>
             <button class="composer-mode-button" id="askModeButton" type="button" role="tab" aria-selected="false">Ask</button>
-            <span class="composer-mode-hint" id="composerModeHint">Material you add becomes editable LaTeX.</span>
+            <span class="composer-mode-hint" id="composerModeHint">Material becomes editable LaTeX in the source pane.</span>
           </div>
-          <label class="sr-only" for="messageInput">Text to add to the document or ask a question</label>
+          <label class="sr-only" for="messageInput">Text to add as material or ask a question</label>
           <textarea id="messageInput" placeholder="Write a thought, paste your notes, or add a heading…" spellcheck="true"></textarea>
           <div class="heading-tip" role="note">
             LaTeX numbers sections and subsections automatically. Put each heading on its own line, then write its text below:
@@ -565,12 +559,12 @@
               <input class="hidden-input" id="imageInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple>
               <span class="composer-hint-inline" id="pasteHint" style="color:#687b88;font-size:14px">Paste an image with ⌘V</span>
             </div>
-            <button class="send-button" id="submitButton" type="submit"><span aria-hidden="true" id="submitIcon">↗</span> <span id="submitLabel">Add to document</span></button>
+            <button class="send-button" id="submitButton" type="submit"><span aria-hidden="true" id="submitIcon">↗</span> <span id="submitLabel">Preview insertion</span></button>
           </div>
         </form>
-        <div class="composer-hint" id="composerHint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
+        <div class="composer-hint" id="composerHint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to preview.</div>
       </div>
-      <div class="privacy-note">Your notes, Word/PDF files, and images stay in this browser. Word/PDF text extraction runs locally. FormulaNet downloads once (about 80 MB); formula recognition runs here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
+      <div class="privacy-note">Your notes, Word/PDF files, and images stay in this browser. Word/PDF extraction and PDF compilation run locally. First PDF preview use downloads about 45 MB of compiler files through this site; FormulaNet downloads once (about 80 MB). <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
     </section>
 
     <section class="pane output-pane" aria-labelledby="outputTitle">
@@ -578,7 +572,7 @@
         <div class="pane-icon" aria-hidden="true">{ }</div>
         <div><h2 class="pane-title" id="outputTitle">LaTeX output</h2><p class="pane-description">Edit the source directly, then copy it into Overleaf.</p><div class="engine-pill"><span aria-hidden="true">●</span> Works with PDFLaTeX</div></div>
         <div class="pane-head-end output-actions">
-          <button class="tool-button" id="previewPdf" type="button" aria-haspopup="dialog" aria-label="Open document layout preview">Layout preview</button>
+          <button class="tool-button" id="previewPdf" type="button" aria-haspopup="dialog" aria-label="Compile and open a PDF preview">PDF preview</button>
           <button class="tool-button" id="downloadTex" type="button" title="Download a .tex file">↓ .tex</button>
           <button class="tool-button primary" id="copyTex" type="button">Copy code</button>
         </div>
@@ -601,12 +595,14 @@
 </div>
 <dialog class="document-preview-dialog" id="documentPreviewDialog" aria-labelledby="documentPreviewTitle">
   <header class="document-preview-header">
-    <div><strong id="documentPreviewTitle">Document preview</strong><span id="documentPreviewFilename">untitled-note.tex</span></div>
-    <button class="preview-close" id="closeDocumentPreview" type="button" aria-label="Close document preview">×</button>
+    <div><strong id="documentPreviewTitle">PDF preview</strong><span id="documentPreviewFilename">untitled-note.tex</span></div>
+    <button class="preview-close" id="closeDocumentPreview" type="button" aria-label="Close PDF preview">×</button>
   </header>
-  <p class="preview-disclaimer">Scrollable on-device layout view; no download. This is not a compiled PDF. Equations appear as LaTeX source, and packages, macros, page breaks, and final typesetting can differ.</p>
-  <div class="document-preview-scroll" id="documentPreviewScroll" tabindex="0" aria-label="Scrollable document preview">
-    <article class="preview-paper" id="documentPreviewPaper"></article>
+  <p class="preview-disclaimer">Compiles on this device. First use downloads the TeX engine and core files (about 45 MB) from Siglum’s CDN, then caches them in this browser. Your LaTeX and images stay here. Custom packages that are not bundled may need Overleaf.</p>
+  <div class="document-preview-scroll" id="documentPreviewScroll" tabindex="0" aria-label="Scrollable compiled PDF preview">
+    <div class="preview-status" id="previewStatus" role="status" aria-live="polite">Choose PDF preview to compile the current LaTeX.</div>
+    <details class="preview-error-log" id="previewErrorLog" hidden><summary>Show compiler log</summary><pre id="previewErrorLogText"></pre></details>
+    <div class="pdf-page-list" id="pdfPreviewPages" hidden></div>
   </div>
 </dialog>
 <script src="./vendor/mammoth.browser.min.js"></script>
@@ -672,12 +668,23 @@
   const previewButton = document.getElementById('previewPdf');
   const previewDialog = document.getElementById('documentPreviewDialog');
   const previewCloseButton = document.getElementById('closeDocumentPreview');
-  const previewPaper = document.getElementById('documentPreviewPaper');
   const previewFilename = document.getElementById('documentPreviewFilename');
   const previewScroll = document.getElementById('documentPreviewScroll');
+  const previewStatus = document.getElementById('previewStatus');
+  const previewErrorLog = document.getElementById('previewErrorLog');
+  const previewErrorLogText = document.getElementById('previewErrorLogText');
+  const previewPages = document.getElementById('pdfPreviewPages');
   const conversationTurns = [];
   let composeMode = 'add';
   let pdfRuntimePromise = null;
+  let latexCompilerPromise = null;
+  let activePdfLoadingTask = null;
+  let activePdfDocument = null;
+  let activePdfPageObserver = null;
+  let cachedPreviewSource = '';
+  let cachedPreviewPdf = null;
+  let previewRunId = 0;
+  let previewCompilePromise = null;
   let activeHelpTrigger = null;
   let lastSelectionStart = 0;
   let lastSelectionEnd = 0;
@@ -1636,11 +1643,11 @@
     addModeButton.setAttribute('aria-selected', String(!asking));
     askModeButton.setAttribute('aria-selected', String(asking));
     input.placeholder = asking ? 'Ask about your files, images, or LaTeX…' : 'Write a thought, paste your notes, or add a heading…';
-    composerModeHint.textContent = asking ? 'Searches this browser’s files and local LaTeX guide.' : 'Material you add becomes editable LaTeX.';
-    composerHint.textContent = asking ? 'Answers use local keyword search and extracted text; your question and files stay in this tab.' : 'Bullets like - point become \\item. Use section commands for headings.';
+    composerModeHint.textContent = asking ? 'Searches this browser’s files and local LaTeX guide.' : 'Material becomes editable LaTeX in the source pane.';
+    composerHint.textContent = asking ? 'Answers use local keyword search and extracted text; your question and files stay in this tab.' : 'Review the insertion, then place it at the cursor in the source pane.';
     submitIcon.textContent = asking ? '⌕' : '↗';
-    submitLabel.textContent = asking ? 'Ask' : 'Add to document';
-    input.setAttribute('aria-label', asking ? 'Ask about your material or LaTeX' : 'Text to add to the document');
+    submitLabel.textContent = asking ? 'Ask' : 'Preview insertion';
+    input.setAttribute('aria-label', asking ? 'Ask about your material or LaTeX' : 'Text to add as material');
     document.querySelector('.heading-tip').hidden = asking;
     if (asking) input.focus();
   }
@@ -2034,237 +2041,211 @@
     }
   }
 
-  function readTexArgument(source, command, fromIndex = 0) {
-    const marker = `\\${command}`;
-    const start = source.indexOf(marker, fromIndex);
-    if (start < 0) return null;
-    let cursor = start + marker.length;
-    const starred = source[cursor] === '*';
-    if (starred) cursor++;
-    while (/\s/.test(source[cursor] || '')) cursor++;
-    if (source[cursor] !== '{') return null;
-    const contentStart = cursor + 1;
-    let depth = 1, escaped = false;
-    for (cursor = contentStart; cursor < source.length; cursor++) {
-      const character = source[cursor];
-      if (escaped) { escaped = false; continue; }
-      if (character === '\\') { escaped = true; continue; }
-      if (character === '{') depth++;
-      if (character === '}' && --depth === 0) return { value: source.slice(contentStart, cursor), end: cursor + 1, starred };
-    }
-    return null;
+  function setPreviewStatus(message, state = '') {
+    previewStatus.hidden = !message;
+    previewStatus.className = `preview-status${state ? ` is-${state}` : ''}`;
+    previewStatus.textContent = message;
   }
 
-  function formatPreviewInline(source) {
-    const formatted = [];
-    let text = String(source);
-    const replacements = [
-      [/\\textbf\{([^{}]*)\}/g, 'strong'],
-      [/\\emph\{([^{}]*)\}/g, 'em'],
-      [/\\textit\{([^{}]*)\}/g, 'em'],
-      [/\\texttt\{([^{}]*)\}/g, 'code']
-    ];
-    replacements.forEach(([pattern, tag]) => {
-      text = text.replace(pattern, (_, content) => {
-        const token = `LUBEFMT${formatted.length}END`;
-        const child = escapeHtml(content)
-          .replace(/\\%/g, '%').replace(/\\_/g, '_').replace(/\\&/g, '&amp;')
-          .replace(/\\\{/g, '{').replace(/\\\}/g, '}');
-        formatted.push(`<${tag}>${child}</${tag}>`);
-        return token;
+  async function getLatexCompiler() {
+    if (!latexCompilerPromise) {
+      latexCompilerPromise = (async () => {
+        const { SiglumCompiler } = await import('https://cdn.jsdelivr.net/npm/@siglum/engine@0.1.4/+esm');
+        const compiler = new SiglumCompiler({
+          bundlesUrl: new URL('./siglum/bundles', document.baseURI).href,
+          wasmUrl: new URL('./siglum/busytex.wasm', document.baseURI).href,
+          jsUrl: new URL('./siglum/busytex.js', document.baseURI).href,
+          workerUrl: new URL('./vendor/siglum/worker.js', document.baseURI).href,
+          enableCtan: false,
+          enableDocCache: true,
+          maxRetries: 2,
+          onProgress: (stage, detail) => {
+            if (previewDialog.open) setPreviewStatus(detail || `Preparing ${stage}…`, 'loading');
+          }
+        });
+        await compiler.init();
+        return compiler;
+      })().catch(error => {
+        latexCompilerPromise = null;
+        throw error;
       });
-    });
-    text = text.replace(/\\label\s*\{[^{}]*\}/g, '')
-      .replace(/\\LaTeX\b/g, 'LaTeX').replace(/\\today\b/g, new Intl.DateTimeFormat().format(new Date()))
-      .replace(/\\textbackslash\s*\{\}/g, '\\')
-      .replace(/\\([%_&#${}])/g, '$1')
-      .replace(/\\~/g, ' ').replace(/\\\\/g, '<br>');
-    let html = escapeHtml(text).replace(/&lt;br&gt;/g, '<br>');
-    formatted.forEach((replacement, index) => { html = html.replace(`LUBEFMT${index}END`, replacement); });
-    return html;
+    }
+    return latexCompilerPromise;
   }
 
-  function renderDocumentPreview() {
+  async function clearPdfPreviewPages() {
+    activePdfPageObserver?.disconnect();
+    activePdfPageObserver = null;
+    const previousDocument = activePdfDocument;
+    const previousLoadingTask = activePdfLoadingTask;
+    activePdfDocument = null;
+    activePdfLoadingTask = null;
+    previewPages.replaceChildren();
+    previewPages.hidden = true;
+    if (previousDocument) await previousDocument.destroy().catch(() => {});
+    else if (previousLoadingTask) await previousLoadingTask.destroy().catch(() => {});
+  }
+
+  function renderObservedPdfPage(record) {
+    if (!record.near || record.canvas || record.rendering) return;
+    record.rendering = true;
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
+    canvas.width = Math.ceil(record.viewport.width * scale);
+    canvas.height = Math.ceil(record.viewport.height * scale);
+    canvas.style.width = `${record.viewport.width}px`;
+    canvas.style.height = `${record.viewport.height}px`;
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) {
+      record.rendering = false;
+      record.shell.textContent = 'This browser could not create a PDF page canvas.';
+      return;
+    }
+    record.shell.append(canvas);
+    const rendering = record.page.render({
+      canvasContext: context,
+      viewport: record.viewport,
+      transform: scale === 1 ? null : [scale, 0, 0, scale, 0, 0]
+    });
+    rendering.promise.then(() => {
+      if (record.near) record.canvas = canvas;
+      else {
+        canvas.width = 0;
+        canvas.height = 0;
+        canvas.remove();
+      }
+    }).catch(error => {
+      record.shell.textContent = `Could not render this PDF page: ${error.message}`;
+    }).finally(() => { record.rendering = false; });
+  }
+
+  async function renderPdfPreview(pdfBytes, runId) {
+    await clearPdfPreviewPages();
+    if (!previewDialog.open || runId !== previewRunId) return;
+    const pdfjs = await getPdfRuntime();
+    const loadingTask = pdfjs.getDocument({ data: new Uint8Array(pdfBytes) });
+    activePdfLoadingTask = loadingTask;
+    const pdf = await loadingTask.promise;
+    if (runId !== previewRunId || activePdfLoadingTask !== loadingTask) {
+      await loadingTask.destroy().catch(() => {});
+      return;
+    }
+    activePdfDocument = pdf;
+    const availableWidth = Math.max(280, previewScroll.clientWidth - 58);
+    const records = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      if (runId !== previewRunId) return;
+      const original = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: Math.min(1.25, availableWidth / original.width) });
+      const shell = document.createElement('section');
+      shell.className = 'pdf-page';
+      shell.style.width = `${Math.ceil(viewport.width)}px`;
+      shell.style.height = `${Math.ceil(viewport.height)}px`;
+      shell.setAttribute('role', 'img');
+      shell.setAttribute('aria-label', `PDF page ${pageNumber} of ${pdf.numPages}`);
+      previewPages.append(shell);
+      records.push({ page, viewport, shell, near: false, rendering: false, canvas: null });
+    }
+    previewPages.hidden = false;
+    setPreviewStatus(`Compiled on this device · ${pdf.numPages} ${pdf.numPages === 1 ? 'page' : 'pages'}. Scroll to read.`, 'success');
+    if ('IntersectionObserver' in window) {
+      activePdfPageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const record = records[Number(entry.target.dataset.pageIndex)];
+          if (!record) return;
+          record.near = entry.isIntersecting;
+          if (record.near) renderObservedPdfPage(record);
+          else if (record.canvas && !record.rendering) {
+            record.canvas.width = 0;
+            record.canvas.height = 0;
+            record.canvas.remove();
+            record.canvas = null;
+          }
+        });
+      }, { root: previewScroll, rootMargin: '900px 0px', threshold: 0 });
+      records.forEach((record, index) => {
+        record.shell.dataset.pageIndex = String(index);
+        activePdfPageObserver.observe(record.shell);
+      });
+    } else records.forEach(record => { record.near = true; renderObservedPdfPage(record); });
+  }
+
+  async function compilePreviewSource(source, runId) {
+    setPreviewStatus('Loading the on-device LaTeX compiler. First use may take a minute.', 'loading');
+    const compiler = await getLatexCompiler();
+    if (!previewDialog.open || runId !== previewRunId) return null;
+    const additionalFiles = {};
+    let totalImageBytes = 0;
+    for (const block of orderedBlocks().filter(item => item.type === 'image')) {
+      totalImageBytes += block.file.size;
+      if (totalImageBytes > 45 * 1024 * 1024) throw new Error('The attached images total more than 45 MB. Reduce their size before compiling a preview.');
+      additionalFiles[block.filename] = new Uint8Array(await block.file.arrayBuffer());
+    }
+    setPreviewStatus('Compiling the current LaTeX and attached images on this device…', 'loading');
+    return compiler.compile(source, { engine: 'pdflatex', additionalFiles });
+  }
+
+  async function compileDocumentPreview() {
     const source = output.value || '';
-    const titleArg = readTexArgument(source, 'title');
-    const dateArg = readTexArgument(source, 'date');
-    const titleText = titleArg ? titleArg.value : (titleInput.value.trim() || 'Untitled note');
-    previewFilename.textContent = safeFilename(titleInput.value);
-    previewPaper.replaceChildren();
+    const runId = ++previewRunId;
+    previewFilename.textContent = `${safeFilename(titleInput.value)} · PDF`;
+    previewErrorLog.hidden = true;
+    previewErrorLogText.textContent = '';
+    previewPages.hidden = true;
+    setPreviewStatus('Preparing your PDF preview…', 'loading');
+    previewScroll.scrollTop = 0;
 
-    const title = document.createElement('h1');
-    title.innerHTML = formatPreviewInline(titleText);
-    previewPaper.append(title);
-    if (dateArg) {
-      const date = document.createElement('p');
-      date.className = 'preview-title-date';
-      date.innerHTML = formatPreviewInline(dateArg.value);
-      previewPaper.append(date);
+    if (!source.trim()) {
+      setPreviewStatus('Add some LaTeX to the editor before previewing it.', 'error');
+      return;
     }
-
-    const documentStart = source.search(/\\begin\s*\{document\}/);
-    let body = documentStart >= 0 ? source.slice(documentStart).replace(/^.*?\\begin\s*\{document\}/s, '') : source;
-    body = body.replace(/\\end\s*\{document\}[\s\S]*$/m, '');
-    const sectionPattern = /^\\(section|subsection|subsubsection|paragraph|subparagraph)\*?\s*\{/gm;
-    const sections = [];
-    let sectionMatch;
-    while ((sectionMatch = sectionPattern.exec(body))) {
-      const argument = readTexArgument(body, sectionMatch[1], sectionMatch.index);
-      if (argument) sections.push({ level: sectionMatch[1], title: argument.value, starred: argument.starred, id: `preview-section-${sections.length + 1}` });
-      sectionPattern.lastIndex = argument ? argument.end : sectionPattern.lastIndex;
+    if (cachedPreviewSource === source && cachedPreviewPdf) {
+      try { await renderPdfPreview(cachedPreviewPdf, runId); }
+      catch (error) { if (previewDialog.open && runId === previewRunId) setPreviewStatus(error.message || 'The compiled PDF could not be displayed.', 'error'); }
+      return;
     }
-    let sectionNumber = 0, subsectionNumber = 0, subsubsectionNumber = 0, headingIndex = 0;
-    let paragraph = [];
-    let list = null;
-    let figure = null;
-    let equation = null;
-    let tocCount = 0;
-    const flushParagraph = () => {
-      if (!paragraph.length) return;
-      const node = document.createElement('p');
-      node.innerHTML = formatPreviewInline(paragraph.join(' '));
-      (list && list.lastElementChild ? list.lastElementChild : previewPaper).append(node);
-      paragraph = [];
-    };
-    const appendToc = () => {
-      const heading = document.createElement('h2');
-      heading.textContent = 'Contents';
-      previewPaper.append(heading);
-      if (!sections.length) {
-        const note = document.createElement('p');
-        note.className = 'preview-empty';
-        note.textContent = 'Add section headings to populate the table of contents.';
-        previewPaper.append(note);
+    if (previewCompilePromise) {
+      try { await previewCompilePromise; } catch {}
+      if (!previewDialog.open || runId !== previewRunId) return;
+      if (cachedPreviewSource === source && cachedPreviewPdf) {
+        try { await renderPdfPreview(cachedPreviewPdf, runId); }
+        catch (error) { if (previewDialog.open && runId === previewRunId) setPreviewStatus(error.message || 'The compiled PDF could not be displayed.', 'error'); }
         return;
       }
-      const outline = document.createElement('ol');
-      outline.className = 'preview-toc';
-      sections.filter(section => !section.starred && ['section','subsection','subsubsection'].includes(section.level)).forEach(section => {
-        const item = document.createElement('li');
-        if (section.level === 'subsection') item.style.marginLeft = '1.25em';
-        if (section.level === 'subsubsection') item.style.marginLeft = '2.5em';
-        const link = document.createElement('a');
-        link.href = `#${section.id}`;
-        link.textContent = formatPlainLatex(section.title);
-        item.append(link);
-        outline.append(item);
-      });
-      previewPaper.append(outline);
-    };
-    const appendFigure = () => {
-      if (!figure) return;
-      const imageArg = figure.match(/\\includegraphics(?:\[[^\]]*\])?\s*\{([^{}]+)\}/);
-      const captionArg = readTexArgument(figure, 'caption');
-      const imageName = imageArg?.[1] || '';
-      const imageBlock = orderedBlocks().find(block => block.type === 'image' && block.filename === imageName);
-      const container = document.createElement('figure');
-      container.className = 'preview-figure';
-      if (imageBlock?.url) {
-        const image = document.createElement('img');
-        image.src = imageBlock.url;
-        image.alt = imageBlock.caption || 'Document figure';
-        container.append(image);
-      } else {
-        const missing = document.createElement('p');
-        missing.className = 'preview-empty';
-        missing.textContent = imageName ? `Image file “${imageName}” is not attached in this browser tab.` : 'Figure image is not available in this browser tab.';
-        container.append(missing);
-      }
-      if (captionArg) {
-        const caption = document.createElement('figcaption');
-        caption.innerHTML = formatPreviewInline(captionArg.value);
-        container.append(caption);
-      }
-      previewPaper.append(container);
-      figure = null;
-    };
-    const appendHeading = (command, rawTitle) => {
-      flushParagraph();
-      const section = sections[headingIndex++];
-      const heading = document.createElement(command === 'section' ? 'h2' : command === 'subsection' ? 'h3' : command === 'subsubsection' ? 'h4' : 'h5');
-      const label = formatPreviewInline(rawTitle);
-      if (command === 'section') { if (!section?.starred) sectionNumber++; subsectionNumber = 0; subsubsectionNumber = 0; heading.id = section?.id || `preview-section-${sectionNumber}`; }
-      if (command === 'subsection') { subsectionNumber++; subsubsectionNumber = 0; heading.id = section?.id || `preview-section-${sectionNumber}-${subsectionNumber}`; }
-      if (command === 'subsubsection') { subsubsectionNumber++; heading.id = section?.id || `preview-section-${sectionNumber}-${subsectionNumber}-${subsubsectionNumber}`; }
-      const star = section?.starred;
-      const numbering = section?.starred ? '' : command === 'section' ? `${sectionNumber}. ` : command === 'subsection' ? `${sectionNumber}.${subsectionNumber} ` : command === 'subsubsection' ? `${sectionNumber}.${subsectionNumber}.${subsubsectionNumber} ` : '';
-      heading.innerHTML = `${star ? '' : numbering}${label}`;
-      previewPaper.append(heading);
-    };
-
-    const lines = body.split(/\r?\n/);
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line || /^%/.test(line) || /^\\maketitle\b/.test(line)) { flushParagraph(); continue; }
-      if (/^\\tableofcontents\b/.test(line)) { flushParagraph(); appendToc(); tocCount++; continue; }
-      const heading = line.match(/^\\(section|subsection|subsubsection|paragraph|subparagraph)(\*)?\s*\{/);
-      if (heading) {
-        const argument = readTexArgument(line, heading[1], 0);
-        if (argument) appendHeading(heading[1], argument.value);
-        continue;
-      }
-      const equationStart = line.match(/^\\begin\s*\{(equation\*?|align\*?|gather\*?)\}/);
-      if (equationStart) {
-        flushParagraph();
-        const environment = equationStart[1];
-        const chunks = [line.replace(/^\\begin\s*\{[^}]+\}/, '')];
-        while (i + 1 < lines.length && !new RegExp(`\\\\end\\s*\\{${environment.replace('*','\\*')}\\}`).test(lines[i + 1])) chunks.push(lines[++i]);
-        if (i + 1 < lines.length) chunks.push(lines[++i].replace(new RegExp(`\\\\end\\s*\\{${environment.replace('*','\\*')}\\}`), ''));
-        const display = document.createElement('pre');
-        display.className = 'preview-equation';
-        display.textContent = chunks.join('\n').trim() || 'Empty equation';
-        previewPaper.append(display);
-        continue;
-      }
-      if (/^\\begin\s*\{(?:itemize|enumerate)\}/.test(line)) {
-        flushParagraph();
-        const ordered = /enumerate/.test(line);
-        list = document.createElement(ordered ? 'ol' : 'ul');
-        list.className = 'preview-list';
-        previewPaper.append(list);
-        continue;
-      }
-      if (/^\\end\s*\{(?:itemize|enumerate)\}/.test(line)) { flushParagraph(); list = null; continue; }
-      if (/^\\item\b/.test(line)) {
-        flushParagraph();
-        if (!list) { list = document.createElement('ul'); list.className = 'preview-list'; previewPaper.append(list); }
-        const item = document.createElement('li');
-        item.innerHTML = formatPreviewInline(line.replace(/^\\item\s*/, ''));
-        list.append(item);
-        continue;
-      }
-      if (/^\\begin\s*\{figure\}/.test(line)) { flushParagraph(); figure = line; continue; }
-      if (figure) {
-        figure += `\n${line}`;
-        if (/^\\end\s*\{figure\}/.test(line)) appendFigure();
-        continue;
-      }
-      if (/^\\(?:newpage|clearpage|centering|small|normalsize|vspace|hspace|label|setlength)\b/.test(line)) { flushParagraph(); continue; }
-      if (/^\\includegraphics/.test(line)) { figure = line; appendFigure(); continue; }
-      if (/^\\caption\b/.test(line)) { const caption = readTexArgument(line, 'caption'); if (caption) paragraph.push(caption.value); continue; }
-      paragraph.push(line.replace(/\\\\/g, ' '));
     }
-    flushParagraph();
-    if (!tocCount && sections.length) appendToc();
-    if (!previewPaper.children.length) {
-      const empty = document.createElement('p');
-      empty.className = 'preview-empty';
-      empty.textContent = 'Your document is empty. Add a heading or some text to preview it.';
-      previewPaper.append(empty);
+
+    const compileWork = compilePreviewSource(source, runId);
+    previewCompilePromise = compileWork;
+    try {
+      const result = await compileWork;
+      if (!result) return;
+      if (!result.success || !result.pdf) {
+        if (result.log) {
+          previewErrorLogText.textContent = result.log;
+          previewErrorLog.hidden = false;
+        }
+        const reason = result.error || 'LaTeX could not be compiled. Check the source and try again.';
+        setPreviewStatus(reason, 'error');
+        return;
+      }
+      cachedPreviewSource = source;
+      cachedPreviewPdf = result.pdf;
+      if (!previewDialog.open || runId !== previewRunId) return;
+      await renderPdfPreview(result.pdf, runId);
+    } catch (error) {
+      if (previewDialog.open && runId === previewRunId) {
+        setPreviewStatus(error?.message || 'PDF compilation did not finish. Check your connection and try again.', 'error');
+      }
+    } finally {
+      if (previewCompilePromise === compileWork) previewCompilePromise = null;
     }
   }
-
-  function formatPlainLatex(source) {
-    return String(source).replace(/\\(?:textbf|emph|textit|texttt|textrm|textsf)\s*/g, '')
-      .replace(/\\(?:LaTeX)\b/g, 'LaTeX').replace(/\\([%_&#{}])/g, '$1').replace(/[{}]/g, '');
-  }
-
   previewButton.addEventListener('click', () => {
-    renderDocumentPreview();
     if (typeof previewDialog.showModal === 'function') previewDialog.showModal();
     else previewDialog.setAttribute('open', '');
-    previewScroll.scrollTop = 0;
     previewCloseButton.focus();
+    void compileDocumentPreview();
   });
   previewCloseButton.addEventListener('click', () => {
     if (typeof previewDialog.close === 'function') previewDialog.close();
@@ -2273,6 +2254,11 @@
   });
   previewDialog.addEventListener('click', event => {
     if (event.target === previewDialog) previewDialog.close();
+  });
+  previewDialog.addEventListener('close', () => {
+    previewRunId++;
+    void clearPdfPreviewPages();
+    previewButton.focus();
   });
 
 
