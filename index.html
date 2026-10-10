@@ -7,6 +7,7 @@
 <meta name="description" content="A private, local-first workspace that turns notes and images into copyable LaTeX.">
 <title>lube for latex</title>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <style>
   :root {
     color-scheme: light;
@@ -84,6 +85,8 @@
   .attach-button:hover { border-color:#90bfd7; background:#edf7fb; }
   .send-button { margin-left: auto; padding: 0 14px; border: 1px solid #347ba5; color: white; background: #5c9fc7; font-size: 11px; font-weight: 740; box-shadow: 0 3px 0 #326a88; }
   .send-button:hover { transform: translateY(-1px); background: #477f9e; }
+  .shortcut-keys { display:inline-flex; align-items:center; gap:2px; margin-left:2px; opacity:.82; font-size:11px; }
+  .shortcut-keys kbd { padding:1px 3px; border:1px solid currentColor; border-radius:3px; background:#ffffff22; font:inherit; line-height:1.1; }
   .send-button:active { transform: translateY(2px); box-shadow: none; }
   .heading-tip { margin: -2px 3px 10px; padding: 9px 11px; border: 1px solid #e5e1d9; border-radius: 10px; color: #687b88; background: #f7f5f0; font-size: 15px; line-height: 1.4; }
   .heading-tip .heading-example { display: block; margin-top: 5px; color: #405f72; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; white-space: pre-line; }
@@ -341,7 +344,7 @@
   .attach-button,.send-button,.composer-hint,.privacy-note,.tool-button,.code-meta,
   .copy-note,.footerline,.window-caption,.os-menubar,.os-menubar time,.menu-items,
   .platform-bar,.start-button,.task-button,.tray-items,.image-mode-label,.image-mode select,
-  .equation-status,.equation-editor-label,.recognize-button,.toast,#shortcutKeys kbd {
+  .equation-status,.equation-editor-label,.recognize-button,.toast {
     font-size: 15px !important;
   }
   .entry-avatar { font-size: 13px; }
@@ -433,6 +436,58 @@
     .preview-actions { justify-content:flex-end; }
   }
 
+
+  .equation-library { max-height: min(42vh,390px); overflow:auto; border-top:1px solid #d3e0e7; background:#f7fafc; }
+  .equation-library[hidden],.equation-detail[hidden],.equation-insert-preview[hidden] { display:none !important; }
+  .equation-library-head { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; gap:10px; padding:9px 12px 6px; color:#304c5d; background:#f7fafcf2; font-size:13px; }
+  .equation-library-head span { color:#718491; font-size:12px; }
+  .equation-search-status { margin:0; padding:5px 12px 8px; color:#687b88; font-size:12px; }
+  .equation-results { display:grid; gap:5px; padding:0 8px 8px; }
+  .equation-result { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 10px; border:1px solid #d4e0e6; border-radius:8px; color:#263e4d; background:#fff; text-align:left; cursor:pointer; }
+  .equation-result:hover,.equation-result[aria-selected="true"] { border-color:#7aaac2; background:#edf7fc; }
+  .equation-result:focus-visible,.equation-variant-label select:focus-visible { outline:3px solid #3489b7; outline-offset:1px; }
+  .equation-result-copy { display:grid; gap:2px; min-width:0; }
+  .equation-result-copy strong { font-size:13px; line-height:1.3; }
+  .equation-result-copy span { color:#647987; font-size:11px; }
+  .equation-result-count { flex:0 0 auto; margin-left:auto; padding:4px 7px; border-radius:999px; color:#466579; background:#edf3f6; font-size:11px; white-space:nowrap; }
+  .equation-detail { display:grid; gap:8px; margin:0 8px 9px; padding:11px; border:1px solid #aec5d0; border-radius:9px; background:#fff; }
+  .equation-detail-head { display:flex; align-items:center; gap:8px; }
+  .equation-detail-head > div { display:grid; gap:2px; min-width:0; }
+  .equation-detail-head strong { color:#263e4d; font-size:14px; }
+  .equation-detail-head span:not(.equation-selected-mark) { color:#687b88; font-size:11px; }
+  .equation-selected-mark { display:none; margin-left:auto; color:#2e7b56; font-size:16px; font-weight:800; }
+  .equation-detail.has-variant .equation-selected-mark { display:inline; }
+  .equation-variant-label { display:grid; gap:4px; color:#566e7d; font-size:12px; }
+  .equation-variant-label select { width:100%; min-height:36px; padding:5px 30px 5px 8px; border:1px solid #a7bec9; border-radius:6px; color:#243d50; background:#fff; font:inherit; }
+  .equation-rendered { display:grid; place-items:center; min-height:54px; max-width:100%; overflow:auto; padding:9px 7px; border:1px solid #d8e3e8; border-radius:7px; background:#fff; }
+  .equation-rendered .katex-display { margin:0; }
+  .equation-rendered .katex { font-size:1.03em; }
+  .equation-preview-prompt { color:#758893; font-size:12px; text-align:center; }
+  .equation-description { margin:0; color:#647987; font-size:12px; line-height:1.4; }
+  .equation-legend { color:#526b79; font-size:12px; }
+  .equation-legend summary { cursor:pointer; font-weight:700; }
+  .equation-legend ul { display:grid; gap:4px; margin:7px 0 0; padding-left:18px; }
+  .equation-legend code { color:#2d5267; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .equation-source { width:fit-content; color:#17699f; font-size:12px; text-underline-offset:2px; overflow-wrap:anywhere; }
+  .equation-insert-preview { display:grid; gap:8px; grid-column:1/-1; }
+  .equation-rendered-output { min-height:60px; color:#263e4d; background:#fff; }
+  html[data-os="mac"] .equation-library { border-color:#c2dce9; border-radius:11px; background:linear-gradient(#fff,#f0f8fc); }
+  html[data-os="mac"] .equation-library-head { background:#f5fbfdec; }
+  html[data-os="mac"] .equation-result { border-radius:10px; box-shadow:0 1px 1px #34515b12; }
+  html[data-os="mac"] .equation-detail { border-radius:12px; box-shadow:0 2px 7px #34515b12; }
+  html[data-os="windows"] .equation-library { border-color:#9db4c5; border-radius:3px; background:#eef4f8; }
+  html[data-os="windows"] .equation-library-head { color:#174e84; background:linear-gradient(#fff,#e2edf6); }
+  html[data-os="windows"] .equation-result { border-radius:3px; }
+  html[data-os="windows"] .equation-detail { border-radius:3px; background:linear-gradient(#fff,#f1f6fb); }
+  html[data-os="windows"] .equation-variant-label select { border-radius:3px; }
+  html[data-os="windows"] .equation-source { color:#155fa7; }
+  @media (max-width:600px) {
+    .equation-library { max-height:36vh; }
+    .equation-library-head { padding-inline:10px; }
+    .equation-result-copy strong { font-size:14px; }
+    .equation-result-copy span,.equation-result-count,.equation-search-status { font-size:12px; }
+    .equation-detail { margin-inline:6px; padding:9px; }
+  }
 </style>
 </head>
 <body>
@@ -476,13 +531,24 @@
       </div>
       <div class="composer-wrap">
         <form class="composer" id="composeForm">
-          <label class="sr-only" for="messageInput">Text to add to the document</label>
-          <textarea id="messageInput" placeholder="Write a thought, paste your notes, or add a heading…" spellcheck="true"></textarea>
-          <div class="heading-tip" role="note">
-            LaTeX numbers sections and subsections automatically. Put each heading on its own line, then write its text below:
-            <code class="heading-example">\section{Main Section}
-\subsection{My Subsection}</code>
+          <label class="sr-only" for="messageInput">Search named equations</label>
+          <textarea id="messageInput" placeholder="Search 300 named equations…" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="equationResults" aria-expanded="false"></textarea>
+          <div class="equation-library" id="equationLibrary" hidden>
+            <div class="equation-library-head"><strong>Named equation library</strong><span id="equationLibraryCount">300 entries · offline</span></div>
+            <p class="equation-search-status" id="equationSearchStatus" aria-live="polite">Type an equation name or alias.</p>
+            <div class="equation-results" id="equationResults" role="listbox" aria-label="Matching equations"></div>
+            <section class="equation-detail" id="equationDetail" aria-label="Selected equation" hidden>
+              <div class="equation-detail-head"><div><strong id="equationDetailTitle"></strong><span id="equationDetailCategory"></span></div><span class="equation-selected-mark" aria-hidden="true">✓</span></div>
+              <label class="equation-variant-label" for="equationVariant">Equation form
+                <select id="equationVariant" aria-label="Choose equation form"></select>
+              </label>
+              <div class="equation-rendered" id="equationSearchPreview" aria-label="Rendered equation preview"></div>
+              <p class="equation-description" id="equationDescription"></p>
+              <details class="equation-legend"><summary>Variables</summary><ul id="equationVariables"></ul></details>
+              <a class="equation-source" id="equationSource" target="_blank" rel="noopener noreferrer">Source reference ↗</a>
+            </section>
           </div>
+          <div class="heading-tip" role="note">Search by equation name or alias, select a form, then preview it in the LaTeX pane.</div>
           <div class="composer-actions">
             <div class="attachment-controls">
               <label class="attach-button" for="fileInput" role="button" tabindex="0" aria-label="Choose text, Markdown, LaTeX, or CSV files">
@@ -495,10 +561,10 @@
               <input class="hidden-input" id="imageInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple>
               <span class="composer-hint-inline" id="pasteHint" style="color:#687b88;font-size:14px">Paste an image with ⌘V</span>
             </div>
-            <button class="send-button" type="submit"><span aria-hidden="true">↗</span> Add to document</button>
+            <button class="send-button" id="insertEquationButton" type="submit" disabled><span aria-hidden="true">↗</span> Insert <span class="shortcut-keys" id="shortcutKeys" aria-hidden="true"></span></button>
           </div>
         </form>
-        <div class="composer-hint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
+        <div class="composer-hint">Choose a match and equation form, then click <b>Insert</b>. Search works offline across all 300 entries.</div>
       </div>
       <div class="privacy-note">Your notes, files, and images stay on this device. FormulaNet downloads once (about 80 MB); your image is recognized here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
     </section>
@@ -518,6 +584,10 @@
         <div class="preview-copy"><strong id="insertionTitle">Preview before inserting</strong><span id="insertionHelp">Review the LaTeX, then choose where to add it.</span></div>
         <div class="preview-actions"><button id="cancelInsertion" type="button">Cancel</button><button class="primary" id="insertAtCaret" type="button">Insert at cursor</button></div>
         <label class="insertion-review" id="insertionReviewWrap" hidden><input id="insertionReviewConfirm" type="checkbox"><span>I checked the complete formula—including both ends, symbols, and punctuation—against the source image.</span></label>
+        <div class="equation-insert-preview" id="equationInsertPreview" hidden>
+          <div class="equation-rendered equation-rendered-output" id="equationInsertRendered" aria-label="Rendered equation being inserted"></div>
+          <a class="equation-source" id="equationInsertSource" target="_blank" rel="noopener noreferrer">Source reference ↗</a>
+        </div>
         <pre id="insertionPreviewCode" aria-label="LaTeX insertion preview"></pre>
       </div>
       <div class="code-scroll" id="codeScroll">
@@ -530,6 +600,7 @@
 </div>
 <footer class="platform-bar" aria-hidden="true"><span class="start-button"><b class="start-orb">✿</b><b>start</b></span><span class="task-button"><span class="task-leaf">↻</span>lube for latex</span><span class="tray-items">◖ ◉ ▴</span><time id="windowsClock"></time></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./vendor/katex/katex.min.js"></script>
 <script>
 (() => {
   const rawPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
@@ -575,6 +646,24 @@
   const insertionReviewConfirm = document.getElementById('insertionReviewConfirm');
   const insertAtCaretButton = document.getElementById('insertAtCaret');
   const cancelInsertionButton = document.getElementById('cancelInsertion');
+  const equationLibraryPanel = document.getElementById('equationLibrary');
+  const equationSearchStatus = document.getElementById('equationSearchStatus');
+  const equationResults = document.getElementById('equationResults');
+  const equationDetail = document.getElementById('equationDetail');
+  const equationDetailTitle = document.getElementById('equationDetailTitle');
+  const equationDetailCategory = document.getElementById('equationDetailCategory');
+  const equationVariantSelect = document.getElementById('equationVariant');
+  const equationSearchPreview = document.getElementById('equationSearchPreview');
+  const equationDescription = document.getElementById('equationDescription');
+  const equationVariables = document.getElementById('equationVariables');
+  const equationSource = document.getElementById('equationSource');
+  const insertEquationButton = document.getElementById('insertEquationButton');
+  const equationInsertPreview = document.getElementById('equationInsertPreview');
+  const equationInsertRendered = document.getElementById('equationInsertRendered');
+  const equationInsertSource = document.getElementById('equationInsertSource');
+  let equationLibrary = [];
+  let selectedEquation = null;
+  let selectedVariantIndex = -1;
   const helpMenu = document.getElementById('helpMenu');
   const helpTriggers = Array.from(document.querySelectorAll('.help-trigger'));
   const closeHelpButton = document.getElementById('closeHelpMenu');
@@ -584,6 +673,192 @@
   let editorInitialized = false;
   let pendingInsertion = null;
   let generatedTitleLine = '';
+
+  function normalizeEquationSearch(value) {
+    return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  }
+
+  function editDistance(left, right) {
+    if (Math.abs(left.length - right.length) > 2) return 3;
+    let previous = Array.from({length:right.length + 1}, (_, i) => i);
+    for (let i = 1; i <= left.length; i++) {
+      const current = [i];
+      for (let j = 1; j <= right.length; j++) {
+        current[j] = Math.min(current[j - 1] + 1, previous[j] + 1, previous[j - 1] + (left[i - 1] === right[j - 1] ? 0 : 1));
+      }
+      previous = current;
+    }
+    return previous[right.length];
+  }
+
+  function scoreEquation(entry, query) {
+    const q = normalizeEquationSearch(query);
+    if (!q) return 0;
+    const name = normalizeEquationSearch(entry.name);
+    const aliases = entry.aliases.map(normalizeEquationSearch);
+    const fields = [name, ...aliases, normalizeEquationSearch(entry.category)];
+    if (fields.includes(q)) return 1000;
+    if (name.startsWith(q)) return 850 - Math.max(0, name.length - q.length);
+    if (aliases.some(alias => alias.startsWith(q))) return 820;
+    if (fields.some(field => field.includes(q))) return 700;
+    const queryTokens = q.split(' ');
+    const words = fields.join(' ').split(' ');
+    let score = 0;
+    for (const token of queryTokens) {
+      let best = 0;
+      for (const word of words) {
+        if (word === token) best = Math.max(best, 90);
+        else if (word.startsWith(token)) best = Math.max(best, 70);
+        else if (token.length >= 4 && word.length >= 4 && editDistance(token, word) <= (token.length > 7 ? 2 : 1)) best = Math.max(best, 48);
+      }
+      if (!best) return 0;
+      score += best;
+    }
+    return score;
+  }
+
+  function renderEquationMath(target, latex) {
+    target.replaceChildren();
+    if (window.katex) {
+      try { window.katex.render(latex, target, {displayMode:true, throwOnError:false, strict:'ignore', trust:false, output:'htmlAndMathml'}); }
+      catch { target.textContent = latex; }
+    } else target.textContent = latex;
+  }
+
+  function renderEquationSearchResults(query) {
+    const normalized = normalizeEquationSearch(query);
+    equationResults.replaceChildren();
+    equationDetail.hidden = true;
+    equationLibraryPanel.hidden = !normalized;
+    input.setAttribute('aria-expanded', String(Boolean(normalized)));
+    selectedEquation = null;
+    selectedVariantIndex = -1;
+    insertEquationButton.disabled = true;
+    if (!normalized) {
+      equationSearchStatus.textContent = equationLibrary.length ? 'Search by an equation name, alias, or subject.' : 'Loading the offline equation library…';
+      return;
+    }
+    const matches = equationLibrary.map(entry => ({entry, score:scoreEquation(entry, normalized)}))
+      .filter(item => item.score > 0).sort((a,b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name)).slice(0, 8);
+    if (!matches.length) {
+      equationSearchStatus.textContent = 'No matches yet. Try a shorter name, symbol, or field.';
+      return;
+    }
+    equationSearchStatus.textContent = `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} · select an equation to inspect its forms`;
+    for (const {entry} of matches) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'equation-result';
+      button.setAttribute('role', 'option');
+      button.setAttribute('aria-selected', 'false');
+      const copy = document.createElement('span');
+      copy.className = 'equation-result-copy';
+      const title = document.createElement('strong');
+      title.textContent = entry.name;
+      const category = document.createElement('span');
+      category.textContent = entry.category;
+      const count = document.createElement('span');
+      count.className = 'equation-result-count';
+      count.textContent = `${entry.variants.length} ${entry.variants.length === 1 ? 'form' : 'forms'}`;
+      copy.append(title, category);
+      button.append(copy, count);
+      button.addEventListener('click', () => selectEquation(entry, button));
+      equationResults.append(button);
+    }
+  }
+
+  function selectEquation(entry, resultButton) {
+    selectedEquation = entry;
+    selectedVariantIndex = entry.variants.length === 1 ? 0 : -1;
+    equationResults.querySelectorAll('.equation-result').forEach(button => {
+      const selected = button === resultButton;
+      button.setAttribute('aria-selected', String(selected));
+      button.classList.toggle('is-selected', selected);
+    });
+    equationDetail.hidden = false;
+    equationDetail.classList.remove('has-variant');
+    equationDetailTitle.textContent = entry.name;
+    equationDetailCategory.textContent = entry.category;
+    equationDescription.textContent = entry.description || '';
+    equationVariantSelect.replaceChildren();
+    if (entry.variants.length > 1) {
+      const prompt = document.createElement('option');
+      prompt.value = '';
+      prompt.textContent = 'Choose a form — no default';
+      equationVariantSelect.append(prompt);
+    }
+    entry.variants.forEach((variant, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = variant.name;
+      equationVariantSelect.append(option);
+    });
+    equationVariantSelect.value = selectedVariantIndex < 0 ? '' : String(selectedVariantIndex);
+    updateSelectedEquationVariant();
+    equationVariantSelect.onchange = () => {
+      selectedVariantIndex = equationVariantSelect.value === '' ? -1 : Number(equationVariantSelect.value);
+      updateSelectedEquationVariant();
+    };
+  }
+
+  function updateSelectedEquationVariant() {
+    const variant = selectedEquation?.variants[selectedVariantIndex];
+    equationDetail.classList.toggle('has-variant', Boolean(variant));
+    equationSearchPreview.replaceChildren();
+    equationVariables.replaceChildren();
+    if (!variant) {
+      const prompt = document.createElement('span');
+      prompt.className = 'equation-preview-prompt';
+      prompt.textContent = 'Choose a form to render its preview.';
+      equationSearchPreview.append(prompt);
+      equationSource.removeAttribute('href');
+      equationSource.textContent = 'Source reference appears with the selected form';
+      insertEquationButton.disabled = true;
+      return;
+    }
+    renderEquationMath(equationSearchPreview, variant.latex);
+    for (const variable of variant.variables) {
+      const item = document.createElement('li');
+      const symbol = document.createElement('code');
+      symbol.textContent = variable.symbol;
+      item.append(symbol, document.createTextNode(` — ${variable.meaning}`));
+      equationVariables.append(item);
+    }
+    equationSource.href = variant.sourceUrl;
+    equationSource.textContent = `Source · ${variant.sourceTitle} ↗`;
+    insertEquationButton.disabled = false;
+  }
+
+  async function loadEquationLibrary() {
+    try {
+      const response = await fetch('./equation-library.json', {cache:'force-cache'});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data.equations) || data.equations.length !== 300) throw new Error('Unexpected library entry count');
+      equationLibrary = data.equations;
+      document.getElementById('equationLibraryCount').textContent = `${equationLibrary.length} entries · offline`;
+      renderEquationSearchResults(input.value);
+    } catch (error) {
+      equationSearchStatus.textContent = 'The equation library could not be loaded. Reopen the app from its local server and try again.';
+      insertEquationButton.disabled = true;
+      console.error('Equation library load failed:', error);
+    }
+  }
+
+  input.addEventListener('input', () => renderEquationSearchResults(input.value));
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !equationLibraryPanel.hidden) {
+      equationLibraryPanel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+  loadEquationLibrary();
 
   function setHelpMenuOpen(open, trigger = activeHelpTrigger, restoreFocus = false) {
     helpMenu.hidden = !open;
@@ -986,6 +1261,7 @@
       '\\usepackage[utf8]{inputenc}',
       '\\usepackage{graphicx}',
       '\\usepackage{amsmath}',
+      '\\usepackage{amssymb}',
       '\\usepackage{hyperref}',
       '\\setlength{\\parskip}{0.65em}',
       '\\setlength{\\parindent}{0pt}',
@@ -1072,12 +1348,18 @@
     insertAtCaretButton.disabled = !pendingInsertion.latex || (pendingInsertion.requiresReview && !insertionReviewConfirm.checked);
   }
 
-  function stageInsertion(latex, label, block = null, warning = '', requiresReview = false) {
+  function stageInsertion(latex, label, block = null, warning = '', requiresReview = false, equation = null) {
     const latexText = String(latex || '').trim();
-    pendingInsertion = { latex: latexText, label, blockId: block?.id || null, warning, requiresReview, reviewed: false };
+    pendingInsertion = { latex: latexText, label, blockId: block?.id || null, warning, requiresReview, reviewed: false, equation };
     insertionReviewConfirm.checked = false;
     insertionPreview.hidden = false;
     insertionTitle.textContent = requiresReview ? 'Check this formula draft' : `Preview · ${label}`;
+    equationInsertPreview.hidden = !equation;
+    if (equation) {
+      renderEquationMath(equationInsertRendered, equation.latex);
+      equationInsertSource.href = equation.sourceUrl;
+      equationInsertSource.textContent = `Source · ${equation.sourceTitle} ↗`;
+    }
     insertionPreviewCode.textContent = pendingInsertion.latex ? insertionTextAtSelection() : '';
     updateInsertionReviewState();
     refreshInsertionPreview();
@@ -1436,24 +1718,14 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const text = input.value.trim();
-    if (!text) { showToast('Add some text first, or choose an image.'); input.focus(); return; }
-    const block = { id: makeId(), type: 'text', text };
-    blocks.push(block);
-    documentOrder.push(block.id);
-    input.value = '';
-    renderMessages();
-    renderOutput();
-    previewBlockInsertion(block);
-    messages.scrollTop = messages.scrollHeight;
-    input.focus();
-  });
-
-  input.addEventListener('keydown', event => {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-      event.preventDefault();
-      form.requestSubmit();
+    const variant = selectedEquation?.variants[selectedVariantIndex];
+    if (!selectedEquation || !variant) {
+      showToast('Choose an equation and its form before inserting.');
+      input.focus();
+      return;
     }
+    const latex = `\\begin{equation*}\n${variant.latex}\n\\end{equation*}`;
+    stageInsertion(latex, `${selectedEquation.name} · ${variant.name}`, null, '', false, variant);
   });
 
   imageInput.addEventListener('change', () => {

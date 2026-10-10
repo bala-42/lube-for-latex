@@ -5,6 +5,7 @@ A browser-based workspace for turning notes, text files, and images into editabl
 ## Use it
 
 - Add notes or supported text files, then preview the LaTeX before inserting it.
+- Search the Insert composer for 300 named equations, choose a form, check its rendered preview and source, then insert the LaTeX at the editor cursor. The equation data and preview renderer are bundled locally.
 - Add or paste an image. Use figure mode for a captioned image or equation mode for a formula draft.
 - Click in the LaTeX editor to choose an insertion point. The source remains directly editable.
 - Review recognized formulas against the full source image before inserting them. Recognition can miss or change symbols and punctuation.
