@@ -50,11 +50,11 @@
   .pane-head-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .count-pill { border-radius: 999px; padding: 6px 9px; color: #51697a; background: #f5f2ec; font-size: 10px; font-weight: 750; white-space: nowrap; }
   .messages { min-height: 0; flex: 1; overflow: auto; padding: 22px clamp(16px, 2.4vw, 30px); scroll-behavior: smooth; }
-  .welcome { max-width: 510px; margin: 8px auto 28px; padding: 22px; border: 1px solid #eae5dc; border-radius: 20px; background: linear-gradient(145deg,#fffefa,#fbf8f1); }
-  .welcome-mark { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 13px; background: var(--accent-wash); color: #145f94; font-size: 17px; }
+  .welcome { max-width: 510px; margin: 8px auto 8px; padding: 14px; border: 1px solid #eae5dc; border-radius: 20px; background: linear-gradient(145deg,#fffefa,#fbf8f1); }
+  .welcome-mark { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 13px; background: var(--accent-wash); color: #145f94; font-size: 17px; }
   .welcome h2 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.04em; }
   .welcome p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-  .welcome-tips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .welcome-tips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
   .tip { border: 1px solid #ebe6dd; border-radius: 999px; padding: 6px 9px; color: #526575; background: #fff; font-size: 10px; }
   .entry { max-width: 620px; margin: 0 auto 17px; animation: rise-in .24s ease-out both; }
   .entry-meta { display: flex; align-items: center; gap: 7px; margin: 0 0 7px 2px; color: var(--faint); font-size: 10px; }
@@ -146,6 +146,8 @@
     .composer textarea { min-height: 68px; }
     .privacy-note { padding-inline: 12px; }
     .output-actions { gap: 5px; }
+    .output-head { flex-wrap: wrap; }
+    .output-head .output-actions { flex: 1 1 100%; justify-content: flex-end; margin-left: 0; }
     .tool-button { padding-inline: 8px; font-size: 9px; }
     .copy-note { margin: 10px; }
     .footerline { font-size: 9px; }
@@ -432,6 +434,31 @@
     .insertion-preview { grid-template-columns:minmax(0,1fr); }
     .preview-actions { justify-content:flex-end; }
   }
+  .formula-lookup { margin:0 0 16px; padding:12px; border:1px solid #c7d4da; border-radius:8px; background:#f6fafc; }
+  .formula-lookup > summary { color:#243d50; font-weight:750; cursor:pointer; }
+  .formula-lookup > p { margin:8px 0; color:#506779; font-size:14px; line-height:1.45; }
+  .formula-suggestion-status:empty,.formula-lookup-status:empty { display:none; }
+  .formula-search-form { display:flex; gap:7px; }
+  .formula-search-autocomplete { position:relative; min-width:0; flex:1; }
+  .formula-search-form input { width:100%; min-width:0; padding:9px 10px; border:1px solid #96adbb; border-radius:7px; color:#172f40; background:#fff; font:inherit; }
+  .formula-suggestions { position:absolute; z-index:5; top:calc(100% + 4px); right:0; left:0; max-height:260px; overflow:auto; padding:4px; border:1px solid #96adbb; border-radius:7px; background:#fff; box-shadow:0 6px 18px #20374724; }
+  .formula-suggestions[hidden] { display:none; }
+  .formula-suggestion { display:flex; width:100%; align-items:flex-start; justify-content:space-between; gap:12px; padding:8px; border:0; border-radius:4px; color:#203747; background:#fff; font:inherit; text-align:left; cursor:pointer; }
+  .formula-suggestion:hover,.formula-suggestion:focus-visible { background:#eaf4f8; outline:none; }
+  .formula-suggestion-meta { color:#506779; font-size:12px; white-space:nowrap; }
+  .formula-suggestion-status { min-height:1em; margin:5px 0 0; color:#506779; font-size:12px; }
+  .formula-search-form button,.formula-result button { min-height:40px; padding:6px 11px; border:1px solid #8daebf; border-radius:7px; color:#174e70; background:linear-gradient(#fff,#e4f1f8); font:inherit; cursor:pointer; }
+  .formula-search-form button:disabled,.formula-result button:disabled { cursor:wait; opacity:.6; }
+  .formula-lookup-status,.formula-result-status { margin:8px 0 0; color:#506779; font-size:14px; line-height:1.45; }
+  .formula-lookup-results { display:grid; gap:9px; margin-top:10px; }
+  .formula-result { padding:10px; border:1px solid #d5e0e6; border-radius:7px; background:#fff; }
+  .formula-result h3 { margin:0 0 8px; font-size:15px; }
+  .formula-result h3 a { color:#145f94; text-underline-offset:2px; }
+  .formula-result button { min-height:38px; }
+  .formula-candidates { display:grid; gap:8px; margin-top:9px; }
+  .formula-candidate { display:grid; justify-items:start; gap:7px; padding-top:8px; border-top:1px solid #e2e8eb; }
+  .formula-candidate pre { width:100%; max-height:120px; overflow:auto; margin:0; padding:8px; border-radius:5px; color:#edf3f6; background:#233441; font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .formula-lookup a:focus-visible,.formula-search-form input:focus-visible,.formula-search-form button:focus-visible,.formula-result button:focus-visible { outline:3px solid #3489b7; outline-offset:2px; }
 
 </style>
 </head>
@@ -444,7 +471,7 @@
     <details class="help-faq"><summary>How do I put new content exactly where I want?</summary><p>Click in the LaTeX editor to place the blinking cursor. Add text or choose material on the left, review the preview, then select “Insert at cursor.” Your own typing, deletion, and edits stay in the editor.</p></details>
     <details class="help-faq"><summary>Which files and images can I add?</summary><p>Add Files accepts text, Markdown, LaTeX, CSV, TSV, reStructuredText, and log files. Add Images and image paste accept PNG or JPEG. Each new item opens a LaTeX preview before you insert it.</p></details>
     <details class="help-faq"><summary>How reliable is formula extraction?</summary><p>Formula recognition can make mistakes, especially on crowded images with several small equations. Review and correct its output before inserting it. A clearer crop with one larger formula is a useful next check, but image complexity alone does not prove why a result failed.</p></details>
-    <details class="help-faq"><summary>Do my notes or images leave this device?</summary><p>Your notes, files, and images stay in this browser page. FormulaNet is downloaded for on-device recognition; formula accuracy still needs checking.</p></details>
+    <details class="help-faq"><summary>Do my notes or images leave this device?</summary><p>Your notes, files, images, and LaTeX stay in this browser page. FormulaNet and the PDF preview's TeX engine and package files are downloaded for on-device use. Formula lookup sends search terms to Wikipedia and OpenStax; selected Wikipedia articles' equation source is retrieved for extraction.</p></details>
     <details class="help-faq"><summary>How do I use the result in Overleaf?</summary><p>Choose “Copy code” and paste the LaTeX into Overleaf yourself. If your document includes an image, download it from the left and upload that image into the same Overleaf project.</p></details>
   </section>
   <header class="topbar">
@@ -466,10 +493,25 @@
         <div class="pane-head-end"><span class="count-pill" id="contentCount">0 pieces</span></div>
       </header>
       <div class="messages" id="messages" aria-label="Document source material">
+        <details class="formula-lookup" open>
+          <summary>Look up an equation by name</summary>
+          <p>Search Wikipedia for equations or browse OpenStax textbooks. Preview formulas before inserting.</p>
+          <form class="formula-search-form" id="formulaSearchForm">
+            <label class="sr-only" for="formulaSearchInput">Equation or formula name</label>
+            <div class="formula-search-autocomplete">
+              <input id="formulaSearchInput" type="search" maxlength="120" placeholder="e.g. Kepler's third law" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="formulaSuggestions">
+              <div class="formula-suggestions" id="formulaSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+            </div>
+            <button type="submit" id="formulaSearchButton">Search</button>
+          </form>
+          <div class="formula-suggestion-status" id="formulaSuggestionStatus" role="status" aria-live="polite"></div>
+          <div class="formula-lookup-status" id="formulaLookupStatus" role="status" aria-live="polite"></div>
+          <div class="formula-lookup-results" id="formulaLookupResults"></div>
+        </details>
         <div class="welcome" id="welcome">
           <div class="welcome-mark" aria-hidden="true">↻</div>
           <h2>Start anywhere.</h2>
-          <p>Add rough notes, a heading, a list, or a figure. lube for latex keeps each piece in order and turns it into a complete LaTeX article as you go.</p>
+          <p>Add notes, lists, or figures. Your LaTeX updates as you go.</p>
           <div class="welcome-tips"><span class="tip">\section{Title}</span><span class="tip">- List item</span><span class="tip">Paste an image</span></div>
         </div>
         <div class="drop-hint" aria-hidden="true">Drop PNG or JPEG images here</div>
@@ -500,7 +542,7 @@
         </form>
         <div class="composer-hint">Bullets like <code>- point</code> become <code>\item</code>. Press <span id="shortcutKeys"><kbd>⌘</kbd><kbd>↵</kbd></span> to add.</div>
       </div>
-      <div class="privacy-note">Your notes, files, and images stay on this device. FormulaNet downloads once (about 80 MB); your image is recognized here. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
+      <div class="privacy-note">Your notes, files, images, and LaTeX stay on this device. Formula lookup sends search terms to Wikipedia. FormulaNet and PDF preview assets download for on-device use. <a href="https://github.com/alephpi/Texo-web" target="_blank" rel="noopener">FormulaNet by Texo-web · AGPL-3.0</a></div>
     </section>
 
     <section class="pane output-pane" aria-labelledby="outputTitle">
@@ -509,6 +551,7 @@
         <div><h2 class="pane-title" id="outputTitle">LaTeX output</h2><p class="pane-description">Edit the source directly, then copy it into Overleaf.</p><div class="engine-pill"><span aria-hidden="true">●</span> Works with PDFLaTeX</div></div>
         <div class="pane-head-end output-actions">
           <button class="tool-button" id="downloadTex" type="button" title="Download a .tex file">↓ .tex</button>
+          <button class="tool-button" id="previewPdf" type="button" title="Compile the current LaTeX and open a PDF preview in a new tab">Preview PDF</button>
           <button class="tool-button primary" id="copyTex" type="button">Copy code</button>
         </div>
       </header>
@@ -523,7 +566,7 @@
       <div class="code-scroll" id="codeScroll">
         <textarea class="code-block" id="latexOutput" aria-label="Editable LaTeX source" spellcheck="false" wrap="off"></textarea>
       </div>
-      <div class="copy-note"><span class="note-icon" aria-hidden="true">ⓘ</span><span><b>Using images?</b> Download each image from the left, then add it to your LaTeX project with the matching filename shown in the code. The generated <code>.tex</code> file references those image files.</span></div>
+      <div class="copy-note"><span class="note-icon" aria-hidden="true">ⓘ</span><span><b>PDF preview:</b> Compiles the editor contents and attached images in your browser. The first preview downloads the TeX engine and packages; your source and images are not uploaded. <b>Using images in Overleaf?</b> Download each image from the left and add it beside the <code>.tex</code> file.</span></div>
     </section>
   </main>
   <div class="footerline"><span>lube for latex · local prototype</span><span>No account · Images stay on this device</span></div>
@@ -559,6 +602,11 @@
   const input = document.getElementById('messageInput');
   const imageInput = document.getElementById('imageInput');
   const fileInput = document.getElementById('fileInput');
+  const formulaSearchForm = document.getElementById('formulaSearchForm');
+  const formulaSearchInput = document.getElementById('formulaSearchInput');
+  const formulaSearchButton = document.getElementById('formulaSearchButton');
+  const formulaLookupStatus = document.getElementById('formulaLookupStatus');
+  const formulaLookupResults = document.getElementById('formulaLookupResults');
   const output = document.getElementById('latexOutput');
   const titleInput = document.getElementById('documentName');
   const count = document.getElementById('contentCount');
@@ -566,6 +614,7 @@
   const toast = document.getElementById('toast');
   const copyButton = document.getElementById('copyTex');
   const downloadButton = document.getElementById('downloadTex');
+  const previewPdfButton = document.getElementById('previewPdf');
   const caretPosition = document.getElementById('caretPosition');
   const insertionPreview = document.getElementById('insertionPreview');
   const insertionTitle = document.getElementById('insertionTitle');
@@ -982,6 +1031,7 @@
       '% Generated with lube for latex',
       '\\documentclass[11pt]{article}',
       '\\usepackage[margin=1in]{geometry}',
+      '\\usepackage{lmodern}',
       '\\usepackage[T1]{fontenc}',
       '\\usepackage[utf8]{inputenc}',
       '\\usepackage{graphicx}',
@@ -1434,6 +1484,332 @@
     messages.scrollTop = messages.scrollHeight;
   }
 
+  async function wikipediaApi(params, signal) {
+    const url = new URL('https://en.wikipedia.org/w/api.php');
+    url.search = new URLSearchParams({ ...params, format: 'json', origin: '*' });
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(`Wikipedia returned HTTP ${response.status}.`);
+    const data = await response.json();
+    if (data.error) throw new Error(data.error.info || 'Wikipedia could not complete the request.');
+    return data;
+  }
+
+  async function openStaxApi(search, signal, limit = 5) {
+    const url = new URL('https://openstax.org/apps/cms/api/v2/pages/');
+    url.search = new URLSearchParams({ search, limit: String(limit) });
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(`OpenStax returned HTTP ${response.status}.`);
+    return response.json();
+  }
+
+  function wikipediaArticleUrl(title) {
+    return `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+  }
+
+  const formulaSuggestions = document.getElementById('formulaSuggestions');
+  const formulaSuggestionStatus = document.getElementById('formulaSuggestionStatus');
+  let formulaSuggestionController;
+  let formulaSuggestionTimer;
+
+  function closeFormulaSuggestions() {
+    formulaSuggestions.hidden = true;
+    formulaSearchInput.setAttribute('aria-expanded', 'false');
+    formulaSuggestions.replaceChildren();
+  }
+
+  function showFormulaSuggestions(items) {
+    formulaSuggestions.replaceChildren();
+    items.forEach(item => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'formula-suggestion';
+      option.setAttribute('role', 'option');
+      const title = document.createElement('span');
+      title.textContent = item.title;
+      const source = document.createElement('span');
+      source.className = 'formula-suggestion-meta';
+      source.textContent = item.source;
+      option.append(title, source);
+      option.addEventListener('click', () => {
+        formulaSearchInput.value = item.title;
+        closeFormulaSuggestions();
+        formulaSearchForm.requestSubmit();
+      });
+      formulaSuggestions.append(option);
+    });
+    formulaSuggestions.hidden = items.length === 0;
+    formulaSearchInput.setAttribute('aria-expanded', String(items.length > 0));
+  }
+
+  formulaSearchInput.addEventListener('input', () => {
+    clearTimeout(formulaSuggestionTimer);
+    formulaSuggestionController?.abort();
+    const query = formulaSearchInput.value.trim();
+    if (query.length < 2) {
+      closeFormulaSuggestions();
+      formulaSuggestionStatus.textContent = '';
+      return;
+    }
+
+    formulaSuggestionTimer = setTimeout(async () => {
+      const controller = new AbortController();
+      formulaSuggestionController = controller;
+      formulaSuggestionStatus.textContent = 'Finding suggestions…';
+      try {
+        const [wikiResult, openStaxResult] = await Promise.allSettled([
+          wikipediaApi({ action: 'opensearch', search: query, limit: '5', namespace: '0' }, controller.signal),
+          openStaxApi(query, controller.signal, 5)
+        ]);
+        if (controller.signal.aborted || formulaSearchInput.value.trim() !== query) return;
+        const suggestions = [];
+        if (wikiResult.status === 'fulfilled') {
+          const titles = wikiResult.value[1] || [];
+          titles.slice(0, 5).forEach(title => suggestions.push({ title, source: 'Wikipedia' }));
+        }
+        if (openStaxResult.status === 'fulfilled') {
+          const pages = openStaxResult.value.items || [];
+          pages
+            .filter(page => page.meta?.type === 'books.Book')
+            .slice(0, 5)
+            .forEach(page => suggestions.push({ title: page.title, source: 'OpenStax · textbook' }));
+        }
+        showFormulaSuggestions(suggestions.slice(0, 8));
+        const failures = [];
+        if (wikiResult.status === 'rejected') failures.push('Wikipedia');
+        if (openStaxResult.status === 'rejected') failures.push('OpenStax');
+        formulaSuggestionStatus.textContent = failures.length
+          ? `${failures.join(' and ')} suggestions unavailable. You can still press Search.`
+          : suggestions.length ? '' : 'No suggestions yet. Press Search to see full results.';
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          closeFormulaSuggestions();
+          formulaSuggestionStatus.textContent = `Could not load suggestions: ${error.message || 'Unknown error.'}`;
+        }
+      }
+    }, 250);
+  });
+
+  formulaSearchInput.addEventListener('keydown', event => {
+    if (formulaSuggestions.hidden) return;
+    const options = [...formulaSuggestions.querySelectorAll('[role="option"]')];
+    const activeIndex = options.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      options[Math.min(activeIndex + 1, options.length - 1)]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (activeIndex <= 0) formulaSearchInput.focus();
+      else options[activeIndex - 1]?.focus();
+    } else if (event.key === 'Escape') {
+      closeFormulaSuggestions();
+    }
+  });
+
+  formulaSuggestions.addEventListener('keydown', event => {
+    const options = [...formulaSuggestions.querySelectorAll('[role="option"]')];
+    const activeIndex = options.indexOf(document.activeElement);
+    if (event.key === 'Escape') {
+      closeFormulaSuggestions();
+      formulaSearchInput.focus();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      options[Math.min(activeIndex + 1, options.length - 1)]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (activeIndex <= 0) formulaSearchInput.focus();
+      else options[activeIndex - 1]?.focus();
+    }
+  });
+
+  formulaSearchInput.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (!formulaSuggestions.contains(document.activeElement)) closeFormulaSuggestions();
+    }, 0);
+  });
+
+  function extractWikiEquations(wikitext) {
+    const decoder = new DOMParser();
+    const unique = new Set();
+    const formulas = [];
+    for (const match of wikitext.matchAll(/<math\b[^>]*>([\s\S]*?)<\/math\s*>/gi)) {
+      const formula = (decoder.parseFromString(match[1], 'text/html').body.textContent || '').trim().replace(/\s+/g, ' ');
+      if (formula.length < 8 || formula.length > 2000 || formula.includes('{{') || formula.includes('}}') || unique.has(formula)) continue;
+      unique.add(formula);
+      formulas.push(formula);
+    }
+    const score = formula => {
+      const operators = ['=', '\\nabla', '\\partial', '\\frac', '\\rho', '\\mathbf', '\\int', '\\sum'];
+      return Math.min(formula.length, 800) / 100 + operators.filter(operator => formula.includes(operator)).length * 4;
+    };
+    return formulas.sort((left, right) => score(right) - score(left)).slice(0, 12);
+  }
+
+  function renderWikiEquations(title, formulas, container, status) {
+    if (!formulas.length) {
+      status.textContent = 'No extractable equations were found on this Wikipedia page.';
+      return;
+    }
+    status.textContent = `${formulas.length} equation candidates from this article. Check the source and preview before inserting.`;
+    formulas.forEach((formula, index) => {
+      const candidate = document.createElement('div');
+      candidate.className = 'formula-candidate';
+      const preview = document.createElement('pre');
+      preview.textContent = formula;
+      const insert = document.createElement('button');
+      insert.type = 'button';
+      insert.textContent = `Preview equation ${index + 1} in output`;
+      insert.addEventListener('click', () => {
+        const url = wikipediaArticleUrl(title);
+        const sourceTitle = title.replace(/[\r\n%]/g, ' ');
+        const isDisplayEnvironment = /^\\begin\{(?:align|equation|gather|multline|flalign)\*?\}/.test(formula);
+        const equation = isDisplayEnvironment ? formula : `\\begin{equation*}\n${formula}\n\\end{equation*}`;
+        stageInsertion(`% Source: Wikipedia, "${sourceTitle}" (${url}), CC BY-SA 4.0\n${equation}`, 'Wikipedia formula');
+      });
+      candidate.append(preview, insert);
+      container.append(candidate);
+    });
+  }
+
+  async function renderOpenStaxBook(page, container) {
+    const article = document.createElement('article');
+    article.className = 'formula-result';
+    const heading = document.createElement('h3');
+    const link = document.createElement('a');
+    link.href = page.meta?.html_url || 'https://openstax.org/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = page.title;
+    heading.append(link);
+    const level = document.createElement('p');
+    level.className = 'formula-result-status';
+    level.textContent = 'Loading textbook level and license metadata…';
+    article.append(heading, level);
+    container.append(article);
+    let detailUrl;
+    try {
+      detailUrl = new URL(page.meta?.detail_url || '/', 'https://openstax.org');
+    } catch (error) {
+      level.textContent = `OpenStax metadata unavailable: ${error.message || 'Invalid metadata URL.'} Open the source to locate a formula; equation extraction is not available for this result.`;
+      return;
+    }
+    if (detailUrl.origin !== 'https://openstax.org') {
+      level.textContent = 'OpenStax textbook · metadata unavailable. Open the source to locate a formula; equation extraction is not available for this result.';
+      return;
+    }
+    try {
+      const response = await fetch(detailUrl);
+      if (!response.ok) throw new Error(`OpenStax returned HTTP ${response.status}.`);
+      const details = await response.json();
+      link.href = details.webview_rex_link || details.webview_link || page.meta?.html_url || 'https://openstax.org/';
+      const tags = [];
+      if (details.is_ap) tags.push('AP');
+      if (details.k12book_subjects?.length) tags.push('K–12 tagged');
+      if (details.book_categories?.length) tags.push('textbook');
+      const education = tags.length ? `Education tags: ${tags.join(', ')}` : 'Education level not specified by OpenStax';
+      const license = details.license_name
+        ? ` · ${details.license_name}${details.license_version ? ` ${details.license_version}` : ''}`
+        : '';
+      level.textContent = `OpenStax · ${education}${license}. Open the source to locate a formula; equation extraction is not available for this result.`;
+    } catch (error) {
+      level.textContent = `OpenStax metadata unavailable: ${error.message || 'Unknown error.'} Open the source to locate a formula; equation extraction is not available for this result.`;
+    }
+  }
+
+  formulaSearchForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    closeFormulaSuggestions();
+    const query = formulaSearchInput.value.trim();
+    formulaLookupResults.replaceChildren();
+    if (query.length < 2) {
+      formulaLookupStatus.textContent = 'Enter at least two characters to search.';
+      formulaSearchInput.focus();
+      return;
+    }
+
+    formulaSearchButton.disabled = true;
+    formulaLookupStatus.textContent = 'Searching Wikipedia and OpenStax…';
+    try {
+      const [wikiResult, openStaxResult] = await Promise.allSettled([
+        wikipediaApi({
+          action: 'query',
+          list: 'search',
+          srsearch: query,
+          srlimit: '5'
+        }),
+        openStaxApi(query, undefined, 5)
+      ]);
+      const results = wikiResult.status === 'fulfilled' ? wikiResult.value.query?.search || [] : [];
+      const openStaxPages = openStaxResult.status === 'fulfilled'
+        ? (openStaxResult.value.items || []).filter(page => page.meta?.type === 'books.Book')
+        : [];
+      const lookupErrors = [];
+      if (wikiResult.status === 'rejected') lookupErrors.push(wikiResult.reason.message || 'Wikipedia search failed.');
+      if (openStaxResult.status === 'rejected') lookupErrors.push(openStaxResult.reason.message || 'OpenStax search failed.');
+      if (!results.length && !openStaxPages.length) {
+        formulaLookupStatus.textContent = lookupErrors.length
+          ? `Search failed: ${lookupErrors.join(' ')}`
+          : 'No matching articles or OpenStax textbooks. Try a broader equation name.';
+        return;
+      }
+      const sourceFailures = [];
+      if (wikiResult.status === 'rejected') sourceFailures.push(`Wikipedia unavailable: ${wikiResult.reason.message || 'search failed.'}`);
+      if (openStaxResult.status === 'rejected') sourceFailures.push(`OpenStax unavailable: ${openStaxResult.reason.message || 'search failed.'}`);
+      formulaLookupStatus.textContent = `Wikipedia articles can provide extractable equations. OpenStax results link to textbooks; extraction is not available for them.${sourceFailures.length ? ` ${sourceFailures.join(' ')}` : ''}`;
+      openStaxPages.forEach(page => { renderOpenStaxBook(page, formulaLookupResults); });
+      results.forEach(result => {
+        const article = document.createElement('article');
+        article.className = 'formula-result';
+        const heading = document.createElement('h3');
+        const link = document.createElement('a');
+        link.href = wikipediaArticleUrl(result.title);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = result.title;
+        heading.append(link);
+        const level = document.createElement('p');
+        level.className = 'formula-result-status';
+        level.textContent = 'Wikipedia · general reference · education level not specified';
+        const load = document.createElement('button');
+        load.type = 'button';
+        load.textContent = 'Find equations';
+        const status = document.createElement('p');
+        status.className = 'formula-result-status';
+        status.setAttribute('role', 'status');
+        const candidates = document.createElement('div');
+        candidates.className = 'formula-candidates';
+        load.addEventListener('click', async () => {
+          load.disabled = true;
+          status.textContent = 'Loading equation source…';
+          candidates.replaceChildren();
+          try {
+            const pageData = await wikipediaApi({
+              action: 'query',
+              prop: 'revisions',
+              titles: result.title,
+              rvprop: 'content',
+              rvslots: 'main'
+            });
+            const page = Object.values(pageData.query?.pages || {})[0];
+            const revision = page?.revisions?.[0];
+            const source = revision?.slots?.main?.content || revision?.slots?.main?.['*'] || revision?.['*'] || '';
+            if (!source) throw new Error('The selected Wikipedia article has no readable source text.');
+            renderWikiEquations(result.title, extractWikiEquations(source), candidates, status);
+          } catch (error) {
+            status.textContent = `Could not load equations: ${error.message || 'Unknown error.'}`;
+          } finally {
+            load.disabled = false;
+          }
+        });
+        article.append(heading, level, load, status, candidates);
+        formulaLookupResults.append(article);
+      });
+    } catch (error) {
+      formulaLookupStatus.textContent = `Could not search Wikipedia: ${error.message || 'Check your internet connection and try again.'}`;
+    } finally {
+      formulaSearchButton.disabled = false;
+    }
+  });
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     const text = input.value.trim();
@@ -1548,6 +1924,341 @@
       showToast(copied ? 'LaTeX copied. Paste it into your editor.' : 'Select the code panel and copy it manually.');
     }
   }
+
+  const pdfAssetsBase = 'https://cdn.jsdelivr.net/gh/theabbie/Versume@42526b400ae22eb5ada2b6ff5391f654b44f9ea8/public';
+  const pdfWorkerSourceUrl = `${pdfAssetsBase}/latex/swiftlatexpdftex.js`;
+  const pdfWasmUrl = `${pdfAssetsBase}/latex/swiftlatexpdftex.wasm`;
+  const texLiveEndpoint = `${pdfAssetsBase}/texlive/`;
+  const texFallbackBase = 'https://raw.githubusercontent.com/manuels/texlive.js/8bc93d95d38f74763611eb58db31b909a1ab24d8/texlive';
+  const texFallbackManifestUrl = 'https://raw.githubusercontent.com/manuels/texlive.js/8bc93d95d38f74763611eb58db31b909a1ab24d8/texlive.lst';
+  const texFontMirrorBase = 'https://raw.githubusercontent.com/ehudbehar/texmf-dist/8c0a83714cea48dbbd1d7958f9dbfd84c82367e7/';
+  const graphicsBundleBase = 'https://raw.githubusercontent.com/swimmingbrain/texbrain/34edceddc82a8ff0a592ab62bebf060810b8302d/static/texlive/cache/';
+  const compatibleAmsmathUrl = 'https://raw.githubusercontent.com/latex3/latex2e/4c32230ef6ea1c5216bf02a9202852beb5013bf3/required/amsmath/amsmath-2018-12-01.sty';
+  let texFallbackFilesPromise;
+  let pdfWorker;
+  let pdfWorkerPromise;
+  let pdfWorkerBlobUrl;
+  let pdfWorkerReady = false;
+  let pdfWorkerReadyWaiter;
+  let pdfWorkerCompileWaiter;
+  const pdfWorkerCommandWaiters = new Map();
+  const pdfPreviewUrls = [];
+
+  function replacePdfWorkerSource(source, original, replacement, expectedCount, description) {
+    const count = source.split(original).length - 1;
+    if (count !== expectedCount) throw new Error(`The PDF engine ${description} changed; refresh the page and try again.`);
+    return source.split(original).join(replacement);
+  }
+
+  async function loadTexFallbackFiles() {
+    if (!texFallbackFilesPromise) {
+      texFallbackFilesPromise = (async () => {
+        const response = await fetch(texFallbackManifestUrl);
+        if (!response.ok) throw new Error(`Could not download the TeX package index (HTTP ${response.status}).`);
+        const files = Object.create(null);
+        const manifest = await response.text();
+        for (const path of manifest.split(/\r?\n/)) {
+          if (!path.startsWith('/texmf-dist/') || path.endsWith('/.') || /\/(?:doc|source)\//.test(path)) continue;
+          const filename = path.slice(path.lastIndexOf('/') + 1);
+          if (!filename) continue;
+          (files[filename] ||= []).push(path.slice(1));
+        }
+        return files;
+      })().catch(error => {
+        texFallbackFilesPromise = null;
+        throw error;
+      });
+    }
+    return texFallbackFilesPromise;
+  }
+
+  function disposePdfWorker(error = new Error('The PDF preview engine was stopped.')) {
+    const worker = pdfWorker;
+    pdfWorker = null;
+    pdfWorkerPromise = null;
+    pdfWorkerReady = false;
+    if (worker) worker.terminate();
+    if (pdfWorkerBlobUrl) URL.revokeObjectURL(pdfWorkerBlobUrl);
+    pdfWorkerBlobUrl = null;
+    pdfWorkerReadyWaiter?.reject(error);
+    pdfWorkerReadyWaiter = null;
+    pdfWorkerCompileWaiter?.reject(error);
+    pdfWorkerCompileWaiter = null;
+    for (const waiter of pdfWorkerCommandWaiters.values()) waiter.reject(error);
+    pdfWorkerCommandWaiters.clear();
+  }
+
+  function handlePdfWorkerMessage(data) {
+    if (data.cmd === 'compile' && pdfWorkerCompileWaiter) {
+      pdfWorkerCompileWaiter.resolve(data);
+      pdfWorkerCompileWaiter = null;
+      return;
+    }
+    if (data.cmd && pdfWorkerCommandWaiters.has(data.cmd)) {
+      const waiter = pdfWorkerCommandWaiters.get(data.cmd);
+      pdfWorkerCommandWaiters.delete(data.cmd);
+      if (data.result === 'ok') waiter.resolve(data);
+      else waiter.reject(new Error(`The PDF engine could not complete ${data.cmd}.`));
+      return;
+    }
+    if (!data.cmd && pdfWorkerReadyWaiter) {
+      if (data.result === 'ok') {
+        pdfWorkerReady = true;
+        pdfWorkerReadyWaiter.resolve();
+      } else {
+        pdfWorkerReadyWaiter.reject(new Error(data.log || 'The PDF engine failed to start.'));
+      }
+      pdfWorkerReadyWaiter = null;
+    }
+  }
+
+  async function ensurePdfWorker() {
+    if (pdfWorkerReady) return pdfWorker;
+    if (pdfWorkerPromise) return pdfWorkerPromise;
+
+    pdfWorkerPromise = (async () => {
+      const [response, fallbackFiles] = await Promise.all([
+        fetch(pdfWorkerSourceUrl),
+        loadTexFallbackFiles()
+      ]);
+      if (!response.ok) throw new Error(`Could not download the PDF engine (HTTP ${response.status}).`);
+      let source = await response.text();
+      const fallbackWorkerBootstrap = `var PDF_TEX_FALLBACK_FILES=${JSON.stringify(fallbackFiles)};
+var PDF_TEX_FALLBACK_BASE=${JSON.stringify(texFallbackBase)};
+      var PDF_TEX_FONT_MIRROR_BASE=${JSON.stringify(texFontMirrorBase)};
+var PDF_TEX_FALLBACK_OVERRIDES={
+  "amsmath.sty":${JSON.stringify(compatibleAmsmathUrl)},
+  "graphicx.sty":${JSON.stringify(`${graphicsBundleBase}graphicx.sty`)},
+  "graphics.sty":${JSON.stringify(`${graphicsBundleBase}graphics.sty`)},
+  "pdftex.def":${JSON.stringify(`${graphicsBundleBase}pdftex.def`)}
+};
+      function getPdfFontFallbackUrl(reqname,cacheKey){
+        const isLatinModern=/^(?:(?:ec-)?lm|rm-lm)/i.test(reqname);
+        if(reqname==="lmodern.sty")return PDF_TEX_FONT_MIRROR_BASE+"tex/latex/lm/lmodern.sty";
+        if(/\\.fd$/i.test(reqname))return PDF_TEX_FONT_MIRROR_BASE+"tex/latex/lm/"+encodeURIComponent(reqname);
+        if(cacheKey.startsWith("3/")){
+          const family=isLatinModern?"lm":/^ec/i.test(reqname)?"cm-super":"cm";
+          return PDF_TEX_FONT_MIRROR_BASE+"fonts/tfm/public/"+family+"/"+encodeURIComponent(reqname.replace(/\\.tfm$/i,"")+".tfm");
+        }
+        if(/\\.pfb$/i.test(reqname)){
+          const family=isLatinModern?"lm":"amsfonts/cm";
+          return PDF_TEX_FONT_MIRROR_BASE+"fonts/type1/public/"+family+"/"+encodeURIComponent(reqname);
+        }
+        if(/\\.enc$/i.test(reqname))return PDF_TEX_FONT_MIRROR_BASE+"fonts/enc/dvips/lm/"+encodeURIComponent(reqname);
+        return null
+      }
+function fetchPdfFallbackFile(reqname,cacheKey){
+  const paths=PDF_TEX_FALLBACK_FILES[reqname]||[];
+        const fontUrl=getPdfFontFallbackUrl(reqname,cacheKey);
+        const urls=PDF_TEX_FALLBACK_OVERRIDES[reqname]?[PDF_TEX_FALLBACK_OVERRIDES[reqname]]:fontUrl?[fontUrl]:[];
+  for(const path of paths)urls.push(PDF_TEX_FALLBACK_BASE+"/"+path.split("/").map(encodeURIComponent).join("/"));
+  for(const url of urls){
+    const xhr=new XMLHttpRequest();
+    xhr.open("GET",url,false);
+    xhr.timeout=15e4;
+    xhr.responseType="arraybuffer";
+    try{xhr.send()}catch(err){console.log("TeX fallback request failed "+url);return null}
+    if(xhr.status===200){
+      const savepath=TEXCACHEROOT+"/"+cacheKey.replace("/","_");
+      FS.writeFile(savepath,new Uint8Array(xhr.response));
+      return savepath
+    }
+    if(xhr.status!==404){console.log("TeX fallback returned HTTP "+xhr.status+" for "+url);return null}
+  }
+  return null
+}
+var Module={locateFile:function(){return ${JSON.stringify(pdfWasmUrl)};}};`;
+      source = replacePdfWorkerSource(
+        source,
+        'var Module={};',
+        fallbackWorkerBootstrap,
+        1,
+        'worker bootstrap'
+      );
+      source = replacePdfWorkerSource(
+        source,
+        'TEXCACHEROOT+"/"+cacheKey.split("/").pop()',
+        'TEXCACHEROOT+"/"+cacheKey.replace("/","_")',
+        2,
+        'package cache'
+      );
+      source = replacePdfWorkerSource(
+        source,
+        'else if(xhr.status===301){console.log("TexLive File not exists "+remote_url);texlive404_cache[cacheKey]=1;return 0}',
+        'else if(xhr.status===301||xhr.status===404){const fallback=fetchPdfFallbackFile(reqname,cacheKey);if(fallback){texlive200_cache[cacheKey]=fallback;return allocate(intArrayFromString(fallback),"i8",ALLOC_NORMAL)}console.log("TexLive File not exists "+remote_url);texlive404_cache[cacheKey]=1;return 0}',
+        1,
+        'package lookup'
+      );
+      source = replacePdfWorkerSource(
+        source,
+        'else if(xhr.status===301){console.log("TexLive File not exists "+remote_url);pk404_cache[cacheKey]=1;return 0}',
+        'else if(xhr.status===301||xhr.status===404){const fallback=fetchPdfFallbackFile(reqname,cacheKey);if(fallback){pk200_cache[cacheKey]=fallback;return allocate(intArrayFromString(fallback),"i8",ALLOC_NORMAL)}console.log("TexLive File not exists "+remote_url);pk404_cache[cacheKey]=1;return 0}',
+        1,
+        'font lookup'
+      );
+      source = replacePdfWorkerSource(
+        source,
+        'else if(cmd==="flushcache"){cleanDir(WORKROOT)}',
+        'else if(cmd==="flushcache"){cleanDir(WORKROOT);self.postMessage({result:"ok",cmd:"flushcache"})}',
+        1,
+        'file cleanup'
+      );
+
+      const blob = new Blob([source], { type: 'text/javascript' });
+      pdfWorkerBlobUrl = URL.createObjectURL(blob);
+      pdfWorker = new Worker(pdfWorkerBlobUrl);
+      const worker = pdfWorker;
+      const ready = new Promise((resolve, reject) => {
+        pdfWorkerReadyWaiter = { resolve, reject };
+        const startupTimer = setTimeout(() => {
+          disposePdfWorker(new Error('The PDF engine did not finish loading. Check your connection and try again.'));
+        }, 120000);
+        worker.onmessage = event => {
+          handlePdfWorkerMessage(event.data || {});
+          if (pdfWorkerReady) clearTimeout(startupTimer);
+        };
+        worker.onerror = event => {
+          event.preventDefault();
+          disposePdfWorker(new Error(event.message || 'The PDF engine worker stopped unexpectedly.'));
+        };
+      });
+      worker.postMessage({ cmd: 'settexliveurl', url: texLiveEndpoint });
+      await ready;
+      return worker;
+    })().catch(error => {
+      disposePdfWorker(error);
+      throw error;
+    });
+    return pdfWorkerPromise;
+  }
+
+  function sendPdfWorkerCommand(cmd, payload = {}, transfer = []) {
+    return new Promise((resolve, reject) => {
+      if (!pdfWorker) {
+        reject(new Error('The PDF engine is not available.'));
+        return;
+      }
+      pdfWorkerCommandWaiters.set(cmd, { resolve, reject });
+      try {
+        pdfWorker.postMessage({ cmd, ...payload }, transfer);
+      } catch (error) {
+        pdfWorkerCommandWaiters.delete(cmd);
+        reject(error);
+      }
+    });
+  }
+
+  function compilePdfWorker() {
+    return new Promise((resolve, reject) => {
+      if (!pdfWorker) {
+        reject(new Error('The PDF engine is not available.'));
+        return;
+      }
+      const timeout = setTimeout(() => {
+        disposePdfWorker(new Error('PDF compilation exceeded 10 minutes; the browser compiler was stopped.'));
+      }, 600000);
+      pdfWorkerCompileWaiter = {
+        resolve: result => { clearTimeout(timeout); resolve(result); },
+        reject: error => { clearTimeout(timeout); reject(error); }
+      };
+      try {
+        pdfWorker.postMessage({ cmd: 'compilelatex' });
+      } catch (error) {
+        clearTimeout(timeout);
+        pdfWorkerCompileWaiter = null;
+        reject(error);
+      }
+    });
+  }
+
+  async function writePdfFiles(latexSource, attachedImages) {
+    await sendPdfWorkerCommand('flushcache');
+    const compilationSource = /\\pdfmapfile\s*\{[^}]*\bcm\.map\b/.test(latexSource)
+      ? latexSource
+      : `\\pdfmapfile{+cm.map}\n${latexSource}`;
+    await sendPdfWorkerCommand('writefile', { url: 'main.tex', src: compilationSource });
+    for (const image of attachedImages) {
+      const bytes = new Uint8Array(await image.file.arrayBuffer());
+      await sendPdfWorkerCommand(
+        'writefile',
+        { url: image.filename, src: bytes },
+        [bytes.buffer]
+      );
+    }
+    pdfWorker.postMessage({ cmd: 'setmainfile', url: 'main.tex' });
+  }
+
+  function createPdfPreviewPage(previewWindow) {
+    const previewDocument = previewWindow.document;
+    previewDocument.title = 'PDF preview · compiling';
+    const style = previewDocument.createElement('style');
+    style.textContent = 'body{margin:0;padding:32px;font:16px/1.5 system-ui,sans-serif;color:#203747;background:#f3f7f9}main{max-width:760px;margin:10vh auto;padding:24px;border:1px solid #c9d6dd;border-radius:12px;background:#fff;box-shadow:0 6px 24px #20374716}h1{margin-top:0;font-size:22px}p{white-space:pre-wrap}details{margin-top:20px}pre{max-height:50vh;overflow:auto;padding:14px;border-radius:8px;color:#edf3f6;background:#233441;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 ui-monospace,monospace}';
+    const main = previewDocument.createElement('main');
+    const heading = previewDocument.createElement('h1');
+    heading.textContent = 'PDF preview';
+    const status = previewDocument.createElement('p');
+    const details = previewDocument.createElement('details');
+    const summary = previewDocument.createElement('summary');
+    summary.textContent = 'Compiler log';
+    const log = previewDocument.createElement('pre');
+    details.append(summary, log);
+    main.append(heading, status, details);
+    previewDocument.head.replaceChildren(style);
+    previewDocument.body.replaceChildren(main);
+    return {
+      setStatus(message) {
+        if (previewWindow.closed) return;
+        previewDocument.title = `PDF preview · ${message}`;
+        status.textContent = message;
+      },
+      showError(message, compilerLog = '') {
+        this.setStatus(message);
+        details.open = true;
+        log.textContent = compilerLog || 'No compiler log was returned.';
+      },
+      openPdf(url) {
+        if (!previewWindow.closed) previewWindow.location.replace(url);
+      }
+    };
+  }
+
+  async function previewCurrentLatex() {
+    const latexSource = output.value;
+    const attachedImages = blocks.filter(block => block.type === 'image');
+    const previewWindow = window.open('about:blank', 'latex-pdf-preview');
+    if (!previewWindow) {
+      showToast('Allow pop-ups to open the PDF preview.');
+      return;
+    }
+    const previewPage = createPdfPreviewPage(previewWindow);
+    previewPdfButton.disabled = true;
+    try {
+      previewPage.setStatus('Loading the browser PDF engine…');
+      await ensurePdfWorker();
+      previewPage.setStatus('Preparing the current LaTeX and attached images…');
+      await writePdfFiles(latexSource, attachedImages);
+      previewPage.setStatus('Compiling in your browser. The first preview may take a few minutes to download TeX packages…');
+      const result = await compilePdfWorker();
+      if (result.result !== 'ok' || result.status !== 0 || !result.pdf) {
+        previewPage.showError(`PDF compilation failed (status ${result.status}).`, result.log);
+        return;
+      }
+      const pdfUrl = URL.createObjectURL(new Blob([result.pdf], { type: 'application/pdf' }));
+      pdfPreviewUrls.push(pdfUrl);
+      previewPage.openPdf(pdfUrl);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      previewPage.showError(`Could not create the PDF preview: ${message}`);
+    } finally {
+      previewPdfButton.disabled = false;
+    }
+  }
+
+  previewPdfButton.addEventListener('click', previewCurrentLatex);
+  window.addEventListener('pagehide', () => {
+    disposePdfWorker(new Error('The PDF preview page was closed.'));
+    pdfPreviewUrls.forEach(URL.revokeObjectURL);
+  });
 
   copyButton.addEventListener('click', () => copyText(output.value));
   downloadButton.addEventListener('click', () => {
