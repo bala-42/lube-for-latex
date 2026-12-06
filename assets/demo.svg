@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="650" viewBox="0 0 1320 650" role="img" aria-labelledby="title desc">
+  <title id="title">Equation lookup demo: search, preview, and insert</title>
+  <desc id="desc">Three screens show searching Wikipedia for Navier-Stokes, finding an equation, then reviewing and inserting its LaTeX.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8fbfd"/>
+      <stop offset="1" stop-color="#eaf3f8"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e8eef3"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#18344d" flood-opacity=".12"/>
+    </filter>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #26384b; }
+      .eyebrow { font-size: 13px; font-weight: 750; letter-spacing: 1.3px; fill: #397694; }
+      .title { font-size: 27px; font-weight: 760; letter-spacing: -.5px; }
+      .step { font-size: 17px; font-weight: 740; }
+      .muted { fill: #617687; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 10px; }
+      .label { font-size: 11px; font-weight: 700; fill: #526a7c; }
+      .button { font-size: 11px; font-weight: 720; fill: #fff; }
+      .card { fill: #fff; stroke: #d3e0e8; }
+      .field { fill: #fff; stroke: #c8d6df; }
+      .blue { fill: #246d98; }
+      .line { stroke: #e2e9ee; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #e3e7f0; }
+    </style>
+  </defs>
+  <rect width="1320" height="650" rx="26" fill="url(#background)"/>
+  <text x="54" y="52" class="eyebrow">A QUICK LOOK</text>
+  <text x="54" y="88" class="title">Find an equation, check it, add it to your document.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="42" y="122" width="392" height="460" rx="18" class="card"/>
+    <rect x="464" y="122" width="392" height="460" rx="18" class="card"/>
+    <rect x="886" y="122" width="392" height="460" rx="18" class="card"/>
+  </g>
+
+  <!-- Step one: search -->
+  <circle cx="74" cy="158" r="16" fill="#dceefa"/>
+  <text x="74" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#17699f">1</text>
+  <text x="101" y="164" class="step">Search by name</text>
+  <text x="66" y="198" class="small muted">Start with a topic or equation name.</text>
+  <rect x="66" y="219" width="344" height="321" rx="12" fill="#f7f9fa" stroke="#dce4e9"/>
+  <rect x="66" y="219" width="344" height="43" rx="12" fill="url(#chrome)"/>
+  <path d="M66 250v12h344v-12" fill="url(#chrome)"/>
+  <circle cx="84" cy="240" r="5" fill="#e58c84"/>
+  <circle cx="101" cy="240" r="5" fill="#e5c16e"/>
+  <circle cx="118" cy="240" r="5" fill="#77bd82"/>
+  <text x="139" y="244" class="tiny muted">lube for latex</text>
+  <rect x="81" y="276" width="314" height="51" rx="8" fill="#fff" stroke="#dbe4e9"/>
+  <rect x="92" y="285" width="25" height="25" rx="6" fill="#e8f2f7"/>
+  <text x="104.5" y="303" text-anchor="middle" font-size="14" font-weight="700" fill="#3b7796">↳</text>
+  <text x="126" y="294" font-size="12" font-weight="730">Look up an equation by name</text>
+  <text x="126" y="312" class="tiny muted">Search Wikipedia or browse OpenStax.</text>
+  <rect x="81" y="341" width="242" height="39" rx="7" class="field"/>
+  <text x="95" y="366" font-size="12">Navier-Stokes</text>
+  <rect x="331" y="341" width="64" height="39" rx="7" fill="#2d7399"/>
+  <text x="363" y="365" text-anchor="middle" class="button">Search</text>
+  <rect x="81" y="396" width="314" height="104" rx="9" fill="#fff" stroke="#dbe4e9"/>
+  <text x="97" y="421" font-size="13" font-weight="730">Navier-Stokes equations</text>
+  <text x="97" y="443" class="small muted">Wikipedia · general reference</text>
+  <rect x="97" y="458" width="108" height="28" rx="6" fill="#2d7399"/>
+  <text x="151" y="476" text-anchor="middle" class="button">Find equations</text>
+
+  <!-- Step two: preview the source candidate -->
+  <circle cx="496" cy="158" r="16" fill="#dceefa"/>
+  <text x="496" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#17699f">2</text>
+  <text x="523" y="164" class="step">Choose a formula</text>
+  <text x="488" y="198" class="small muted">Check the match and its source.</text>
+  <rect x="488" y="219" width="344" height="321" rx="12" fill="#f7f9fa" stroke="#dce4e9"/>
+  <rect x="488" y="219" width="344" height="43" rx="12" fill="url(#chrome)"/>
+  <path d="M488 250v12h344v-12" fill="url(#chrome)"/>
+  <circle cx="506" cy="240" r="5" fill="#e58c84"/>
+  <circle cx="523" cy="240" r="5" fill="#e5c16e"/>
+  <circle cx="540" cy="240" r="5" fill="#77bd82"/>
+  <text x="561" y="244" class="tiny muted">lube for latex</text>
+  <rect x="503" y="277" width="314" height="225" rx="9" fill="#fff" stroke="#dbe4e9"/>
+  <text x="519" y="302" font-size="13" font-weight="730">Navier-Stokes equations</text>
+  <text x="519" y="322" class="tiny muted">Wikipedia · source available</text>
+  <line x1="519" y1="336" x2="801" y2="336" class="line"/>
+  <rect x="519" y="351" width="282" height="74" rx="7" fill="#f4f8fa"/>
+  <text x="660" y="378" text-anchor="middle" font-size="20" font-weight="600" fill="#273c4d">ρ(∂u/∂t + u · ∇u) =</text>
+  <text x="660" y="404" text-anchor="middle" font-size="18" font-weight="600" fill="#273c4d">−∇p + μ∇²u + f</text>
+  <text x="519" y="448" class="tiny muted">Candidate from the selected article.</text>
+  <rect x="519" y="463" width="282" height="26" rx="5" fill="#242536"/>
+  <text x="531" y="480" class="code">\rho(\partial_t u + u \cdot \nabla u) = ...</text>
+
+  <!-- Step three: insert into the editable source -->
+  <circle cx="918" cy="158" r="16" fill="#dceefa"/>
+  <text x="918" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#17699f">3</text>
+  <text x="945" y="164" class="step">Review and insert</text>
+  <text x="910" y="198" class="small muted">Preview the LaTeX before adding it.</text>
+  <rect x="910" y="219" width="344" height="321" rx="12" fill="#f7f9fa" stroke="#dce4e9"/>
+  <rect x="910" y="219" width="344" height="43" rx="12" fill="url(#chrome)"/>
+  <path d="M910 250v12h344v-12" fill="url(#chrome)"/>
+  <circle cx="928" cy="240" r="5" fill="#e58c84"/>
+  <circle cx="945" cy="240" r="5" fill="#e5c16e"/>
+  <circle cx="962" cy="240" r="5" fill="#77bd82"/>
+  <text x="983" y="244" class="tiny muted">lube for latex</text>
+  <rect x="925" y="277" width="314" height="52" rx="8" fill="#fff" stroke="#dbe4e9"/>
+  <text x="940" y="299" font-size="12" font-weight="730">Preview before inserting</text>
+  <text x="940" y="317" class="tiny muted">Check the LaTeX and source citation.</text>
+  <rect x="925" y="342" width="314" height="115" rx="8" fill="#242536"/>
+  <text x="941" y="367" class="code">\begin{equation}</text>
+  <text x="941" y="389" class="code">\rho(\partial_t u + u \cdot \nabla u)</text>
+  <text x="941" y="411" class="code">= -\nabla p + \mu \nabla^2 u + f</text>
+  <text x="941" y="433" class="code">\end{equation}</text>
+  <rect x="925" y="471" width="118" height="35" rx="7" fill="#fff" stroke="#ccd8df"/>
+  <text x="984" y="493" text-anchor="middle" font-size="11" font-weight="700" fill="#526a7c">Cancel</text>
+  <rect x="1051" y="471" width="188" height="35" rx="7" fill="#29273b"/>
+  <text x="1145" y="493" text-anchor="middle" class="button">Insert at cursor</text>
+
+  <path d="M439 352h16m-6-7 7 7-7 7" fill="none" stroke="#6b9cb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M861 352h16m-6-7 7 7-7 7" fill="none" stroke="#6b9cb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="660" y="616" text-anchor="middle" class="small muted">Lookup uses Wikipedia. Always verify a candidate against its source before using it.</text>
+</svg>

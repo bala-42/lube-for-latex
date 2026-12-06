@@ -4,6 +4,8 @@ Turn notes, text files, and images into an editable LaTeX document in your brows
 
 ## Demo
 
+![Illustrated three-step walkthrough: search Wikipedia, preview an equation, and insert editable LaTeX](assets/demo.svg)
+
 Try the [live app](https://bala-42.github.io/lube-for-latex/): search for **Navier–Stokes**, choose a Wikipedia article, select **Find equations**, then preview and insert a candidate. You can also [run the app locally](#run-locally).
 
 ## Quick start
