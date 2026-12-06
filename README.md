@@ -2,9 +2,9 @@
 
 Turn notes, text files, and images into an editable LaTeX document in your browser. Review and edit the source, preview a PDF, or copy it into Overleaf. No account or app installation is needed.
 
-## Open the app
+## Demo
 
-Use the [live app](https://bala-42.github.io/lube-for-latex/). You can also run it locally; see [Run locally](#run-locally).
+Try the [live app](https://bala-42.github.io/lube-for-latex/): search for **Navier–Stokes**, choose a Wikipedia article, select **Find equations**, then preview and insert a candidate. You can also [run the app locally](#run-locally).
 
 ## Quick start
 
